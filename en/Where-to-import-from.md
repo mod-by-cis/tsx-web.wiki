@@ -4,9 +4,9 @@ You take ready-made parts from the internet with `import`. There is no installin
 
 ## Kinds of addresses
 
-| Address | From where | Server | Islands |
+| Address | From where | Server | Browser |
 | --- | --- | --- | --- |
-| `./card.tsx`, `@/site/…` | your project | yes | yes |
+| `./card.tsx`, `@/web/…` | your project | yes | yes |
 | `jsr:@std/toml` | [JSR](https://github.com/mod-by-cis/tsx-web/wiki/What-is-JSR) | yes | no |
 | `https://esm.sh/preact` | [esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/What-is-esm-sh) | yes | yes |
 | `https://raw.githubusercontent.com/…` | [GitHub](https://github.com/mod-by-cis/tsx-web/wiki/What-is-githubusercontent) | yes | no |
@@ -31,7 +31,7 @@ In the code you then write only the name:
 ```ts
 import { h } from "preact";
 import { useState } from "preact/hooks";
-import Card from "@/site/widget/Card.widget.tsx";
+import Card from "@/web/widget/Card.widget.tsx";
 ```
 
 - a name **without a slash** is one exact thing
@@ -47,7 +47,7 @@ In addition, Deno saves checksums of fetched files in `deno.lock`. When a file a
 
 ## Libraries in the browser
 
-An island can use only libraries from the `browser-imports` list in [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#browser-imports). They must have an `https://` address, because the browser does not know `jsr:`.
+A hydrated component can use only libraries from the `browser-imports` list in [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#browser-imports). They must have an `https://` address, because the browser does not know `jsr:`.
 
 ## Other places
 

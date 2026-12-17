@@ -22,13 +22,13 @@ You write components just as in [React](https://react.dev/). Preact is many time
 Preact works in two places:
 
 1. **On the server** it turns components into HTML. `preact-render-to-string` does this.
-2. **In the browser** it brings [islands](https://github.com/mod-by-cis/tsx-web/wiki/Islands) to life: it attaches clicks to the ready HTML.
+2. **In the browser** it [hydrates](https://github.com/mod-by-cis/tsx-web/wiki/Hydration) chosen components: it attaches clicks to the ready HTML.
 
-A component that is not an island runs only on the server. `onClick` in it will do nothing.
+A component without `hydrate` runs only on the server. `onClick` in it will do nothing.
 
 ## Hooks: the memory of a component
 
-In an island, a component can remember something:
+A hydrated component can remember something:
 
 ```tsx
 import { useState } from "preact/hooks";

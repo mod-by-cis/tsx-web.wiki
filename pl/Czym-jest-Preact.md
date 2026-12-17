@@ -22,13 +22,13 @@ Komponenty pisze się tak samo jak w [React](https://react.dev/). Preact jest wi
 Preact pracuje w dwóch miejscach:
 
 1. **Na serwerze** zamienia komponenty na HTML. Robi to `preact-render-to-string`.
-2. **W przeglądarce** ożywia [wyspy](https://github.com/mod-by-cis/tsx-web/wiki/Wyspy): podłącza kliknięcia do gotowego HTML.
+2. **W przeglądarce** [ożywia](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration) wybrane komponenty: podłącza kliknięcia do gotowego HTML.
 
-Komponent, który nie jest wyspą, działa tylko na serwerze. `onClick` w nim nic nie zrobi.
+Komponent bez `hydrate` działa tylko na serwerze. `onClick` w nim nic nie zrobi.
 
 ## Hooki: pamięć komponentu
 
-W wyspie komponent może coś pamiętać:
+Ożywiany komponent może coś pamiętać:
 
 ```tsx
 import { useState } from "preact/hooks";

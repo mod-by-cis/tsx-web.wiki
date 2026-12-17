@@ -4,6 +4,7 @@
 
 - [What is TSX-WEB](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX-WEB)
 - [New project](https://github.com/mod-by-cis/tsx-web/wiki/New-project)
+- [Project files](https://github.com/mod-by-cis/tsx-web/wiki/Project-files)
 - [Commands](https://github.com/mod-by-cis/tsx-web/wiki/Commands)
 - [VS Code editor](https://github.com/mod-by-cis/tsx-web/wiki/VS-Code-editor)
 - [Settings (ConfigTSXWEB)](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB)
@@ -13,7 +14,7 @@
 - [What you can import](https://github.com/mod-by-cis/tsx-web/wiki/What-you-can-import)
 - [Start file](https://github.com/mod-by-cis/tsx-web/wiki/Start-file)
 - [Navigation (RoutesGuide)](https://github.com/mod-by-cis/tsx-web/wiki/Navigation-RoutesGuide)
-- [Islands](https://github.com/mod-by-cis/tsx-web/wiki/Islands)
+- [Hydration](https://github.com/mod-by-cis/tsx-web/wiki/Hydration)
 - [Headings (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Headings-Title)
 - [Table](https://github.com/mod-by-cis/tsx-web/wiki/Table-widget)
 - [Code (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec)

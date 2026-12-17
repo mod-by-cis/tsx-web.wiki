@@ -36,9 +36,9 @@ export const tytul = "Kontakt";
 
 ## `browser-imports`
 
-Biblioteki, których mogą używać [wyspy](https://github.com/mod-by-cis/tsx-web/wiki/Wyspy), czyli kod działający w przeglądarce. Każda nazwa z listy musi być w `imports` w `deno.json` i wskazywać adres `https://`. Przeglądarka nie rozumie adresów `jsr:` ani `npm:`.
+Biblioteki, których mogą używać [ożywiane komponenty](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration), czyli kod działający w przeglądarce. Każda nazwa z listy musi być w `imports` w `deno.json` i wskazywać adres `https://`. Przeglądarka nie rozumie adresów `jsr:` ani `npm:`.
 
-Przykład: [sygnały](https://github.com/mod-by-cis/tsx-web/wiki/Czym-są-sygnały) w wyspach.
+Przykład: [sygnały](https://github.com/mod-by-cis/tsx-web/wiki/Czym-są-sygnały) w ożywianych komponentach.
 
 W `deno.json`:
 
@@ -54,7 +54,7 @@ browser-imports = [ "preact", "preact/", "@preact/signals" ]
 
 Dopisek `?external=preact` sprawia, że sygnały użyją tego samego Preacta co strona: [Czym jest esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-esm-sh).
 
-`highlight.js/` nie musisz dopisywać. TSX-WEB dodaje go sam, gdy wyspa używa Tec.
+`highlight.js/` nie musisz dopisywać. TSX-WEB dodaje go sam, gdy ożywiany komponent używa Tec.
 
 ## `loader`
 

@@ -15,7 +15,7 @@ export default await start( import.meta.url, { preact, renderToString, hljs, kat
 ## Co tu się dzieje
 
 1. `import.meta.url` to adres tego pliku. Stąd TSX-WEB wie, gdzie jest projekt.
-2. `start` czyta ustawienia, szuka stron w `site/routes/` i przygotowuje kod wysp.
+2. `start` czyta ustawienia, szuka stron w `web/routes/` i przygotowuje kod ożywianych komponentów.
 3. Zwraca serwer. `export default` oddaje go programowi `deno serve`, który go uruchamia.
 
 ## Dlaczego projekt sam podaje Preact

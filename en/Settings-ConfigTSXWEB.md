@@ -38,9 +38,9 @@ The name `tytul` is Polish for "title".
 
 ## `browser-imports`
 
-The libraries that [islands](https://github.com/mod-by-cis/tsx-web/wiki/Islands), the code running in the browser, may use. Every name on the list must be in `imports` in `deno.json` and point to an `https://` address. The browser does not understand `jsr:` or `npm:` addresses.
+The libraries that [hydrated components](https://github.com/mod-by-cis/tsx-web/wiki/Hydration), the code running in the browser, may use. Every name on the list must be in `imports` in `deno.json` and point to an `https://` address. The browser does not understand `jsr:` or `npm:` addresses.
 
-Example: [signals](https://github.com/mod-by-cis/tsx-web/wiki/What-are-signals) in islands.
+Example: [signals](https://github.com/mod-by-cis/tsx-web/wiki/What-are-signals) in hydrated components.
 
 In `deno.json`:
 
@@ -56,7 +56,7 @@ browser-imports = [ "preact", "preact/", "@preact/signals" ]
 
 The ending `?external=preact` makes signals use the same Preact as the site: [What is esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/What-is-esm-sh).
 
-You do not have to add `highlight.js/`. TSX-WEB adds it by itself when an island uses Tec.
+You do not have to add `highlight.js/`. TSX-WEB adds it by itself when a hydrated component uses Tec.
 
 ## `loader`
 

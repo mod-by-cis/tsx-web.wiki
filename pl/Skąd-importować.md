@@ -4,9 +4,9 @@ Gotowe części bierzesz z internetu przez `import`. Nie ma instalowania ani fol
 
 ## Rodzaje adresów
 
-| Adres | Skąd | Serwer | Wyspy |
+| Adres | Skąd | Serwer | Przeglądarka |
 | --- | --- | --- | --- |
-| `./karta.tsx`, `@/site/…` | z Twojego projektu | tak | tak |
+| `./karta.tsx`, `@/web/…` | z Twojego projektu | tak | tak |
 | `jsr:@std/toml` | z [JSR](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-JSR) | tak | nie |
 | `https://esm.sh/preact` | z [esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-esm-sh) | tak | tak |
 | `https://raw.githubusercontent.com/…` | z [GitHuba](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-githubusercontent) | tak | nie |
@@ -31,7 +31,7 @@ W kodzie piszesz już tylko nazwę:
 ```ts
 import { h } from "preact";
 import { useState } from "preact/hooks";
-import Karta from "@/site/widget/Karta.widget.tsx";
+import Karta from "@/web/widget/Karta.widget.tsx";
 ```
 
 - nazwa **bez ukośnika** to jedna, dokładna rzecz
@@ -47,7 +47,7 @@ Dodatkowo Deno zapisuje w `deno.lock` sumy kontrolne pobranych plików. Gdy plik
 
 ## Biblioteki w przeglądarce
 
-Wyspa może użyć tylko bibliotek z listy `browser-imports` w [Ustawieniach](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#browser-imports). Muszą mieć adres `https://`, bo przeglądarka nie zna `jsr:`.
+Ożywiany komponent może użyć tylko bibliotek z listy `browser-imports` w [Ustawieniach](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#browser-imports). Muszą mieć adres `https://`, bo przeglądarka nie zna `jsr:`.
 
 ## Inne miejsca
 

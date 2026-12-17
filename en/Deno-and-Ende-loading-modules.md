@@ -4,7 +4,7 @@ The least visible part, and the hardest to replace. Deno and Ende take a `.tsx` 
 
 ## What the runtime does when it loads a page
 
-1. It reads `site/routes/index.tsx`.
+1. It reads `web/routes/index.tsx`.
 2. It turns TSX into JavaScript.
 3. It looks for imports and works out the real address of each.
 4. It fetches missing files from JSR and esm.sh, then keeps them on disk.
@@ -19,7 +19,7 @@ The least visible part, and the hardest to replace. Deno and Ende take a `.tsx` 
 | the import map from `deno.json` | `@cis/tsx-web`, `@/`, `preact` | **site** |
 | `jsr:` addresses | the engine and its dependencies | **site** |
 | `https://` addresses | Preact from esm.sh | **site** |
-| importing from an address worked out in code | `await import( address )` for pages found in `site/routes/` | **site** |
+| importing from an address worked out in code | `await import( address )` for pages found in `web/routes/` | **site** |
 | a file as text | `import css from "./page.css" with { type: "text" }` | **site** |
 | a file as JSON | `with { type: "json" }`, the package version number | init |
 | `import.meta.url` | where this file is from, where the project is | **site** |

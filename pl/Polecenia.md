@@ -12,7 +12,7 @@ Są dwa rodzaje poleceń. Pierwsze uruchamiasz **w projekcie** przez `deno task`
 
 ### `czytaj-pisz`: do pracy
 
-Serwer pilnuje folderu `site/` i pliku `ConfigTSXWEB.toml`. Po zmianie uruchamia się od nowa, a otwarta strona sama się przeładowuje.
+Serwer pilnuje całego projektu poza `dist/`, `__to_delete/` i `.git/`. Po zmianie uruchamia się od nowa, a otwarta strona sama się przeładowuje.
 
 Gdy port 8000 jest zajęty, bierze następny wolny i mówi o tym. Po zapisaniu pliku zostaje pod tym samym adresem.
 
@@ -34,7 +34,7 @@ Zapisuje całą stronę w folderze `dist/` jako HTML, CSS i JavaScript. Taki fol
 
 - stary `dist/` jest najpierw usuwany
 - powstaje też `404.html`
-- wyspy działają, bo ich kod jest zapisany jako JavaScript
+- ożywiane komponenty działają, bo ich kod jest zapisany jako JavaScript
 
 Strona projektu na GitHub Pages leży pod podadresem, np. `/moj-projekt/`. Podaj go w zmiennej `BAZA`:
 

@@ -17,11 +17,11 @@ export default app;
 Hono is inside the engine. You neither import nor configure it. Addresses come from folders:
 
 ```
-site/routes/index.tsx         →  /
-site/routes/cats/index.tsx    →  /cats
+web/routes/index.tsx         →  /
+web/routes/cats/index.tsx    →  /cats
 ```
 
-The engine turns this into plain `app.get( … )` calls, one for each page. Files from `site/assets/`, the code of islands and the 404 page go through Hono too.
+The engine turns this into plain `app.get( … )` calls, one for each page. Files from `web/assets/`, the code of hydrated components and the 404 page go through Hono too.
 
 During the `ghpages` export the engine asks Hono for every page directly in memory, without the network, and saves the answers to files.
 

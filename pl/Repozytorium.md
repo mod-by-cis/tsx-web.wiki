@@ -45,7 +45,7 @@ Foldery są podzielone według tego, **czym się coś zajmuje**, a nie na przegl
 | --- | --- |
 | `server/` | uruchamia serwer, podaje obrazy i czcionki |
 | `routes/` | nawigacja, kotwice, `Title`, strona 404 |
-| `page/` | szkielet strony, style, wyspy |
+| `page/` | szkielet strony, style, ożywianie |
 | `pipes/` | `Tec` i `Tex` |
 | `loader/` | zamienia TypeScript i TSX na JavaScript |
 | `config/` | czyta `ConfigTSXWEB.toml` i `deno.json` |

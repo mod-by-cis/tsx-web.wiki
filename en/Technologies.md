@@ -8,7 +8,7 @@ A map of the technologies that make up a site in TSX-WEB. Each has its own short
 You write             Turned by              The browser gets
 ──────────────        ─────────────────      ────────────────
 a page in TSX    →    Preact on server   →   HTML
-an island in TSX →    the loader         →   JavaScript
+*.hydration.tsx  →    the loader         →   JavaScript
 CSS              →    nothing            →   CSS
 Rust             →    the Rust compiler  →   WebAssembly
 ```

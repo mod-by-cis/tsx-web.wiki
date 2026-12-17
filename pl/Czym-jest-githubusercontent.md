@@ -37,7 +37,7 @@ Do strony, która ma działać długo, najlepszy jest numer commita.
 
 GitHub wysyła te pliki jako zwykły tekst, a przeglądarka nie uruchomi modułu, który nie jest oznaczony jako JavaScript. Dlatego taki adres nadaje się tylko na **serwer**, w Deno.
 
-W wyspie użyj esm.sh. Pobierze ten sam plik z GitHuba i zamieni TypeScript na JavaScript:
+W ożywianym komponencie użyj esm.sh. Pobierze ten sam plik z GitHuba i zamieni TypeScript na JavaScript:
 
 ```
 https://esm.sh/gh/jan/kolory@v1.2.0/kolory.ts

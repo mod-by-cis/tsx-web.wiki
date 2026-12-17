@@ -39,7 +39,7 @@ Ogłoszenie wersji 7.1 RC: [blog TypeScriptu](https://devblogs.microsoft.com/typ
 
 - `.ts` to zwykły kod, `.tsx` to kod ze znacznikami: [Czym jest TSX](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX)
 - strony i silnik uruchamia Deno, które samo usuwa typy
-- kod wysp zamienia loader: [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#loader)
+- kod ożywianych komponentów zamienia loader: [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#loader)
 - **serwer typów nie sprawdza**. Robi to edytor, a w całym projekcie polecenie `deno check`
 
 W edytorze potrzebny jest [TypeScript 7 z rozszerzenia VS Code](https://github.com/mod-by-cis/tsx-web/wiki/Edytor-VS-Code).

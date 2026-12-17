@@ -23,19 +23,20 @@ Plik `.css` kładziesz obok pliku `.tsx`, z tą samą nazwą. TSX-WEB dołączy 
 
 | Plik | Gdzie działa |
 | --- | --- |
-| `site/routes/koty/index.css` | tylko strona `/koty` |
-| `site/widget/Karta.widget.css` | strony, które używają `Karta.widget.tsx` |
-| `site/assets/styles.css` | wszystkie strony |
+| `web/routes/koty/index.css` | tylko strona `/koty` |
+| `Karta.widget.css` obok `Karta.widget.tsx` | strony, które używają tego widgetu |
+| `web/routes/koty/_layout.css` | strona `/koty` i strony pod nią |
+| `web/assets/styles.css` | wszystkie strony |
 
 ### Warstwy, czyli kto wygrywa
 
 Gdy dwie reguły mówią co innego, zwykle trzeba liczyć, która jest „silniejsza”. TSX-WEB używa **warstw** (`@layer`), więc kolejność jest prosta:
 
 ```
-silnik  <  widżety  <  sekcje  <  strona  <  styles.css
+silnik  <  widgety  <  fragmenty  <  ramy  <  strona  <  styles.css
 ```
 
-Dalsza wygrywa z wcześniejszą. Twój `styles.css` wygrywa ze wszystkim.
+Dalsza wygrywa z wcześniejszą. Twój `styles.css` wygrywa ze wszystkim. Szczegóły: [Pliki projektu](https://github.com/mod-by-cis/tsx-web/wiki/Pliki-projektu).
 
 Do układania części strony jest gotowa [Tabela (Table)](https://github.com/mod-by-cis/tsx-web/wiki/Tabela-Table), oparta na siatce CSS.
 

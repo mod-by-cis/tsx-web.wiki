@@ -6,8 +6,8 @@ What TSX-WEB does with files on disk. Part of the list [What we take from Deno a
 
 | Function | What for | When | In WASI |
 | --- | --- | --- | --- |
-| `readTextFile` ([Deno](https://docs.deno.com/api/deno/~/Deno.readTextFile), [Ende](https://docs.ende.sh/api/ende/~/Ende.readTextFile)) | settings, `deno.json`, island code, CSS | **site** | `open-at` and `read-via-stream` |
-| `readDir` ([Deno](https://docs.deno.com/api/deno/~/Deno.readDir), [Ende](https://docs.ende.sh/api/ende/~/Ende.readDir)) | looking for pages, islands and CSS files | **site** | `read-directory` |
+| `readTextFile` ([Deno](https://docs.deno.com/api/deno/~/Deno.readTextFile), [Ende](https://docs.ende.sh/api/ende/~/Ende.readTextFile)) | settings, `deno.json`, code of hydrated components, CSS | **site** | `open-at` and `read-via-stream` |
+| `readDir` ([Deno](https://docs.deno.com/api/deno/~/Deno.readDir), [Ende](https://docs.ende.sh/api/ende/~/Ende.readDir)) | looking for pages, `_layout.tsx` frames and CSS files | **site** | `read-directory` |
 | `stat` ([Deno](https://docs.deno.com/api/deno/~/Deno.stat), [Ende](https://docs.ende.sh/api/ende/~/Ende.stat)) | whether a file exists, and whether it is a file or a folder | **site** | `stat-at` |
 | `open` ([Deno](https://docs.deno.com/api/deno/~/Deno.open), [Ende](https://docs.ende.sh/api/ende/~/Ende.open)) | sending images and fonts piece by piece | **site** | `open-at` and `read-via-stream` |
 
@@ -19,7 +19,7 @@ What TSX-WEB does with files on disk. Part of the list [What we take from Deno a
 | --- | --- | --- | --- |
 | `writeTextFile` ([Deno](https://docs.deno.com/api/deno/~/Deno.writeTextFile), [Ende](https://docs.ende.sh/api/ende/~/Ende.writeTextFile)) | pages in `dist/`, files of a new project | export, init, tsc | `open-at` and `write-via-stream` |
 | `mkdir` ([Deno](https://docs.deno.com/api/deno/~/Deno.mkdir), [Ende](https://docs.ende.sh/api/ende/~/Ende.mkdir)) | creating folders | export, init, tsc | `create-directory-at`, level by level |
-| `copyFile` ([Deno](https://docs.deno.com/api/deno/~/Deno.copyFile), [Ende](https://docs.ende.sh/api/ende/~/Ende.copyFile)) | `site/assets/` to `dist/` | export | none; read and write |
+| `copyFile` ([Deno](https://docs.deno.com/api/deno/~/Deno.copyFile), [Ende](https://docs.ende.sh/api/ende/~/Ende.copyFile)) | `web/assets/` to `dist/` | export | none; read and write |
 | `remove` ([Deno](https://docs.deno.com/api/deno/~/Deno.remove), [Ende](https://docs.ende.sh/api/ende/~/Ende.remove)) | the old `dist/`, the temporary folder | export, tsc | `unlink-file-at` and `remove-directory-at`, file by file |
 | `makeTempDir` ([Deno](https://docs.deno.com/api/deno/~/Deno.makeTempDir), [Ende](https://docs.ende.sh/api/ende/~/Ende.makeTempDir)) | a temporary folder with files for TypeScript 7 | tsc | none; will disappear with our own loader |
 
@@ -45,7 +45,7 @@ The engine recognises errors by kind, through [`Deno.errors`](https://docs.deno.
 | `NotFound` | there is no such file | `no-entry` |
 | `AlreadyExists` | the file is already there | `exist` |
 
-`NotFound` is needed to show a page: a missing `site/client/` or `ConfigTSXWEB.toml` is not a failure but an ordinary situation.
+`NotFound` is needed to show a page: a missing `ConfigTSXWEB.toml` or CSS file is not a failure but an ordinary situation.
 
 ## The limit of access
 

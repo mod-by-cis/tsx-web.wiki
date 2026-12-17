@@ -8,7 +8,7 @@ Mapa technologii, z których składa się strona w TSX-WEB. Każda ma osobną, k
 Ty piszesz            Zamienia to            Przeglądarka dostaje
 ──────────────        ─────────────────      ────────────────────
 strona w TSX     →    Preact na serwerze →   HTML
-wyspa w TSX      →    loader             →   JavaScript
+*.hydration.tsx  →    loader             →   JavaScript
 CSS              →    bez zamiany        →   CSS
 Rust             →    kompilator Rust    →   WebAssembly
 ```

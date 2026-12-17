@@ -51,7 +51,7 @@ The editor underlines a wrong value, e.g. `pos: "a1"`, before you run anything. 
 
 These are two independent things:
 
-- the **address** comes from the folder: `site/routes/cats/index.tsx` is `/cats`
+- the **address** comes from the folder: `web/routes/cats/index.tsx` is `/cats`
 - the **place in the navigation** comes from `pos`
 
 So you can reorder pages in the navigation without changing addresses. Links from outside keep working.

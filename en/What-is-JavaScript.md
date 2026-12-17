@@ -20,7 +20,7 @@ That is why the same language also works on a server, in Deno and Ende. Only `do
 
 You do not write JavaScript directly. You write in [TypeScript](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TypeScript) and [TSX](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX), and the browser gets finished JavaScript. The loader makes it: [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#loader).
 
-Of your code, only [islands](https://github.com/mod-by-cis/tsx-web/wiki/Islands) and what they import go to the browser. The server turns the rest into HTML. Besides that, every page gets the start-up code together with Preact.
+Of your code, only [hydrated components](https://github.com/mod-by-cis/tsx-web/wiki/Hydration) and what they import go to the browser. The server turns the rest into HTML. Besides that, every page gets the start-up code together with Preact.
 
 ## Modules
 

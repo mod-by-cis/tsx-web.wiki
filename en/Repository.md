@@ -45,7 +45,7 @@ Folders are divided by **what a thing deals with**, not into browser and server.
 | --- | --- |
 | `server/` | starts the server, serves images and fonts |
 | `routes/` | navigation, anchors, `Title`, the 404 page |
-| `page/` | the skeleton of a page, styles, islands |
+| `page/` | the skeleton of a page, styles, hydration |
 | `pipes/` | `Tec` and `Tex` |
 | `loader/` | turns TypeScript and TSX into JavaScript |
 | `config/` | reads `ConfigTSXWEB.toml` and `deno.json` |

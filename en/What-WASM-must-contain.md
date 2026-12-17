@@ -8,7 +8,7 @@ Conclusions from [the list](https://github.com/mod-by-cis/tsx-web/wiki/What-we-t
 | --- | --- | --- |
 | 1. system | files, network, variables, clock | the [WASI](https://github.com/mod-by-cis/tsx-web/wiki/What-is-WASI) standard |
 | 2. modules | find a file, fetch it, turn TSX into JavaScript | our own Rust code and the [loader](https://github.com/mod-by-cis/tsx-web/wiki/Goal-1-our-own-loader) |
-| 3. JavaScript engine | execute pages and islands on the server | a ready engine; we do not write our own |
+| 3. JavaScript engine | execute pages and components on the server | a ready engine; we do not write our own |
 
 ## Layer 1: almost everything is there
 

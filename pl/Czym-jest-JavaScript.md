@@ -20,7 +20,7 @@ Dlatego ten sam język działa też na serwerze, w Deno i Ende. Nie ma tam tylko
 
 JavaScriptu nie piszesz wprost. Piszesz w [TypeScript](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TypeScript) i [TSX](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX), a przeglądarka dostaje gotowy JavaScript. Zamienia go loader: [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#loader).
 
-Z Twojego kodu do przeglądarki trafiają tylko [wyspy](https://github.com/mod-by-cis/tsx-web/wiki/Wyspy) i to, co importują. Resztę serwer zamienia na HTML. Oprócz tego każda strona dostaje kod startowy razem z Preactem.
+Z Twojego kodu do przeglądarki trafiają tylko [ożywiane komponenty](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration) i to, co importują. Resztę serwer zamienia na HTML. Oprócz tego każda strona dostaje kod startowy razem z Preactem.
 
 ## Moduły
 

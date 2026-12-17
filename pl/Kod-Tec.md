@@ -49,4 +49,4 @@ Gdy kod masz w zmiennej, użyj komponentu:
 
 Koloruje biblioteka [highlight.js](https://highlightjs.org/), kod: <https://github.com/highlightjs/highlight.js>. Podaje ją [plik startowy](https://github.com/mod-by-cis/tsx-web/wiki/Plik-startowy) jako `hljs`. Bez kolorów Tec działa także bez niej.
 
-Na zwykłej stronie kolory powstają na serwerze i przeglądarka nie pobiera highlight.js. W wyspie `highlight.js` jest dołączany sam.
+Na zwykłej stronie kolory powstają na serwerze i przeglądarka nie pobiera highlight.js. W ożywianym komponencie `highlight.js` jest dołączany sam.

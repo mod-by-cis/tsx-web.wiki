@@ -4,7 +4,7 @@ Najmniej widoczna część, a najtrudniejsza do zastąpienia. Deno i Ende biorą
 
 ## Co robi środowisko, gdy wczytuje stronę
 
-1. Czyta `site/routes/index.tsx`.
+1. Czyta `web/routes/index.tsx`.
 2. Zamienia TSX na JavaScript.
 3. Szuka importów i dla każdego ustala prawdziwy adres.
 4. Pobiera brakujące pliki z JSR i esm.sh, a potem trzyma je na dysku.
@@ -19,7 +19,7 @@ Najmniej widoczna część, a najtrudniejsza do zastąpienia. Deno i Ende biorą
 | mapa importów z `deno.json` | `@cis/tsx-web`, `@/`, `preact` | **strona** |
 | adresy `jsr:` | silnik i jego zależności | **strona** |
 | adresy `https://` | Preact z esm.sh | **strona** |
-| import z adresem policzonym w kodzie | `await import( adres )` dla stron znalezionych w `site/routes/` | **strona** |
+| import z adresem policzonym w kodzie | `await import( adres )` dla stron znalezionych w `web/routes/` | **strona** |
 | plik jako tekst | `import css from "./page.css" with { type: "text" }` | **strona** |
 | plik jako JSON | `with { type: "json" }`, numer wersji paczki | init |
 | `import.meta.url` | skąd jest ten plik, gdzie jest projekt | **strona** |

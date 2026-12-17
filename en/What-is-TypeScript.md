@@ -39,7 +39,7 @@ The announcement of 7.1 RC: [the TypeScript blog](https://devblogs.microsoft.com
 
 - `.ts` is ordinary code, `.tsx` is code with tags: [What is TSX](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX)
 - Deno runs the pages and the engine, and removes the types itself
-- the loader turns the code of islands: [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#loader)
+- the loader turns the code of hydrated components: [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#loader)
 - **the server does not check types**. The editor does, and for the whole project the command `deno check`
 
 In the editor you need [TypeScript 7 from the VS Code extension](https://github.com/mod-by-cis/tsx-web/wiki/VS-Code-editor).

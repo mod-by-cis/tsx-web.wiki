@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/New-project)
 
-Nowy projekt tworzysz jednym poleceniem. `init` zadaje pięć pytań, zapisuje pliki i od razu możesz uruchomić stronę.
+Nowy projekt tworzysz jednym poleceniem. `init` zadaje dziesięć pytań, zapisuje pliki i od razu możesz uruchomić stronę.
 
 ## Co musisz mieć
 
@@ -29,7 +29,7 @@ deno run -A tsx-web/mod.ts init nazwa-projektu
 
 Wtedy `init` dopisuje do `deno.json` pole `links` ze ścieżką do tego folderu. Deno bierze paczkę z dysku, a nie z JSR.
 
-## Pięć pytań
+## Dziesięć pytań
 
 Każde pytanie jest po angielsku i po polsku. `Enter` wybiera wartość domyślną. Litera `t` znaczy `[t]rue` i `[t]ak`, litera `n` znaczy `[n]o` i `[n]ie`.
 
@@ -37,9 +37,16 @@ Każde pytanie jest po angielsku i po polsku. `Enter` wybiera wartość domyśln
 | --- | --- |
 | Tytuł strony | `title` w `ConfigTSXWEB.toml`; domyślnie nazwa folderu |
 | Kod języka strony | `lang`, np. `pl`, `en-GB` |
-| Całkowicie bez Node? | `loader`: zobacz [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#loader) |
+| Całkowicie bez Node i npm? | domyślnie „tak”: `loader` bez Node (zobacz [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#loader)) i `"nodeModulesDir": "none"` w `deno.json` |
 | Dodać `.vscode/extensions.json`? | polecane rozszerzenie TypeScript 7; przy „bez Node” domyślnie „tak” |
 | Dodać `types/`? | [definicje typów](https://github.com/mod-by-cis/tsx-web/wiki/Definicje-typów) i `tsconfig.json` dla edytora |
+| Zainicjować repozytorium Git? | domyślnie „tak”: `git init`, chyba że folder już jest w repozytorium |
+| Dodać `.gitattributes`? | domyślnie „tak”: pliki tworzone przez programy i końce wierszy strażnika |
+| Dodać `.gitignore`? | domyślnie „tak”: `dist/`, `__to_delete/`, pliki robocze Deno, `node_modules/` |
+| Dodać `.githooks/`? | domyślnie „tak”: strażnik przed commitem: `deno fmt`, `deno lint`, a bez Node także zakaz `npm:` i `node:` |
+| Trzymać kopie modułów w `vendor/`? | domyślnie „nie”: `"vendor": true` w `deno.json` |
+
+`init` wpisuje do `deno.json` także styl `deno fmt`, w którym są napisane jego pliki. Dzięki temu strażnik nie odrzuci ich przy pierwszym commicie. Gdy projekt jest głównym folderem repozytorium, `init` od razu włącza strażnika: `git config core.hooksPath .githooks`.
 
 O kolorowanie kodu ([Tec](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec)) i wzory ([Tex](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex)) `init` nie pyta. Każdy projekt ma je od razu.
 
@@ -52,13 +59,19 @@ nazwa-projektu/
   deno.json                polecenia i adresy bibliotek
   ConfigTSXWEB.toml        ustawienia strony
   start.ts                 plik startowy
-  site/
+  web/
     routes/index.tsx       pierwsza strona, adres /
     assets/styles.css      style całej strony
   .vscode/extensions.json  jeśli wybrano
   tsconfig.json            jeśli wybrano types/
   types/                   jeśli wybrano
+  .gitattributes           jeśli wybrano
+  .gitignore               jeśli wybrano
+  .githooks/pre-commit     jeśli wybrano
+  .git/                    jeśli wybrano git init
 ```
+
+Co jeszcze rozpoznaje silnik: [Pliki projektu](https://github.com/mod-by-cis/tsx-web/wiki/Pliki-projektu).
 
 Samego TSX-WEB w projekcie nie ma. Framework zostaje w paczce, więc nową wersję dostajesz, zmieniając jeden numer w `deno.json`.
 
@@ -69,7 +82,7 @@ cd nazwa-projektu
 deno task czytaj-pisz
 ```
 
-Serwer wypisze adres, zwykle `http://localhost:8000/`. Zmień tekst w `site/routes/index.tsx`, zapisz plik, a strona sama się przeładuje. Reszta poleceń: [Polecenia](https://github.com/mod-by-cis/tsx-web/wiki/Polecenia).
+Serwer wypisze adres, zwykle `http://localhost:8000/`. Zmień tekst w `web/routes/index.tsx`, zapisz plik, a strona sama się przeładuje. Reszta poleceń: [Polecenia](https://github.com/mod-by-cis/tsx-web/wiki/Polecenia).
 
 ## Dodanie do istniejącego projektu
 

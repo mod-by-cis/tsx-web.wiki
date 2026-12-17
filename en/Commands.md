@@ -14,7 +14,7 @@ The names are Polish: `czytaj` means "read", `czytaj-pisz` means "read and write
 
 ### `czytaj-pisz`: for work
 
-The server watches the `site/` folder and `ConfigTSXWEB.toml`. After a change it restarts, and the open page reloads by itself.
+The server watches the whole project except `dist/`, `__to_delete/` and `.git/`. After a change it restarts, and the open page reloads by itself.
 
 When port 8000 is in use, it takes the next free one and says so. After you save a file it stays at the same address.
 
@@ -36,7 +36,7 @@ Saves the whole site in the `dist/` folder as HTML, CSS and JavaScript. You can 
 
 - the old `dist/` is removed first
 - `404.html` is created too
-- islands work, because their code is saved as JavaScript
+- hydrated components work, because their code is saved as JavaScript
 
 A project site on GitHub Pages lives under a sub-address, e.g. `/my-project/`. Pass it in the `BAZA` variable:
 

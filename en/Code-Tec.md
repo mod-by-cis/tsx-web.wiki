@@ -49,4 +49,4 @@ When the code is in a variable, use the component:
 
 The [highlight.js](https://highlightjs.org/) library does the colouring; its code: <https://github.com/highlightjs/highlight.js>. The [start file](https://github.com/mod-by-cis/tsx-web/wiki/Start-file) supplies it as `hljs`. Without colours, Tec works without it.
 
-On an ordinary page the colours are made on the server and the browser does not fetch highlight.js. In an island `highlight.js` is included automatically.
+On an ordinary page the colours are made on the server and the browser does not fetch highlight.js. In a hydrated component `highlight.js` is included automatically.

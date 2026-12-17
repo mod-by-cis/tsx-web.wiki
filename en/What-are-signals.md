@@ -54,7 +54,7 @@ browser-imports = [ "preact", "preact/", "@preact/signals" ]
 
 Preact 11 needs signals from version 2.11.4 up.
 
-Use them in [islands](https://github.com/mod-by-cis/tsx-web/wiki/Islands). On the server, a signal created outside a component would be shared by all visitors.
+Use them in [hydrated components](https://github.com/mod-by-cis/tsx-web/wiki/Hydration). On the server, a signal created outside a component would be shared by all visitors.
 
 ## Read on
 

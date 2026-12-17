@@ -6,7 +6,7 @@ You import ready-made parts from the `@cis/tsx-web` package. Each has its own ad
 | --- | --- | --- |
 | `@cis/tsx-web` | `start` | [Start file](https://github.com/mod-by-cis/tsx-web/wiki/Start-file) |
 | `@cis/tsx-web/routes/guidebar` | `RoutesGuide` | [Navigation (RoutesGuide)](https://github.com/mod-by-cis/tsx-web/wiki/Navigation-RoutesGuide) |
-| `@cis/tsx-web/island` | `island` | [Islands](https://github.com/mod-by-cis/tsx-web/wiki/Islands) |
+| `@cis/tsx-web/page/hydration` | `hydrate` | [Hydration](https://github.com/mod-by-cis/tsx-web/wiki/Hydration) |
 | `@cis/tsx-web/routes/bindtitle` | `Title` | [Headings (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Headings-Title) |
 | `@cis/tsx-web/widget/title` | `TitleSection`, `TitleArticle` | [Headings (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Headings-Title) |
 | `@cis/tsx-web/widget/table` | `Table`, `Box`, `Row`, `Col`, `powtorz` | [Table](https://github.com/mod-by-cis/tsx-web/wiki/Table-widget) |
@@ -16,6 +16,7 @@ You import ready-made parts from the `@cis/tsx-web` package. Each has its own ad
 The beginning of the address says what a part is:
 
 - `routes`: addresses and navigation
+- `page`: hydration, the parts of a page that react to the user
 - `pipes`: writing code and formulae; they are in every project
 - `widget`: ready-made components, optional
 
@@ -34,13 +35,13 @@ It is the same package.
 
 Use the short name in the files of the site. You then change the version in one place. More: [Where to import from](https://github.com/mod-by-cis/tsx-web/wiki/Where-to-import-from).
 
-## What islands may use
+## What hydrated components may use
 
-Island code runs in the browser, so not every import makes sense there.
+The code of a hydrated component runs in the browser, so not every import makes sense there.
 
-| Address | Page | Island |
+| Address | Page | Hydrated component |
 | --- | --- | --- |
-| `/island` | yes | yes |
+| `/page/hydration` | yes | yes |
 | `/routes/bindtitle`, `/widget/title`, `/widget/table`, `/pipes/tec` | yes | yes |
 | `/pipes/tex` | yes | no: formulae are made on the server |
 | `/routes/guidebar` | yes | no: navigation is made on the server |

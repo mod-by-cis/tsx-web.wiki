@@ -23,7 +23,7 @@ Poza npm są też inne źródła:
 | JSR | `https://esm.sh/jsr/@std/encoding@1.0.0/base64` |
 | GitHub | `https://esm.sh/gh/microsoft/tslib@v2.8.0` |
 
-Przez `/jsr/` możesz więc użyć paczki z JSR także w **wyspie**, gdzie zwykły adres `jsr:` nie działa.
+Przez `/jsr/` możesz więc użyć paczki z JSR także w **przeglądarce**, gdzie zwykły adres `jsr:` nie działa.
 
 ## Dopiski po znaku zapytania
 
@@ -57,7 +57,7 @@ Nie każda. Trzeba to sprawdzić. Szerzej: [preact/compat](https://preactjs.com/
 
 ## Gdy nie ma internetu
 
-Deno pamięta pobrane pliki, więc serwer wystartuje bez sieci. Przeglądarka pobiera Preact dla wysp z esm.sh, więc za pierwszym razem potrzebuje połączenia.
+Deno pamięta pobrane pliki, więc serwer wystartuje bez sieci. Przeglądarka pobiera Preact z esm.sh, więc za pierwszym razem potrzebuje połączenia.
 
 ## Czytaj dalej
 

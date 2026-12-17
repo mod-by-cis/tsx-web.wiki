@@ -18,7 +18,7 @@ A **runtime** is the program that runs TSX-WEB: it reads files from disk, receiv
 
 ## What already serves this goal
 
-- Islands and pages do not call `Deno.…`. Only the engine does, so a project does not depend on the runtime.
+- The pages and components of a project do not call `Deno.…`. Only the engine does, so a project does not depend on the runtime.
 - The engine uses browser standards (`URL`, `Request`, `Response`) whenever it can. They work the same in every runtime.
 - The server is an ordinary function: it gets a request and gives back a response. `deno serve`, `ende serve` and WASI all share that agreement.
 - The loader without Node uses not a single `node:` module.

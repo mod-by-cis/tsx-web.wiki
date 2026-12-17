@@ -6,7 +6,7 @@ Z paczki `@cis/tsx-web` importujesz gotowe części. Każda ma własny adres, wi
 | --- | --- | --- |
 | `@cis/tsx-web` | `start` | [Plik startowy](https://github.com/mod-by-cis/tsx-web/wiki/Plik-startowy) |
 | `@cis/tsx-web/routes/guidebar` | `RoutesGuide` | [Nawigacja (RoutesGuide)](https://github.com/mod-by-cis/tsx-web/wiki/Nawigacja-RoutesGuide) |
-| `@cis/tsx-web/island` | `island` | [Wyspy](https://github.com/mod-by-cis/tsx-web/wiki/Wyspy) |
+| `@cis/tsx-web/page/hydration` | `hydrate` | [Ożywianie (hydration)](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration) |
 | `@cis/tsx-web/routes/bindtitle` | `Title` | [Nagłówki (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Nagłówki-Title) |
 | `@cis/tsx-web/widget/title` | `TitleSection`, `TitleArticle` | [Nagłówki (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Nagłówki-Title) |
 | `@cis/tsx-web/widget/table` | `Table`, `Box`, `Row`, `Col`, `powtorz` | [Tabela (Table)](https://github.com/mod-by-cis/tsx-web/wiki/Tabela-Table) |
@@ -16,6 +16,7 @@ Z paczki `@cis/tsx-web` importujesz gotowe części. Każda ma własny adres, wi
 Początek adresu mówi, czym jest dana część:
 
 - `routes`: adresy i nawigacja
+- `page`: ożywianie, czyli części strony, które reagują na użytkownika
 - `pipes`: zapis kodu i wzorów; są w każdym projekcie
 - `widget`: gotowe komponenty, opcjonalne
 
@@ -34,13 +35,13 @@ To ta sama paczka.
 
 W plikach strony używaj skrótu. Wersję zmieniasz wtedy w jednym miejscu. Szerzej: [Skąd importować](https://github.com/mod-by-cis/tsx-web/wiki/Skąd-importować).
 
-## Co wolno w wyspach
+## Co wolno w ożywianych komponentach
 
-Kod wyspy działa w przeglądarce, więc nie każdy import ma tam sens.
+Kod ożywianego komponentu działa w przeglądarce, więc nie każdy import ma tam sens.
 
-| Adres | Strona | Wyspa |
+| Adres | Strona | Ożywiany komponent |
 | --- | --- | --- |
-| `/island` | tak | tak |
+| `/page/hydration` | tak | tak |
 | `/routes/bindtitle`, `/widget/title`, `/widget/table`, `/pipes/tec` | tak | tak |
 | `/pipes/tex` | tak | nie: wzory powstają na serwerze |
 | `/routes/guidebar` | tak | nie: nawigacja powstaje na serwerze |

@@ -23,7 +23,7 @@ You type backslashes and braces normally. Only `${…}` inserts a value from the
 
 ## How it works
 
-The formula is made **on the server**. The browser gets finished HTML and a stylesheet, with no JavaScript. That is why Tex does not work in [islands](https://github.com/mod-by-cis/tsx-web/wiki/Islands).
+The formula is made **on the server**. The browser gets finished HTML and a stylesheet, with no JavaScript. That is why Tex does not work in [hydrated components](https://github.com/mod-by-cis/tsx-web/wiki/Hydration).
 
 The [KaTeX](https://katex.org/) library draws the formulae; its code: <https://github.com/KaTeX/KaTeX>. The [start file](https://github.com/mod-by-cis/tsx-web/wiki/Start-file) supplies it as `katex`.
 

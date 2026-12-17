@@ -54,7 +54,7 @@ browser-imports = [ "preact", "preact/", "@preact/signals" ]
 
 Preact 11 wymaga sygnałów od wersji 2.11.4.
 
-Używaj ich w [wyspach](https://github.com/mod-by-cis/tsx-web/wiki/Wyspy). Na serwerze sygnał utworzony poza komponentem byłby wspólny dla wszystkich odwiedzających.
+Używaj ich w [ożywianych komponentach](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration). Na serwerze sygnał utworzony poza komponentem byłby wspólny dla wszystkich odwiedzających.
 
 ## Czytaj dalej
 

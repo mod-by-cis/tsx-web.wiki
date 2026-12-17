@@ -1,0 +1,70 @@
+[Polski](https://github.com/mod-by-cis/tsx-web/wiki/Pliki-projektu) · **English**
+
+The engine recognises two fixed folders in a project and other files by the ending of their name. Paths start from the folder that holds `start.ts`.
+
+## Fixed folders
+
+```
+web/
+  routes/      pages; the folder is the address
+  assets/      files sent as they are: images, fonts, styles.css
+```
+
+- `web/routes/cats/index.tsx` is the page `/cats`
+- `web/routes/cats/index.css` works only on that page
+- `web/assets/styles.css` works on all pages and wins over every other CSS
+- a folder in `web/routes/` that starts with `_` is not an address
+
+## Branch frame: `_layout.tsx`
+
+A `_layout.tsx` file in a route folder wraps the page of that folder and every page below it. The page comes in as `children`:
+
+```tsx
+export default function Frame( { children }: { children?: preact.ComponentChildren } ) {
+	return <div class="docs">{children}</div>;
+}
+```
+
+Frames nest: first `web/routes/_layout.tsx`, then the frames of deeper and deeper folders. A `_layout.css` may lie next to it.
+
+## Branch state: `_state.ts`
+
+A `_state.ts` file in a route folder holds [signals](https://github.com/mod-by-cis/tsx-web/wiki/What-are-signals) shared by the page of that folder and the pages below it. The value survives going to another page, because it is kept in `sessionStorage` until the tab is closed:
+
+```ts
+import { signal } from "@preact/signals";
+import { sessionState } from "@cis/tsx-web/page/state";
+
+export const mice = sessionState( import.meta.url, "mice", signal( 0 ) );
+```
+
+- the value must be something JSON can hold
+- the server draws the starting value, and the browser shows the saved one after [hydration](https://github.com/mod-by-cis/tsx-web/wiki/Hydration)
+- a page outside the branch may not use this file; the server will not start then
+
+## Parts: anywhere
+
+You may keep components wherever you like, except `web/assets/`. The engine finds them through the imports of pages and frames, and recognises them by the ending of the name:
+
+| Ending | What it is |
+| --- | --- |
+| `.hydration.tsx` | a component [hydrated](https://github.com/mod-by-cis/tsx-web/wiki/Hydration) in the browser |
+| `.widget.tsx`, `.widgets.tsx` | widgets |
+| `.pipe.tsx`, `.pipes.tsx` | syntax extensions, like [Tec](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec) and [Tex](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex) |
+| `.fragment.tsx`, `.fragments.tsx` | ready-made fragments of a page |
+
+A `.css` file with the same name goes only onto pages that use that component.
+
+## Who wins in CSS
+
+```
+shell  <  widget  <  fragment  <  layout  <  route  <  styles.css
+```
+
+- `shell`: the base from the engine
+- `widget`: hydrated components, widgets and extensions
+- `fragment`: fragments
+- `layout`: frames, `_layout.css`
+- `route`: the page's `index.css`
+
+A later layer wins over an earlier one. More: [What is CSS](https://github.com/mod-by-cis/tsx-web/wiki/What-is-CSS).

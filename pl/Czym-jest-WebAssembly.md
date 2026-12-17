@@ -47,7 +47,7 @@ Stąd też nazwa: „web” w TSX-WEB to także **Web**Assembly.
 
 ### Własny plik `.wasm` już teraz
 
-Połóż go w `site/assets/` i wczytaj w [wyspie](https://github.com/mod-by-cis/tsx-web/wiki/Wyspy):
+Połóż go w `web/assets/` i wczytaj w [ożywianym komponencie](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration):
 
 ```ts
 const bajty = await ( await fetch( "/dodaj.wasm" ) ).arrayBuffer();

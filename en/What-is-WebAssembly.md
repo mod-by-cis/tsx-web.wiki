@@ -47,7 +47,7 @@ Hence the name too: the "web" in TSX-WEB is also **Web**Assembly.
 
 ### Your own `.wasm` file today
 
-Put it in `site/assets/` and load it in an [island](https://github.com/mod-by-cis/tsx-web/wiki/Islands):
+Put it in `web/assets/` and load it in a [hydrated component](https://github.com/mod-by-cis/tsx-web/wiki/Hydration):
 
 ```ts
 const bytes = await ( await fetch( "/add.wasm" ) ).arrayBuffer();

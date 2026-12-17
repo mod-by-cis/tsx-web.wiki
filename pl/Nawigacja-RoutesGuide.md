@@ -51,7 +51,7 @@ Zły zapis, np. `pos: "a1"`, edytor podkreśla jeszcze przed uruchomieniem. Dwie
 
 To dwie niezależne rzeczy:
 
-- **adres** wynika z folderu: `site/routes/koty/index.tsx` to `/koty`
+- **adres** wynika z folderu: `web/routes/koty/index.tsx` to `/koty`
 - **miejsce w nawigacji** wynika z `pos`
 
 Możesz więc przestawić strony w nawigacji bez zmiany adresów. Linki z zewnątrz dalej działają.

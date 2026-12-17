@@ -8,7 +8,7 @@ Wnioski ze [spisu](https://github.com/mod-by-cis/tsx-web/wiki/Co-bierzemy-z-Deno
 | --- | --- | --- |
 | 1. system | pliki, sieć, zmienne, zegar | standard [WASI](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-WASI) |
 | 2. moduły | znaleźć plik, pobrać, zamienić TSX na JavaScript | własny kod w Rust i [loader](https://github.com/mod-by-cis/tsx-web/wiki/Cel-1-własny-loader) |
-| 3. silnik JavaScriptu | wykonać strony i wyspy na serwerze | gotowy silnik, nie piszemy własnego |
+| 3. silnik JavaScriptu | wykonać strony i komponenty na serwerze | gotowy silnik, nie piszemy własnego |
 
 ## Warstwa 1: prawie wszystko jest
 

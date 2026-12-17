@@ -37,7 +37,7 @@ For a site that is to work for a long time, a commit number is best.
 
 GitHub sends these files as plain text, and the browser will not run a module that is not marked as JavaScript. Such an address is therefore only good for the **server**, in Deno.
 
-In an island, use esm.sh. It will fetch the same file from GitHub and turn TypeScript into JavaScript:
+In a hydrated component, use esm.sh. It will fetch the same file from GitHub and turn TypeScript into JavaScript:
 
 ```
 https://esm.sh/gh/john/colours@v1.2.0/colours.ts

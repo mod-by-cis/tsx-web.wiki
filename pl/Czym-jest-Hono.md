@@ -17,11 +17,11 @@ export default app;
 Hono jest w środku silnika. Ty go nie importujesz i nie konfigurujesz. Adresy powstają z folderów:
 
 ```
-site/routes/index.tsx         →  /
-site/routes/koty/index.tsx    →  /koty
+web/routes/index.tsx         →  /
+web/routes/koty/index.tsx    →  /koty
 ```
 
-Silnik robi z tego zwykłe `app.get( … )`, po jednym na stronę. Przez Hono idą też pliki z `site/assets/`, kod wysp i strona 404.
+Silnik robi z tego zwykłe `app.get( … )`, po jednym na stronę. Przez Hono idą też pliki z `web/assets/`, kod ożywianych komponentów i strona 404.
 
 Przy eksporcie `ghpages` silnik pyta Hono o każdą stronę wprost w pamięci, bez sieci, i zapisuje odpowiedzi do plików.
 

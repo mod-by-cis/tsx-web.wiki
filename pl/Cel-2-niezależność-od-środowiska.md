@@ -18,7 +18,7 @@
 
 ## Co już temu służy
 
-- Wyspy i strony nie wołają `Deno.…`. Robi to tylko silnik, więc projekt nie zależy od środowiska.
+- Strony i komponenty projektu nie wołają `Deno.…`. Robi to tylko silnik, więc projekt nie zależy od środowiska.
 - Silnik używa standardów z przeglądarki (`URL`, `Request`, `Response`), gdy tylko się da. Działają tak samo w każdym środowisku.
 - Serwer to zwykła funkcja: dostaje zapytanie, oddaje odpowiedź. Taką samą umowę mają `deno serve`, `ende serve` i WASI.
 - Loader bez Node nie używa ani jednego modułu `node:`.

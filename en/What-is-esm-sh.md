@@ -23,7 +23,7 @@ There are other sources besides npm:
 | JSR | `https://esm.sh/jsr/@std/encoding@1.0.0/base64` |
 | GitHub | `https://esm.sh/gh/microsoft/tslib@v2.8.0` |
 
-Through `/jsr/` you can therefore use a JSR package also in an **island**, where a plain `jsr:` address does not work.
+Through `/jsr/` you can therefore use a JSR package also in the **browser**, where a plain `jsr:` address does not work.
 
 ## Additions after the question mark
 
@@ -57,7 +57,7 @@ Not every one. You have to check. More: [preact/compat](https://preactjs.com/gui
 
 ## When there is no internet
 
-Deno remembers fetched files, so the server will start without the network. The browser fetches Preact for islands from esm.sh, so the first time it needs a connection.
+Deno remembers fetched files, so the server will start without the network. The browser fetches Preact from esm.sh, so the first time it needs a connection.
 
 ## Read on
 

@@ -23,7 +23,7 @@ Ukośniki i klamry piszesz normalnie. Tylko `${…}` wstawia wartość z kodu:
 
 ## Jak to działa
 
-Wzór powstaje **na serwerze**. Przeglądarka dostaje gotowy HTML i arkusz stylów, bez JavaScriptu. Dlatego Tex nie działa w [wyspach](https://github.com/mod-by-cis/tsx-web/wiki/Wyspy).
+Wzór powstaje **na serwerze**. Przeglądarka dostaje gotowy HTML i arkusz stylów, bez JavaScriptu. Dlatego Tex nie działa w [ożywianych komponentach](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration).
 
 Wzory rysuje biblioteka [KaTeX](https://katex.org/), kod: <https://github.com/KaTeX/KaTeX>. Podaje ją [plik startowy](https://github.com/mod-by-cis/tsx-web/wiki/Plik-startowy) jako `katex`.
 
