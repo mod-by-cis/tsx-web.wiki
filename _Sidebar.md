@@ -1,0 +1,2 @@
+- [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX-WEB)
+- [English](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX-WEB)
