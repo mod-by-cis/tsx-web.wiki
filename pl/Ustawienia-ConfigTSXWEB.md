@@ -1,0 +1,85 @@
+**Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB)
+
+`ConfigTSXWEB.toml` to plik z ustawieniami strony. Leży w głównym folderze projektu, obok `start.ts`. Ma cztery klucze, a każdy jest opcjonalny.
+
+```toml
+jezyk = "pl"
+tytul = "Moja strona"
+przegladarka = [ "preact", "preact/" ]
+loader = "loader without node"
+```
+
+Format pliku to [TOML](https://toml.io/pl/). Znak `#` zaczyna komentarz.
+
+## Wszystkie klucze
+
+| Klucz | Wartość | Domyślnie |
+| --- | --- | --- |
+| `jezyk` | napis | `"pl"` |
+| `tytul` | napis | `"tsx-web"` |
+| `przegladarka` | lista napisów | `[ "preact", "preact/" ]` |
+| `loader` | jedna z dwóch nazw | `"@deno/loader with node:fs"` |
+
+Bez pliku obowiązują wszystkie wartości domyślne. **Literówka w nazwie klucza zatrzymuje serwer** i pokazuje listę dozwolonych nazw. Dzięki temu błędne ustawienie nie zostanie po cichu pominięte.
+
+## `jezyk`
+
+Trafia do `<html lang="…">`. Korzystają z niego czytniki ekranu, wyszukiwarki, tłumacze i przeglądarka, na przykład przy dzieleniu wyrazów. Kody: [atrybut `lang` w MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang).
+
+## `tytul`
+
+Tytuł na karcie przeglądarki dla każdej strony, która nie ma własnego. Własny tytuł podajesz w pliku strony:
+
+```tsx
+export const tytul = "Kontakt";
+```
+
+## `przegladarka`
+
+Biblioteki, których mogą używać [wyspy](https://github.com/mod-by-cis/tsx-web/wiki/Wyspy), czyli kod działający w przeglądarce. Każda nazwa z listy musi być w `imports` w `deno.json` i wskazywać adres `https://`. Przeglądarka nie rozumie adresów `jsr:` ani `npm:`.
+
+Przykład: [sygnały](https://github.com/mod-by-cis/tsx-web/wiki/Czym-są-sygnały) w wyspach.
+
+W `deno.json`:
+
+```json
+"@preact/signals": "https://esm.sh/@preact/signals@2.12.0?external=preact"
+```
+
+W `ConfigTSXWEB.toml`:
+
+```toml
+przegladarka = [ "preact", "preact/", "@preact/signals" ]
+```
+
+Dopisek `?external=preact` sprawia, że sygnały użyją tego samego Preacta co strona: [Czym jest esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-esm-sh).
+
+`highlight.js/` nie musisz dopisywać. TSX-WEB dodaje go sam, gdy wyspa używa Tec.
+
+## `loader`
+
+Przeglądarka nie zna TypeScriptu ani TSX. Loader zamienia je w locie na JavaScript. Do wyboru są dwa:
+
+| Nazwa | Zalety | Wymaga |
+| --- | --- | --- |
+| `"@deno/loader with node:fs"` | działa od razu | modułów `node:` wbudowanych w Deno |
+| `"loader without node"` | ani jednego modułu `node:` | TypeScriptu 7 |
+
+Loader bez Node szuka TypeScriptu 7 kolejno:
+
+1. w zmiennej `TSGO`: pełna ścieżka do `tsc` albo `tsgo`
+2. w [rozszerzeniu VS Code](https://github.com/mod-by-cis/tsx-web/wiki/Edytor-VS-Code), w najnowszej zainstalowanej wersji
+3. jako `tsgo` w `PATH`
+
+Ustawienie `TSGO` na stałe w Windows:
+
+```powershell
+[Environment]::SetEnvironmentVariable( "TSGO", "C:\sciezka\tsc.exe", "User" )
+```
+
+Docelowo oba zastąpi własny loader w WebAssembly: [Cel 1: własny loader](https://github.com/mod-by-cis/tsx-web/wiki/Cel-1-własny-loader).
+
+## Czytaj dalej
+
+- [Polecenia](https://github.com/mod-by-cis/tsx-web/wiki/Polecenia)
+- [Skąd importować](https://github.com/mod-by-cis/tsx-web/wiki/Skąd-importować)
