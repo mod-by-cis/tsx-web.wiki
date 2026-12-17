@@ -62,7 +62,7 @@ export default island( import.meta.url, Calendar, ( { day }: { day: Date } ) => 
 
 ## Libraries in islands
 
-An island may use Preact and whatever you list in `przegladarka`: [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#przegladarka). Everything an island imports goes to the browser, so import only what you need.
+An island may use Preact and whatever you list in `browser-imports`: [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#browser-imports). Everything an island imports goes to the browser, so import only what you need.
 
 ## Read on
 

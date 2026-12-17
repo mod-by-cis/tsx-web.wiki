@@ -47,7 +47,7 @@ Dodatkowo Deno zapisuje w `deno.lock` sumy kontrolne pobranych plików. Gdy plik
 
 ## Biblioteki w przeglądarce
 
-Wyspa może użyć tylko bibliotek z listy `przegladarka` w [Ustawieniach](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#przegladarka). Muszą mieć adres `https://`, bo przeglądarka nie zna `jsr:`.
+Wyspa może użyć tylko bibliotek z listy `browser-imports` w [Ustawieniach](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#browser-imports). Muszą mieć adres `https://`, bo przeglądarka nie zna `jsr:`.
 
 ## Inne miejsca
 

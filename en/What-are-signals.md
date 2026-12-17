@@ -49,7 +49,7 @@ In `deno.json`, in `imports`:
 In `ConfigTSXWEB.toml`:
 
 ```toml
-przegladarka = [ "preact", "preact/", "@preact/signals" ]
+browser-imports = [ "preact", "preact/", "@preact/signals" ]
 ```
 
 Preact 11 needs signals from version 2.11.4 up.

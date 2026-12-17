@@ -1,6 +1,6 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Nowy-projekt) · **English**
 
-One command creates a new project. `init` asks seven questions, writes the files, and you can run the site at once.
+One command creates a new project. `init` asks five questions, writes the files, and you can run the site at once.
 
 ## What you need
 
@@ -29,19 +29,19 @@ deno run -A tsx-web/mod.ts init project-name
 
 `init` then adds a `links` field to `deno.json` with the path to that folder. Deno takes the package from disk, not from JSR.
 
-## Seven questions
+## Five questions
 
 Every question is in English and in Polish. `Enter` picks the default. The letter `t` means `[t]rue` and `[t]ak`, the letter `n` means `[n]o` and `[n]ie`. `y` for `yes` works too.
 
 | Question | What it sets |
 | --- | --- |
-| Page title | `tytul` in `ConfigTSXWEB.toml`; the folder name by default |
-| Page language code | `jezyk`, e.g. `pl`, `en-GB` |
+| Page title | `title` in `ConfigTSXWEB.toml`; the folder name by default |
+| Page language code | `lang`, e.g. `pl`, `en-GB` |
 | Run entirely without Node? | `loader`: see [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#loader) |
 | Add `.vscode/extensions.json`? | recommends the TypeScript 7 extension; "yes" by default when running without Node |
-| Add Tec? | code colouring: [Code (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec) |
-| Add Tex? | mathematical formulae: [Formulae (Tex)](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex) |
 | Add `types/`? | [type definitions](https://github.com/mod-by-cis/tsx-web/wiki/Type-definitions) and `tsconfig.json` for the editor |
+
+`init` does not ask about code colouring ([Tec](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec)) and formulae ([Tex](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex)). Every project has them from the start.
 
 Without a terminal, for example in automation, `init` asks nothing and takes the defaults.
 

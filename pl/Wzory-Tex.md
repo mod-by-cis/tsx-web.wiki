@@ -3,7 +3,7 @@
 Tex pokazuje wzory matematyczne. Piszesz je w składni [LaTeX](https://www.latex-project.org/).
 
 ```tsx
-import { tex, texBlok } from "@cis/tsx-web/tex";
+import { tex, texBlok } from "@cis/tsx-web/pipes/tex";
 
 <p>Pole koła: {tex`\pi r^2`}</p>
 

@@ -65,9 +65,9 @@ It could replace `tsc.exe` before our own loader exists. For now it is experimen
 
 ## Where it is in the code
 
-- [`core/engine/loader-select.ts`](https://github.com/mod-by-cis/tsx-web/blob/main/core/engine/loader-select.ts): choosing the loader, and what a loader must accept and return
-- [`core/engine/loader-without-node.ts`](https://github.com/mod-by-cis/tsx-web/blob/main/core/engine/loader-without-node.ts): the place our own loader will take
-- [`core/engine/loader-with-node.ts`](https://github.com/mod-by-cis/tsx-web/blob/main/core/engine/loader-with-node.ts): the current default loader
+- [`core/loader/select.ts`](https://github.com/mod-by-cis/tsx-web/blob/main/core/loader/select.ts): choosing the loader, and what a loader must accept and return
+- [`core/loader/without-node.ts`](https://github.com/mod-by-cis/tsx-web/blob/main/core/loader/without-node.ts): the place our own loader will take
+- [`core/loader/with-node.ts`](https://github.com/mod-by-cis/tsx-web/blob/main/core/loader/with-node.ts): the current default loader
 
 ## Read on
 

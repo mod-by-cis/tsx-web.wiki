@@ -3,7 +3,7 @@
 `Table` to siatka, na której układasz części strony. Najpierw mówisz, ile ma kolumn i wierszy, potem kładziesz na niej pola.
 
 ```tsx
-import { Box, Col, powtorz, Row, Table } from "@cis/tsx-web/table";
+import { Box, Col, powtorz, Row, Table } from "@cis/tsx-web/widget/table";
 
 <Table cols={[ "1fr", "2fr" ]} rows={[ "auto", "auto" ]} gapX="1rem" gapY="1rem">
 	<Row row={1}>Cały pierwszy wiersz</Row>

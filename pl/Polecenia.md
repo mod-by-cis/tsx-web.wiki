@@ -52,6 +52,7 @@ Pierwszy zapis jest dla PowerShell, drugi dla Linuksa i Maca.
 
 ```sh
 deno run -A jsr:@cis/tsx-web init nazwa-projektu
+deno run -A jsr:@cis/tsx-web outdated
 deno run -A jsr:@cis/tsx-web list
 deno run -A jsr:@cis/tsx-web stop 8001
 deno run -A jsr:@cis/tsx-web stop all
@@ -60,10 +61,26 @@ deno run -A jsr:@cis/tsx-web stop all
 Z dysku zamiast `jsr:@cis/tsx-web` podajesz ścieżkę, np. `../tsx-web/mod.ts`.
 
 - `init` tworzy projekt: [Nowy projekt](https://github.com/mod-by-cis/tsx-web/wiki/Nowy-projekt).
+- `outdated` pokazuje biblioteki, które mają nowszą wersję.
 - `list` pokazuje działające serwery TSX-WEB: port, rodzaj, numer procesu i folder.
 - `stop 8001` zatrzymuje serwer na tym porcie.
 - `stop all` zatrzymuje wszystkie serwery TSX-WEB.
 - samo `stop` niczego nie zatrzymuje, tylko pokazuje listę.
+
+### Nowsze wersje bibliotek
+
+`outdated` czyta `deno.json` i pyta esm.sh oraz JSR o najnowsze wersje:
+
+```
+preact  11.2.0  → 11.3.0
+katex   0.19.1  = up to date / aktualna
+```
+
+- niczego nie zmienia, wersję wpisujesz sam
+- inny folder podajesz na końcu: `outdated nazwa-projektu`
+- w folderze bez `deno.json` sprawdza wersje, które `init` wpisuje do nowych projektów
+
+Deno ma podobne polecenie, [`deno outdated`](https://docs.deno.com/runtime/reference/cli/outdated/), ale ono nie sprawdza adresów `https://esm.sh`.
 
 ### Dlaczego `stop` jest bezpieczne
 

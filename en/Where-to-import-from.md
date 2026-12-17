@@ -47,7 +47,7 @@ In addition, Deno saves checksums of fetched files in `deno.lock`. When a file a
 
 ## Libraries in the browser
 
-An island can use only libraries from the `przegladarka` list in [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#przegladarka). They must have an `https://` address, because the browser does not know `jsr:`.
+An island can use only libraries from the `browser-imports` list in [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#browser-imports). They must have an `https://` address, because the browser does not know `jsr:`.
 
 ## Other places
 

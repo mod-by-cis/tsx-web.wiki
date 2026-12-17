@@ -5,12 +5,19 @@ You import ready-made parts from the `@cis/tsx-web` package. Each has its own ad
 | Address | What it gives | Page |
 | --- | --- | --- |
 | `@cis/tsx-web` | `start` | [Start file](https://github.com/mod-by-cis/tsx-web/wiki/Start-file) |
-| `@cis/tsx-web/guidebar` | `RoutesGuide` | [Navigation (RoutesGuide)](https://github.com/mod-by-cis/tsx-web/wiki/Navigation-RoutesGuide) |
+| `@cis/tsx-web/routes/guidebar` | `RoutesGuide` | [Navigation (RoutesGuide)](https://github.com/mod-by-cis/tsx-web/wiki/Navigation-RoutesGuide) |
 | `@cis/tsx-web/island` | `island` | [Islands](https://github.com/mod-by-cis/tsx-web/wiki/Islands) |
-| `@cis/tsx-web/title` | `Title`, `TitleSection`, `TitleArticle` | [Headings (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Headings-Title) |
-| `@cis/tsx-web/table` | `Table`, `Box`, `Row`, `Col`, `powtorz` | [Table](https://github.com/mod-by-cis/tsx-web/wiki/Table-widget) |
-| `@cis/tsx-web/tec` | `tec`, `tecs`, `Tec` | [Code (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec) |
-| `@cis/tsx-web/tex` | `tex`, `texBlok`, `Tex` | [Formulae (Tex)](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex) |
+| `@cis/tsx-web/routes/bindtitle` | `Title` | [Headings (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Headings-Title) |
+| `@cis/tsx-web/widget/title` | `TitleSection`, `TitleArticle` | [Headings (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Headings-Title) |
+| `@cis/tsx-web/widget/table` | `Table`, `Box`, `Row`, `Col`, `powtorz` | [Table](https://github.com/mod-by-cis/tsx-web/wiki/Table-widget) |
+| `@cis/tsx-web/pipes/tec` | `tec`, `tecs`, `Tec` | [Code (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec) |
+| `@cis/tsx-web/pipes/tex` | `tex`, `texBlok`, `Tex` | [Formulae (Tex)](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex) |
+
+The beginning of the address says what a part is:
+
+- `routes`: addresses and navigation
+- `pipes`: writing code and formulae; they are in every project
+- `widget`: ready-made components, optional
 
 ## `@cis/tsx-web` or `jsr:@cis/tsx-web`
 
@@ -34,9 +41,9 @@ Island code runs in the browser, so not every import makes sense there.
 | Address | Page | Island |
 | --- | --- | --- |
 | `/island` | yes | yes |
-| `/title`, `/table`, `/tec` | yes | yes |
-| `/tex` | yes | no: formulae are made on the server |
-| `/guidebar` | yes | no: navigation is made on the server |
+| `/routes/bindtitle`, `/widget/title`, `/widget/table`, `/pipes/tec` | yes | yes |
+| `/pipes/tex` | yes | no: formulae are made on the server |
+| `/routes/guidebar` | yes | no: navigation is made on the server |
 
 ## Styles
 
@@ -45,9 +52,9 @@ The parts have their own CSS. It goes only to pages that use them. You do not ha
 ## An example page
 
 ```tsx
-import { RoutesGuide } from "@cis/tsx-web/guidebar";
-import { tec } from "@cis/tsx-web/tec";
-import { Title } from "@cis/tsx-web/title";
+import { RoutesGuide } from "@cis/tsx-web/routes/guidebar";
+import { tec } from "@cis/tsx-web/pipes/tec";
+import { Title } from "@cis/tsx-web/routes/bindtitle";
 
 export const tytul = "About cats";
 export const guide = RoutesGuide( { pos: "B", name: "Cats" } );

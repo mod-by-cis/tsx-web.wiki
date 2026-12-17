@@ -3,7 +3,8 @@
 Trzy widżety do nagłówków. Każdy sam robi **kotwicę**, czyli adres do tego miejsca na stronie, np. `/koty#o-kotach`.
 
 ```tsx
-import { Title, TitleArticle, TitleSection } from "@cis/tsx-web/title";
+import { Title } from "@cis/tsx-web/routes/bindtitle";
+import { TitleArticle, TitleSection } from "@cis/tsx-web/widget/title";
 ```
 
 ## `Title`: sam nagłówek

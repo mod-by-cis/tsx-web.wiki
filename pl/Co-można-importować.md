@@ -5,12 +5,19 @@ Z paczki `@cis/tsx-web` importujesz gotowe części. Każda ma własny adres, wi
 | Adres | Co daje | Strona |
 | --- | --- | --- |
 | `@cis/tsx-web` | `start` | [Plik startowy](https://github.com/mod-by-cis/tsx-web/wiki/Plik-startowy) |
-| `@cis/tsx-web/guidebar` | `RoutesGuide` | [Nawigacja (RoutesGuide)](https://github.com/mod-by-cis/tsx-web/wiki/Nawigacja-RoutesGuide) |
+| `@cis/tsx-web/routes/guidebar` | `RoutesGuide` | [Nawigacja (RoutesGuide)](https://github.com/mod-by-cis/tsx-web/wiki/Nawigacja-RoutesGuide) |
 | `@cis/tsx-web/island` | `island` | [Wyspy](https://github.com/mod-by-cis/tsx-web/wiki/Wyspy) |
-| `@cis/tsx-web/title` | `Title`, `TitleSection`, `TitleArticle` | [Nagłówki (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Nagłówki-Title) |
-| `@cis/tsx-web/table` | `Table`, `Box`, `Row`, `Col`, `powtorz` | [Tabela (Table)](https://github.com/mod-by-cis/tsx-web/wiki/Tabela-Table) |
-| `@cis/tsx-web/tec` | `tec`, `tecs`, `Tec` | [Kod (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec) |
-| `@cis/tsx-web/tex` | `tex`, `texBlok`, `Tex` | [Wzory (Tex)](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex) |
+| `@cis/tsx-web/routes/bindtitle` | `Title` | [Nagłówki (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Nagłówki-Title) |
+| `@cis/tsx-web/widget/title` | `TitleSection`, `TitleArticle` | [Nagłówki (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Nagłówki-Title) |
+| `@cis/tsx-web/widget/table` | `Table`, `Box`, `Row`, `Col`, `powtorz` | [Tabela (Table)](https://github.com/mod-by-cis/tsx-web/wiki/Tabela-Table) |
+| `@cis/tsx-web/pipes/tec` | `tec`, `tecs`, `Tec` | [Kod (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec) |
+| `@cis/tsx-web/pipes/tex` | `tex`, `texBlok`, `Tex` | [Wzory (Tex)](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex) |
+
+Początek adresu mówi, czym jest dana część:
+
+- `routes`: adresy i nawigacja
+- `pipes`: zapis kodu i wzorów; są w każdym projekcie
+- `widget`: gotowe komponenty, opcjonalne
 
 ## `@cis/tsx-web` czy `jsr:@cis/tsx-web`
 
@@ -34,9 +41,9 @@ Kod wyspy działa w przeglądarce, więc nie każdy import ma tam sens.
 | Adres | Strona | Wyspa |
 | --- | --- | --- |
 | `/island` | tak | tak |
-| `/title`, `/table`, `/tec` | tak | tak |
-| `/tex` | tak | nie: wzory powstają na serwerze |
-| `/guidebar` | tak | nie: nawigacja powstaje na serwerze |
+| `/routes/bindtitle`, `/widget/title`, `/widget/table`, `/pipes/tec` | tak | tak |
+| `/pipes/tex` | tak | nie: wzory powstają na serwerze |
+| `/routes/guidebar` | tak | nie: nawigacja powstaje na serwerze |
 
 ## Style
 
@@ -45,9 +52,9 @@ Części mają własny CSS. Trafia on tylko na strony, które ich używają. Nie
 ## Przykład strony
 
 ```tsx
-import { RoutesGuide } from "@cis/tsx-web/guidebar";
-import { tec } from "@cis/tsx-web/tec";
-import { Title } from "@cis/tsx-web/title";
+import { RoutesGuide } from "@cis/tsx-web/routes/guidebar";
+import { tec } from "@cis/tsx-web/pipes/tec";
+import { Title } from "@cis/tsx-web/routes/bindtitle";
 
 export const tytul = "O kotach";
 export const guide = RoutesGuide( { pos: "B", name: "Koty" } );

@@ -3,7 +3,7 @@
 `RoutesGuide` mówi, gdzie strona stoi w nawigacji, czyli w pasku na górze (guidebar).
 
 ```tsx
-import { RoutesGuide } from "@cis/tsx-web/guidebar";
+import { RoutesGuide } from "@cis/tsx-web/routes/guidebar";
 
 export const guide = RoutesGuide( { pos: "A1a", name: "Wzory", tag: "1.1" } );
 ```

@@ -62,7 +62,7 @@ export default island( import.meta.url, Kalendarz, ( { dzien }: { dzien: Date } 
 
 ## Biblioteki w wyspach
 
-Wyspa może używać Preacta i tego, co wpiszesz do `przegladarka`: [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#przegladarka). Wszystko, co wyspa importuje, trafia do przeglądarki, więc importuj tylko to, co potrzebne.
+Wyspa może używać Preacta i tego, co wpiszesz do `browser-imports`: [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#browser-imports). Wszystko, co wyspa importuje, trafia do przeglądarki, więc importuj tylko to, co potrzebne.
 
 ## Czytaj dalej
 

@@ -3,9 +3,9 @@
 `ConfigTSXWEB.toml` to plik z ustawieniami strony. Leży w głównym folderze projektu, obok `start.ts`. Ma cztery klucze, a każdy jest opcjonalny.
 
 ```toml
-jezyk = "pl"
-tytul = "Moja strona"
-przegladarka = [ "preact", "preact/" ]
+lang = "pl"
+title = "Moja strona"
+browser-imports = [ "preact", "preact/" ]
 loader = "loader without node"
 ```
 
@@ -15,18 +15,18 @@ Format pliku to [TOML](https://toml.io/pl/). Znak `#` zaczyna komentarz.
 
 | Klucz | Wartość | Domyślnie |
 | --- | --- | --- |
-| `jezyk` | napis | `"pl"` |
-| `tytul` | napis | `"tsx-web"` |
-| `przegladarka` | lista napisów | `[ "preact", "preact/" ]` |
+| `lang` | napis | `"pl"` |
+| `title` | napis | `"tsx-web"` |
+| `browser-imports` | lista napisów | `[ "preact", "preact/" ]` |
 | `loader` | jedna z dwóch nazw | `"@deno/loader with node:fs"` |
 
 Bez pliku obowiązują wszystkie wartości domyślne. **Literówka w nazwie klucza zatrzymuje serwer** i pokazuje listę dozwolonych nazw. Dzięki temu błędne ustawienie nie zostanie po cichu pominięte.
 
-## `jezyk`
+## `lang`
 
 Trafia do `<html lang="…">`. Korzystają z niego czytniki ekranu, wyszukiwarki, tłumacze i przeglądarka, na przykład przy dzieleniu wyrazów. Kody: [atrybut `lang` w MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang).
 
-## `tytul`
+## `title`
 
 Tytuł na karcie przeglądarki dla każdej strony, która nie ma własnego. Własny tytuł podajesz w pliku strony:
 
@@ -34,7 +34,7 @@ Tytuł na karcie przeglądarki dla każdej strony, która nie ma własnego. Wła
 export const tytul = "Kontakt";
 ```
 
-## `przegladarka`
+## `browser-imports`
 
 Biblioteki, których mogą używać [wyspy](https://github.com/mod-by-cis/tsx-web/wiki/Wyspy), czyli kod działający w przeglądarce. Każda nazwa z listy musi być w `imports` w `deno.json` i wskazywać adres `https://`. Przeglądarka nie rozumie adresów `jsr:` ani `npm:`.
 
@@ -49,7 +49,7 @@ W `deno.json`:
 W `ConfigTSXWEB.toml`:
 
 ```toml
-przegladarka = [ "preact", "preact/", "@preact/signals" ]
+browser-imports = [ "preact", "preact/", "@preact/signals" ]
 ```
 
 Dopisek `?external=preact` sprawia, że sygnały użyją tego samego Preacta co strona: [Czym jest esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-esm-sh).

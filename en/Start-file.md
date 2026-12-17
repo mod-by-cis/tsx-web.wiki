@@ -4,10 +4,12 @@
 
 ```ts
 import { start } from "@cis/tsx-web";
+import hljs from "highlight.js/lib/common";
+import katex from "katex";
 import * as preact from "preact";
 import { renderToString } from "preact-render-to-string";
 
-export default await start( import.meta.url, { preact, renderToString } );
+export default await start( import.meta.url, { preact, renderToString, hljs, katex } );
 ```
 
 ## What happens here
@@ -22,24 +24,13 @@ A package on JSR may not fetch anything from `https://` addresses, and we take P
 
 This has a benefit: the site and the framework share **one copy** of Preact. With two copies, hooks and contexts would not work. You choose the Preact version yourself in `deno.json`.
 
-## Add-ons
+## Four libraries
 
-Code colouring and formulae are supplied here too:
+- `preact` and `renderToString` draw the pages
+- `hljs` colours the code in [Tec](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec)
+- `katex` draws the formulae in [Tex](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex)
 
-```ts
-import { start } from "@cis/tsx-web";
-import hljs from "highlight.js/lib/common";
-import katex from "katex";
-import * as preact from "preact";
-import { renderToString } from "preact-render-to-string";
-
-export default await start( import.meta.url, { preact, renderToString, hljs, katex } );
-```
-
-- `hljs` is needed for [Tec](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec) with colours
-- `katex` is needed for [Tex](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex)
-
-When something is missing, the error says exactly what to add.
+`init` writes all of them. If you remove `hljs` or `katex` and a page uses it, the error says exactly what to add.
 
 ## Types
 

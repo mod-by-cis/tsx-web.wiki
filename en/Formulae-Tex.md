@@ -3,7 +3,7 @@
 Tex shows mathematical formulae. You write them in [LaTeX](https://www.latex-project.org/) syntax.
 
 ```tsx
-import { tex, texBlok } from "@cis/tsx-web/tex";
+import { tex, texBlok } from "@cis/tsx-web/pipes/tex";
 
 <p>Area of a circle: {tex`\pi r^2`}</p>
 

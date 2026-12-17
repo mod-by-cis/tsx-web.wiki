@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/New-project)
 
-Nowy projekt tworzysz jednym poleceniem. `init` zadaje siedem pytań, zapisuje pliki i od razu możesz uruchomić stronę.
+Nowy projekt tworzysz jednym poleceniem. `init` zadaje pięć pytań, zapisuje pliki i od razu możesz uruchomić stronę.
 
 ## Co musisz mieć
 
@@ -29,19 +29,19 @@ deno run -A tsx-web/mod.ts init nazwa-projektu
 
 Wtedy `init` dopisuje do `deno.json` pole `links` ze ścieżką do tego folderu. Deno bierze paczkę z dysku, a nie z JSR.
 
-## Siedem pytań
+## Pięć pytań
 
 Każde pytanie jest po angielsku i po polsku. `Enter` wybiera wartość domyślną. Litera `t` znaczy `[t]rue` i `[t]ak`, litera `n` znaczy `[n]o` i `[n]ie`.
 
 | Pytanie | Co ustawia |
 | --- | --- |
-| Tytuł strony | `tytul` w `ConfigTSXWEB.toml`; domyślnie nazwa folderu |
-| Kod języka strony | `jezyk`, np. `pl`, `en-GB` |
+| Tytuł strony | `title` w `ConfigTSXWEB.toml`; domyślnie nazwa folderu |
+| Kod języka strony | `lang`, np. `pl`, `en-GB` |
 | Całkowicie bez Node? | `loader`: zobacz [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#loader) |
 | Dodać `.vscode/extensions.json`? | polecane rozszerzenie TypeScript 7; przy „bez Node” domyślnie „tak” |
-| Dodać Tec? | kolorowanie kodu: [Kod (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec) |
-| Dodać Tex? | wzory matematyczne: [Wzory (Tex)](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex) |
 | Dodać `types/`? | [definicje typów](https://github.com/mod-by-cis/tsx-web/wiki/Definicje-typów) i `tsconfig.json` dla edytora |
+
+O kolorowanie kodu ([Tec](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec)) i wzory ([Tex](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex)) `init` nie pyta. Każdy projekt ma je od razu.
 
 Bez terminala, na przykład w automacie, `init` nie pyta i bierze wartości domyślne.
 

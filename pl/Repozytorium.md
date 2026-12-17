@@ -30,16 +30,37 @@ Wyjątkowe pominięcie: `git commit --no-verify`.
 | Miejsce | Co zawiera |
 | --- | --- |
 | `mod.ts` | wejście paczki: `start` i polecenia |
-| `core/engine/` | silnik: serwer, strony, wyspy, loadery, ustawienia |
-| `core/addons/` | Tec i Tex |
-| `core/common/` | drobne części wspólne |
-| `widget/` | Title i Table |
-| `cli/` | polecenia `init`, `list`, `stop` |
+| `core/` | silnik: tylko to, bez czego strona się nie pokaże |
+| `cli/` | używanie silnika: `init`, `list`, `stop`, testy, eksport |
+| `widget/` | gotowe widgety, opcjonalne |
 | `templates/` | pliki, które `init` kopiuje do projektu |
 | `types/` | [definicje typów](https://github.com/mod-by-cis/tsx-web/wiki/Definicje-typów) |
 | `book/` | ta dokumentacja, osobne repozytorium |
 
-Nazwy w `core/engine/` zaczynają się od tematu: `server-`, `page-`, `client-`, `loader-`, `config-`, `paths-`, `addons-`, `preact-`. W spisie plików rzeczy z jednego tematu stoją więc obok siebie.
+Foldery są podzielone według tego, **czym się coś zajmuje**, a nie na przeglądarkę i serwer.
+
+### W `core/`
+
+| Folder | Czym się zajmuje |
+| --- | --- |
+| `server/` | uruchamia serwer, podaje obrazy i czcionki |
+| `routes/` | nawigacja, kotwice, `Title`, strona 404 |
+| `page/` | szkielet strony, style, wyspy |
+| `pipes/` | `Tec` i `Tex` |
+| `loader/` | zamienia TypeScript i TSX na JavaScript |
+| `config/` | czyta `ConfigTSXWEB.toml` i `deno.json` |
+| `paths/` | gdzie leży projekt, a gdzie paczka |
+| `preact/` | Preact podany przez projekt |
+
+### W `cli/`
+
+| Folder | Czym się zajmuje |
+| --- | --- |
+| `init/` | tworzy projekt |
+| `dev/` | wolny port i przeładowanie strony przy testach |
+| `servers/` | `list`, `stop` i spis działających serwerów |
+
+`core/` nie bierze niczego z `cli/` ani z `widget/`. Łączy je `mod.ts`.
 
 ## Dokumentacja w `book/`
 

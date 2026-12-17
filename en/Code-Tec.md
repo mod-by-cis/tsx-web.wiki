@@ -3,7 +3,7 @@
 Tec shows code on the page literally, just as you type it. It can also colour it.
 
 ```tsx
-import { tec, tecs } from "@cis/tsx-web/tec";
+import { tec, tecs } from "@cis/tsx-web/pipes/tec";
 ```
 
 ## Inline and in a block

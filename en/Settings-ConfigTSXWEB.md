@@ -3,32 +3,30 @@
 `ConfigTSXWEB.toml` holds the settings of a site. It lives in the main folder of the project, next to `start.ts`. It has four keys, and every one is optional.
 
 ```toml
-jezyk = "en-GB"
-tytul = "My site"
-przegladarka = [ "preact", "preact/" ]
+lang = "en-GB"
+title = "My site"
+browser-imports = [ "preact", "preact/" ]
 loader = "loader without node"
 ```
 
 The file format is [TOML](https://toml.io/en/). The `#` sign starts a comment.
 
-The key names are Polish: `jezyk` is "language", `tytul` is "title", `przegladarka` is "browser".
-
 ## All keys
 
 | Key | Value | Default |
 | --- | --- | --- |
-| `jezyk` | text | `"pl"` |
-| `tytul` | text | `"tsx-web"` |
-| `przegladarka` | list of texts | `[ "preact", "preact/" ]` |
+| `lang` | text | `"pl"` |
+| `title` | text | `"tsx-web"` |
+| `browser-imports` | list of texts | `[ "preact", "preact/" ]` |
 | `loader` | one of two names | `"@deno/loader with node:fs"` |
 
 Without the file, all defaults apply. **A typo in a key name stops the server** and shows the list of allowed names. A wrong setting is therefore never skipped quietly.
 
-## `jezyk`
+## `lang`
 
 Goes into `<html lang="…">`. Screen readers, search engines, translators and the browser use it, for example when hyphenating words. Codes: [the `lang` attribute on MDN](https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Global_attributes/lang).
 
-## `tytul`
+## `title`
 
 The title on the browser tab for every page without its own. A page sets its own title in its file:
 
@@ -36,7 +34,9 @@ The title on the browser tab for every page without its own. A page sets its own
 export const tytul = "Contact";
 ```
 
-## `przegladarka`
+The name `tytul` is Polish for "title".
+
+## `browser-imports`
 
 The libraries that [islands](https://github.com/mod-by-cis/tsx-web/wiki/Islands), the code running in the browser, may use. Every name on the list must be in `imports` in `deno.json` and point to an `https://` address. The browser does not understand `jsr:` or `npm:` addresses.
 
@@ -51,7 +51,7 @@ In `deno.json`:
 In `ConfigTSXWEB.toml`:
 
 ```toml
-przegladarka = [ "preact", "preact/", "@preact/signals" ]
+browser-imports = [ "preact", "preact/", "@preact/signals" ]
 ```
 
 The ending `?external=preact` makes signals use the same Preact as the site: [What is esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/What-is-esm-sh).

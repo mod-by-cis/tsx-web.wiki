@@ -30,16 +30,37 @@ To skip the guard in an exceptional case: `git commit --no-verify`.
 | Place | What it holds |
 | --- | --- |
 | `mod.ts` | the entry of the package: `start` and the commands |
-| `core/engine/` | the engine: server, pages, islands, loaders, settings |
-| `core/addons/` | Tec and Tex |
-| `core/common/` | small shared parts |
-| `widget/` | Title and Table |
-| `cli/` | the commands `init`, `list`, `stop` |
+| `core/` | the engine: only what a page cannot do without |
+| `cli/` | using the engine: `init`, `list`, `stop`, testing, export |
+| `widget/` | ready-made widgets, optional |
 | `templates/` | files that `init` copies to a project |
 | `types/` | [type definitions](https://github.com/mod-by-cis/tsx-web/wiki/Type-definitions) |
 | `book/` | this documentation, a separate repository |
 
-Names in `core/engine/` begin with their topic: `server-`, `page-`, `client-`, `loader-`, `config-`, `paths-`, `addons-`, `preact-`. In a file list, things from one topic therefore stand next to each other.
+Folders are divided by **what a thing deals with**, not into browser and server.
+
+### In `core/`
+
+| Folder | What it deals with |
+| --- | --- |
+| `server/` | starts the server, serves images and fonts |
+| `routes/` | navigation, anchors, `Title`, the 404 page |
+| `page/` | the skeleton of a page, styles, islands |
+| `pipes/` | `Tec` and `Tex` |
+| `loader/` | turns TypeScript and TSX into JavaScript |
+| `config/` | reads `ConfigTSXWEB.toml` and `deno.json` |
+| `paths/` | where the project is and where the package is |
+| `preact/` | Preact supplied by the project |
+
+### In `cli/`
+
+| Folder | What it deals with |
+| --- | --- |
+| `init/` | creates a project |
+| `dev/` | a free port and page reloading when testing |
+| `servers/` | `list`, `stop` and the register of running servers |
+
+`core/` takes nothing from `cli/` or `widget/`. `mod.ts` joins them.
 
 ## Documentation in `book/`
 

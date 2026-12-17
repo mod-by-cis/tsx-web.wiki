@@ -3,7 +3,7 @@
 `RoutesGuide` says where a page stands in the navigation, the bar at the top (guidebar).
 
 ```tsx
-import { RoutesGuide } from "@cis/tsx-web/guidebar";
+import { RoutesGuide } from "@cis/tsx-web/routes/guidebar";
 
 export const guide = RoutesGuide( { pos: "A1a", name: "Formulae", tag: "1.1" } );
 ```

@@ -4,10 +4,12 @@
 
 ```ts
 import { start } from "@cis/tsx-web";
+import hljs from "highlight.js/lib/common";
+import katex from "katex";
 import * as preact from "preact";
 import { renderToString } from "preact-render-to-string";
 
-export default await start( import.meta.url, { preact, renderToString } );
+export default await start( import.meta.url, { preact, renderToString, hljs, katex } );
 ```
 
 ## Co tu się dzieje
@@ -22,24 +24,13 @@ Paczka z JSR nie może pobierać niczego z adresów `https://`, a Preact bierzem
 
 Jest z tego pożytek: strona i framework mają **ten sam egzemplarz** Preacta. Z dwoma egzemplarzami hooki i konteksty by nie działały. Wersję Preacta wybierasz sam w `deno.json`.
 
-## Dodatki
+## Cztery biblioteki
 
-Kolorowanie kodu i wzory też podajesz tutaj:
+- `preact` i `renderToString` rysują strony
+- `hljs` koloruje kod w [Tec](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec)
+- `katex` rysuje wzory w [Tex](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex)
 
-```ts
-import { start } from "@cis/tsx-web";
-import hljs from "highlight.js/lib/common";
-import katex from "katex";
-import * as preact from "preact";
-import { renderToString } from "preact-render-to-string";
-
-export default await start( import.meta.url, { preact, renderToString, hljs, katex } );
-```
-
-- `hljs` jest potrzebne dla [Tec](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec) z kolorami
-- `katex` jest potrzebny dla [Tex](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex)
-
-Gdy czegoś brakuje, błąd mówi dokładnie, co dopisać.
+`init` wpisuje je wszystkie. Gdy usuniesz `hljs` albo `katex`, a strona ich używa, błąd powie dokładnie, co dopisać.
 
 ## Typy
 
