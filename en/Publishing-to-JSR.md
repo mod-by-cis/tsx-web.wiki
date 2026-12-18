@@ -40,6 +40,13 @@ Trial versions have an ending, e.g. `0.2.0-rc.1`. An ordinary range does not pic
 
 JSR also gives the package a [score](https://jsr.io/docs/scoring), among other things for descriptions and compatibility with runtimes.
 
+## In the next version
+
+Version `0.1.0` has a score of 94%. We will add the two missing points in the next version:
+
+- 🔏 **provenance:** the package will be published from GitHub Actions, not from the author's computer; every version will get an entry in a public transparency log
+- 🧭 **a second runtime:** JSR counts only Deno, Node.js, Bun, Cloudflare Workers and browsers, and Ende is not on that list; we will decide which runtime to add before that version
+
 ## Read on
 
 - [Publishing packages: JSR documentation](https://jsr.io/docs/publishing-packages)

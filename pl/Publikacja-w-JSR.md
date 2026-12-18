@@ -40,6 +40,13 @@ Wersje próbne mają dopisek, np. `0.2.0-rc.1`. Zwykły zakres takich wersji nie
 
 JSR daje też paczce [ocenę](https://jsr.io/docs/scoring), między innymi za opisy i zgodność ze środowiskami.
 
+## W następnej wersji
+
+Wersja `0.1.0` ma ocenę 94%. Brakujące dwa punkty dodamy w kolejnej wersji:
+
+- 🔏 **pochodzenie (provenance):** paczka będzie publikowana z GitHub Actions, a nie z komputera autora; każda wersja dostanie wpis w publicznym dzienniku przejrzystości
+- 🧭 **drugie środowisko:** JSR liczy tylko Deno, Node.js, Bun, Cloudflare Workers i przeglądarki, a Ende na tej liście nie ma; które środowisko dojdzie, ustalimy przed tą wersją
+
 ## Czytaj dalej
 
 - [Publikowanie paczek: dokumentacja JSR](https://jsr.io/docs/publishing-packages)
