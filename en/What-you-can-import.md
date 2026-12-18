@@ -9,9 +9,9 @@ You import ready-made parts from the `@cis/tsx-web` package. Each has its own ad
 | `@cis/tsx-web/page/hydration` | `hydrate` | [Hydration](https://github.com/mod-by-cis/tsx-web/wiki/Hydration) |
 | `@cis/tsx-web/routes/bindtitle` | `Title` | [Headings (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Headings-Title) |
 | `@cis/tsx-web/widget/title` | `TitleSection`, `TitleArticle` | [Headings (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Headings-Title) |
-| `@cis/tsx-web/widget/table` | `Table`, `Box`, `Row`, `Col`, `powtorz` | [Table](https://github.com/mod-by-cis/tsx-web/wiki/Table-widget) |
+| `@cis/tsx-web/widget/table` | `Table`, `Box`, `Row`, `Col`, `repeat` | [Table](https://github.com/mod-by-cis/tsx-web/wiki/Table-widget) |
 | `@cis/tsx-web/pipes/tec` | `tec`, `tecs`, `Tec` | [Code (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec) |
-| `@cis/tsx-web/pipes/tex` | `tex`, `texBlok`, `Tex` | [Formulae (Tex)](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex) |
+| `@cis/tsx-web/pipes/tex` | `tex`, `texBlock`, `Tex` | [Formulae (Tex)](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex) |
 
 The beginning of the address says what a part is:
 
@@ -29,7 +29,7 @@ It is the same package.
 
 ```json
 "imports": {
-	"@cis/tsx-web": "jsr:@cis/tsx-web@^0.1.0"
+	"@cis/tsx-web": "jsr:@cis/tsx-web@^0.1.0-beta.1"
 }
 ```
 
@@ -57,7 +57,7 @@ import { RoutesGuide } from "@cis/tsx-web/routes/guidebar";
 import { tec } from "@cis/tsx-web/pipes/tec";
 import { Title } from "@cis/tsx-web/routes/bindtitle";
 
-export const tytul = "About cats";
+export const title = "About cats";
 export const guide = RoutesGuide( { pos: "B", name: "Cats" } );
 
 export default function AboutCats() {
@@ -70,4 +70,4 @@ export default function AboutCats() {
 }
 ```
 
-`tytul` is the page title; the name is Polish.
+`title` is the page title; the name is Polish.

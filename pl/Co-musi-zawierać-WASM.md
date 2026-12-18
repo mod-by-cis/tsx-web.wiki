@@ -26,7 +26,7 @@ Do pokazania strony wystarczy z WASI 0.3:
 | uruchamianie programów | TypeScript 7 | zniknie z własnym loaderem |
 | numer procesu, zatrzymywanie | `list`, `stop` | gospodarz albo polecenie „zakończ” w serwerze |
 | blokady plików | spis serwerów | gospodarz albo pytanie portu, czy odpowiada |
-| śledzenie zmian plików | `czytaj-pisz` | sprawdzanie dat co chwilę albo gospodarz |
+| śledzenie zmian plików | `dev` | sprawdzanie dat co chwilę albo gospodarz |
 | nazwa systemu | ścieżki Windows | WASI ma jeden zapis ścieżek, z `/` |
 | ustawianie zmiennych | port dla `deno serve` | niepotrzebne, port otworzymy sami |
 | folder tymczasowy | pliki dla TypeScriptu 7 | zniknie z własnym loaderem |

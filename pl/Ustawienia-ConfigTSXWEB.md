@@ -31,7 +31,7 @@ Trafia do `<html lang="…">`. Korzystają z niego czytniki ekranu, wyszukiwarki
 Tytuł na karcie przeglądarki dla każdej strony, która nie ma własnego. Własny tytuł podajesz w pliku strony:
 
 ```tsx
-export const tytul = "Kontakt";
+export const title = "Kontakt";
 ```
 
 ## `browser-imports`

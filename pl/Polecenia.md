@@ -6,24 +6,24 @@ Są dwa rodzaje poleceń. Pierwsze uruchamiasz **w projekcie** przez `deno task`
 
 | Polecenie | Kiedy | Co robi |
 | --- | --- | --- |
-| `deno task czytaj-pisz` | piszesz stronę | serwer testowy, przeładowuje stronę po zapisaniu pliku |
-| `deno task czytaj` | pokazujesz stronę | serwer pod stałym adresem |
+| `deno task dev` | piszesz stronę | serwer testowy, przeładowuje stronę po zapisaniu pliku |
+| `deno task start` | pokazujesz stronę | serwer pod stałym adresem |
 | `deno task ghpages` | publikujesz pliki | zapisuje gotową stronę w `dist/` |
 
-### `czytaj-pisz`: do pracy
+### `dev`: do pracy
 
 Serwer pilnuje całego projektu poza `dist/`, `__to_delete/` i `.git/`. Po zmianie uruchamia się od nowa, a otwarta strona sama się przeładowuje.
 
 Gdy port 8000 jest zajęty, bierze następny wolny i mówi o tym. Po zapisaniu pliku zostaje pod tym samym adresem.
 
-### `czytaj`: stały adres
+### `start`: stały adres
 
 Port jest ustalony z góry, domyślnie 8000. Gdy jest zajęty, serwer się **nie** uruchomi i pokaże błąd. Tak ma być: strona pod stałym adresem nie może po cichu przenieść się gdzie indziej.
 
 Inny port wpisujesz w `deno.json`:
 
 ```json
-"czytaj": "deno serve -A --port=80 start.ts"
+"start": "deno serve -A --port=80 start.ts"
 ```
 
 Więcej opcji: [`deno serve`](https://docs.deno.com/runtime/reference/cli/serve/).
@@ -36,14 +36,14 @@ Zapisuje całą stronę w folderze `dist/` jako HTML, CSS i JavaScript. Taki fol
 - powstaje też `404.html`
 - ożywiane komponenty działają, bo ich kod jest zapisany jako JavaScript
 
-Strona projektu na GitHub Pages leży pod podadresem, np. `/moj-projekt/`. Podaj go w zmiennej `BAZA`:
+Strona projektu na GitHub Pages leży pod podadresem, np. `/moj-projekt/`. Podaj go w zmiennej `BASE`:
 
 ```powershell
-$env:BAZA = "/moj-projekt/"; deno task ghpages
+$env:BASE = "/moj-projekt/"; deno task ghpages
 ```
 
 ```sh
-BAZA=/moj-projekt/ deno task ghpages
+BASE=/moj-projekt/ deno task ghpages
 ```
 
 Pierwszy zapis jest dla PowerShell, drugi dla Linuksa i Maca.
@@ -95,10 +95,10 @@ Spis leży w folderze użytkownika:
 
 | Zmienna | Do czego |
 | --- | --- |
-| `PRZELADUJ=1` | włącza tryb testów; ustawia ją `czytaj-pisz` |
-| `BAZA` | podadres strony w `ghpages` |
+| `RELOAD=1` | włącza tryb testów; ustawia ją `dev` |
+| `BASE` | podadres strony w `ghpages` |
 | `TSGO` | pełna ścieżka do TypeScriptu 7: [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#loader) |
-| `DENO_SERVE_ADDRESS` | adres, od którego `czytaj-pisz` szuka wolnego portu, np. `tcp:0.0.0.0:9000` |
+| `DENO_SERVE_ADDRESS` | adres, od którego `dev` szuka wolnego portu, np. `tcp:0.0.0.0:9000` |
 
 ## Czytaj dalej
 

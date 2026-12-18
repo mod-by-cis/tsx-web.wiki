@@ -7,7 +7,7 @@ What TSX-WEB wants to know about itself and the computer, and which programs it 
 | Function | What for | When | In WASI |
 | --- | --- | --- | --- |
 | `args` ([Deno](https://docs.deno.com/api/deno/~/Deno.args), [Ende](https://docs.ende.sh/api/ende/~/Ende.args)) | the commands `init`, `list`, `stop`, `ghpages` | **site** | `get-arguments` |
-| `env.get` (`env` ([Deno](https://docs.deno.com/api/deno/~/Deno.env), [Ende](https://docs.ende.sh/api/ende/~/Ende.env))) | variables, e.g. `PRZELADUJ` and `BAZA` | **site** | `get-environment` |
+| `env.get` (`env` ([Deno](https://docs.deno.com/api/deno/~/Deno.env), [Ende](https://docs.ende.sh/api/ende/~/Ende.env))) | variables, e.g. `RELOAD` and `BASE` | **site** | `get-environment` |
 | `env.set` (`env` ([Deno](https://docs.deno.com/api/deno/~/Deno.env), [Ende](https://docs.ende.sh/api/ende/~/Ende.env))) | passing a free port to `deno serve` | testing | none |
 | `cwd` ([Deno](https://docs.deno.com/api/deno/~/Deno.cwd), [Ende](https://docs.ende.sh/api/ende/~/Ende.cwd)) | the folder in which the command was run | init, register | `get-initial-cwd` |
 | `exit` ([Deno](https://docs.deno.com/api/deno/~/Deno.exit), [Ende](https://docs.ende.sh/api/ende/~/Ende.exit)) | ending the program with code 0 or 1 | export, init, register | `exit-with-code` |

@@ -30,7 +30,7 @@ Three numbers according to [SemVer](https://semver.org/): `1.4.2`.
 
 While the first number is `0`, the rule is stricter: the second number already means a breaking change. That is why `^0.1.0` in a project takes `0.1.5` but not `0.2.0`.
 
-Trial versions have an ending, e.g. `0.1.0-alpha.1`. An ordinary range does not pick them.
+Trial versions have an ending, e.g. `0.1.0-beta.1`. An ordinary range does not pick them: `^0.1.0` does not take `0.1.0-beta.1`. That is why `init` writes a range with the ending, e.g. `^0.1.0-beta.1`.
 
 ## What JSR insists on
 

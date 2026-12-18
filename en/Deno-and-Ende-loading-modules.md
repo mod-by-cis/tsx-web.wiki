@@ -25,7 +25,7 @@ The least visible part, and the hardest to replace. Deno and Ende take a `.tsx` 
 | `import.meta.url` | where this file is from, where the project is | **site** |
 | `import.meta.main` | whether the package was run as a command | init, register |
 | the `links` field | the package from disk instead of JSR | working on TSX-WEB |
-| `deno task` | the commands `czytaj`, `czytaj-pisz`, `ghpages` | convenience |
+| `deno task` | the commands `start`, `dev`, `ghpages` | convenience |
 
 ## Does WASI have this
 

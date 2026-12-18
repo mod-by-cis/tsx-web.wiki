@@ -9,9 +9,9 @@ Z paczki `@cis/tsx-web` importujesz gotowe części. Każda ma własny adres, wi
 | `@cis/tsx-web/page/hydration` | `hydrate` | [Ożywianie (hydration)](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration) |
 | `@cis/tsx-web/routes/bindtitle` | `Title` | [Nagłówki (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Nagłówki-Title) |
 | `@cis/tsx-web/widget/title` | `TitleSection`, `TitleArticle` | [Nagłówki (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Nagłówki-Title) |
-| `@cis/tsx-web/widget/table` | `Table`, `Box`, `Row`, `Col`, `powtorz` | [Tabela (Table)](https://github.com/mod-by-cis/tsx-web/wiki/Tabela-Table) |
+| `@cis/tsx-web/widget/table` | `Table`, `Box`, `Row`, `Col`, `repeat` | [Tabela (Table)](https://github.com/mod-by-cis/tsx-web/wiki/Tabela-Table) |
 | `@cis/tsx-web/pipes/tec` | `tec`, `tecs`, `Tec` | [Kod (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec) |
-| `@cis/tsx-web/pipes/tex` | `tex`, `texBlok`, `Tex` | [Wzory (Tex)](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex) |
+| `@cis/tsx-web/pipes/tex` | `tex`, `texBlock`, `Tex` | [Wzory (Tex)](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex) |
 
 Początek adresu mówi, czym jest dana część:
 
@@ -29,7 +29,7 @@ To ta sama paczka.
 
 ```json
 "imports": {
-	"@cis/tsx-web": "jsr:@cis/tsx-web@^0.1.0"
+	"@cis/tsx-web": "jsr:@cis/tsx-web@^0.1.0-beta.1"
 }
 ```
 
@@ -57,7 +57,7 @@ import { RoutesGuide } from "@cis/tsx-web/routes/guidebar";
 import { tec } from "@cis/tsx-web/pipes/tec";
 import { Title } from "@cis/tsx-web/routes/bindtitle";
 
-export const tytul = "O kotach";
+export const title = "O kotach";
 export const guide = RoutesGuide( { pos: "B", name: "Koty" } );
 
 export default function OKotach() {

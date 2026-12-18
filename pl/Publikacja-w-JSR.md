@@ -30,7 +30,7 @@ Trzy liczby według [SemVer](https://semver.org/lang/pl/): `1.4.2`.
 
 Dopóki pierwsza liczba to `0`, zasada jest ostrzejsza: zmianą psującą jest już druga liczba. Dlatego `^0.1.0` w projekcie weźmie `0.1.5`, ale `0.2.0` już nie.
 
-Wersje próbne mają dopisek, np. `0.1.0-alpha.1`. Zwykły zakres takich wersji nie wybiera.
+Wersje próbne mają dopisek, np. `0.1.0-beta.1`. Zwykły zakres takich wersji nie wybiera: `^0.1.0` nie weźmie `0.1.0-beta.1`. Dlatego `init` wpisuje zakres z dopiskiem, np. `^0.1.0-beta.1`.
 
 ## Czego pilnuje JSR
 

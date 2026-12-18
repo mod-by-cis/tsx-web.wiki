@@ -79,7 +79,7 @@ TSX-WEB itself is not in the project. The framework stays in the package, so you
 
 ```sh
 cd project-name
-deno task czytaj-pisz
+deno task dev
 ```
 
 The server prints the address, usually `http://localhost:8000/`. Change some text in `web/routes/index.tsx`, save the file, and the page reloads by itself. The other commands: [Commands](https://github.com/mod-by-cis/tsx-web/wiki/Commands).
@@ -99,7 +99,7 @@ deno run -A --reload jsr:@cis/tsx-web init
 
 ## What is in `deno.json`
 
-- `tasks`: the commands `czytaj`, `czytaj-pisz` and `ghpages`
+- `tasks`: the commands `start`, `dev` and `ghpages`
 - `imports`: where TSX-WEB, Preact and the add-ons come from; this is the [import map](https://github.com/mod-by-cis/tsx-web/wiki/Where-to-import-from)
 - `compilerOptions`: how to read [TSX](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX)
 

@@ -18,7 +18,7 @@ The column **When** says what a thing is needed for:
 | Word | Meaning |
 | --- | --- |
 | **site** | without it no page will show |
-| testing | reloading and a free port in `czytaj-pisz` |
+| testing | reloading and a free port in `dev` |
 | export | `ghpages` |
 | init | creating a project |
 | register | `list` and `stop` |

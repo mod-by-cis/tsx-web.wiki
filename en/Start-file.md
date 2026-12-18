@@ -34,7 +34,7 @@ This has a benefit: the site and the framework share **one copy** of Preact. Wit
 
 ## Types
 
-`@cis/tsx-web` also exports types: `Podane` (what `start` accepts), `Serwer` (what it returns), `PodanyPreact`, `PodanyHljs` and `PodanyKatex`. You do not need them day to day.
+`@cis/tsx-web` also exports types: `Provided` (what `start` accepts), `Server` (what it returns), `ProvidedPreact`, `ProvidedHljs` and `ProvidedKatex`. You do not need them day to day.
 
 ## Read on
 

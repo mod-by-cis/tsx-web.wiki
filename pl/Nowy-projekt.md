@@ -79,7 +79,7 @@ Samego TSX-WEB w projekcie nie ma. Framework zostaje w paczce, więc nową wersj
 
 ```sh
 cd nazwa-projektu
-deno task czytaj-pisz
+deno task dev
 ```
 
 Serwer wypisze adres, zwykle `http://localhost:8000/`. Zmień tekst w `web/routes/index.tsx`, zapisz plik, a strona sama się przeładuje. Reszta poleceń: [Polecenia](https://github.com/mod-by-cis/tsx-web/wiki/Polecenia).
@@ -99,7 +99,7 @@ deno run -A --reload jsr:@cis/tsx-web init
 
 ## Co jest w `deno.json`
 
-- `tasks`: polecenia `czytaj`, `czytaj-pisz` i `ghpages`
+- `tasks`: polecenia `start`, `dev` i `ghpages`
 - `imports`: skąd brać TSX-WEB, Preact i dodatki; to [mapa importów](https://github.com/mod-by-cis/tsx-web/wiki/Skąd-importować)
 - `compilerOptions`: jak czytać [TSX](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX)
 

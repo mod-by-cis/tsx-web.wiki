@@ -6,26 +6,24 @@ There are two kinds of commands. The first you run **in a project** with `deno t
 
 | Command | When | What it does |
 | --- | --- | --- |
-| `deno task czytaj-pisz` | you are writing the site | test server, reloads the page when you save a file |
-| `deno task czytaj` | you are showing the site | server at a fixed address |
+| `deno task dev` | you are writing the site | test server, reloads the page when you save a file |
+| `deno task start` | you are showing the site | server at a fixed address |
 | `deno task ghpages` | you are publishing files | saves the finished site in `dist/` |
 
-The names are Polish: `czytaj` means "read", `czytaj-pisz` means "read and write".
-
-### `czytaj-pisz`: for work
+### `dev`: for work
 
 The server watches the whole project except `dist/`, `__to_delete/` and `.git/`. After a change it restarts, and the open page reloads by itself.
 
 When port 8000 is in use, it takes the next free one and says so. After you save a file it stays at the same address.
 
-### `czytaj`: a fixed address
+### `start`: a fixed address
 
 The port is set in advance, 8000 by default. When it is in use, the server does **not** start and shows an error. That is intended: a site at a fixed address must not quietly move somewhere else.
 
 Set another port in `deno.json`:
 
 ```json
-"czytaj": "deno serve -A --port=80 start.ts"
+"start": "deno serve -A --port=80 start.ts"
 ```
 
 More options: [`deno serve`](https://docs.deno.com/runtime/reference/cli/serve/).
@@ -38,14 +36,14 @@ Saves the whole site in the `dist/` folder as HTML, CSS and JavaScript. You can 
 - `404.html` is created too
 - hydrated components work, because their code is saved as JavaScript
 
-A project site on GitHub Pages lives under a sub-address, e.g. `/my-project/`. Pass it in the `BAZA` variable:
+A project site on GitHub Pages lives under a sub-address, e.g. `/my-project/`. Pass it in the `BASE` variable:
 
 ```powershell
-$env:BAZA = "/my-project/"; deno task ghpages
+$env:BASE = "/my-project/"; deno task ghpages
 ```
 
 ```sh
-BAZA=/my-project/ deno task ghpages
+BASE=/my-project/ deno task ghpages
 ```
 
 The first form is for PowerShell, the second for Linux and Mac.
@@ -97,10 +95,10 @@ The register is in the user's folder:
 
 | Variable | What for |
 | --- | --- |
-| `PRZELADUJ=1` | turns on testing mode; set by `czytaj-pisz` |
-| `BAZA` | sub-address of the site in `ghpages` |
+| `RELOAD=1` | turns on testing mode; set by `dev` |
+| `BASE` | sub-address of the site in `ghpages` |
 | `TSGO` | full path to TypeScript 7: [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#loader) |
-| `DENO_SERVE_ADDRESS` | the address from which `czytaj-pisz` looks for a free port, e.g. `tcp:0.0.0.0:9000` |
+| `DENO_SERVE_ADDRESS` | the address from which `dev` looks for a free port, e.g. `tcp:0.0.0.0:9000` |
 
 ## Read on
 

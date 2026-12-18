@@ -42,7 +42,7 @@ The gap is included in the width, so twice `50%` fits in one row.
 When the code is in a variable, use the component:
 
 ```tsx
-<Tec blok lang="rust">{text}</Tec>
+<Tec block lang="rust">{text}</Tec>
 ```
 
 ## Where the colours come from

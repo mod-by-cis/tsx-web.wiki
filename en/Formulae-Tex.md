@@ -3,17 +3,17 @@
 Tex shows mathematical formulae. You write them in [LaTeX](https://www.latex-project.org/) syntax.
 
 ```tsx
-import { tex, texBlok } from "@cis/tsx-web/pipes/tex";
+import { tex, texBlock } from "@cis/tsx-web/pipes/tex";
 
 <p>Area of a circle: {tex`\pi r^2`}</p>
 
-{texBlok`
+{texBlock`
 	x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
 `}
 ```
 
 - `tex` is a formula in a sentence
-- `texBlok` is a centred formula on its own line
+- `texBlock` is a centred formula on its own line
 
 You type backslashes and braces normally. Only `${…}` inserts a value from the code:
 

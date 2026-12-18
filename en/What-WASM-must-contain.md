@@ -26,7 +26,7 @@ To show a page, this much of WASI 0.3 is enough:
 | running programs | TypeScript 7 | will disappear with our own loader |
 | process number, stopping | `list`, `stop` | the host, or a "finish" command in the server |
 | file locks | the register of servers | the host, or asking the port whether it answers |
-| watching files for changes | `czytaj-pisz` | checking dates every moment, or the host |
+| watching files for changes | `dev` | checking dates every moment, or the host |
 | the name of the system | Windows paths | WASI has one way of writing paths, with `/` |
 | setting variables | the port for `deno serve` | not needed; we will open the port ourselves |
 | a temporary folder | files for TypeScript 7 | will disappear with our own loader |

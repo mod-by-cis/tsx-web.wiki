@@ -3,7 +3,7 @@
 `Table` to siatka, na której układasz części strony. Najpierw mówisz, ile ma kolumn i wierszy, potem kładziesz na niej pola.
 
 ```tsx
-import { Box, Col, powtorz, Row, Table } from "@cis/tsx-web/widget/table";
+import { Box, Col, repeat, Row, Table } from "@cis/tsx-web/widget/table";
 
 <Table cols={[ "1fr", "2fr" ]} rows={[ "auto", "auto" ]} gapX="1rem" gapY="1rem">
 	<Row row={1}>Cały pierwszy wiersz</Row>
@@ -36,10 +36,10 @@ Numery zaczynają się od 1. `Box` bez `start` trafia na następne wolne miejsce
 
 Przy odstępach używaj `fr`, a nie procentów: 40% + 60% + odstęp nie zmieści się w tabeli.
 
-Wiele takich samych kolumn daje `powtorz`:
+Wiele takich samych kolumn daje `repeat`:
 
 ```tsx
-<Table cols={powtorz( 12, "max" )} rows={[ "auto" ]}>…</Table>
+<Table cols={repeat( 12, "max" )} rows={[ "auto" ]}>…</Table>
 ```
 
 ## Cała tabela

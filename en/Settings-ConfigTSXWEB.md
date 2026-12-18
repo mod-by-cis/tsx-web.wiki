@@ -31,10 +31,10 @@ Goes into `<html lang="…">`. Screen readers, search engines, translators and t
 The title on the browser tab for every page without its own. A page sets its own title in its file:
 
 ```tsx
-export const tytul = "Contact";
+export const title = "Contact";
 ```
 
-The name `tytul` is Polish for "title".
+The name `title` is Polish for "title".
 
 ## `browser-imports`
 

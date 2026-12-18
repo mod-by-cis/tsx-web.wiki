@@ -7,7 +7,7 @@ Co TSX-WEB chce wiedzieć o sobie i o komputerze oraz jakie programy uruchamia. 
 | Funkcja | Do czego | Kiedy | W WASI |
 | --- | --- | --- | --- |
 | `args` ([Deno](https://docs.deno.com/api/deno/~/Deno.args), [Ende](https://docs.ende.sh/api/ende/~/Ende.args)) | polecenia `init`, `list`, `stop`, `ghpages` | **strona** | `get-arguments` |
-| `env.get` (`env` ([Deno](https://docs.deno.com/api/deno/~/Deno.env), [Ende](https://docs.ende.sh/api/ende/~/Ende.env))) | zmienne, np. `PRZELADUJ` i `BAZA` | **strona** | `get-environment` |
+| `env.get` (`env` ([Deno](https://docs.deno.com/api/deno/~/Deno.env), [Ende](https://docs.ende.sh/api/ende/~/Ende.env))) | zmienne, np. `RELOAD` i `BASE` | **strona** | `get-environment` |
 | `env.set` (`env` ([Deno](https://docs.deno.com/api/deno/~/Deno.env), [Ende](https://docs.ende.sh/api/ende/~/Ende.env))) | przekazanie wolnego portu do `deno serve` | testy | nie ma |
 | `cwd` ([Deno](https://docs.deno.com/api/deno/~/Deno.cwd), [Ende](https://docs.ende.sh/api/ende/~/Ende.cwd)) | folder, w którym uruchomiono polecenie | init, spis | `get-initial-cwd` |
 | `exit` ([Deno](https://docs.deno.com/api/deno/~/Deno.exit), [Ende](https://docs.ende.sh/api/ende/~/Ende.exit)) | koniec programu z kodem 0 albo 1 | eksport, init, spis | `exit-with-code` |

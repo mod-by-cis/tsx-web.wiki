@@ -18,7 +18,7 @@ Kolumna **Kiedy** mówi, do czego rzecz jest potrzebna:
 | Słowo | Znaczenie |
 | --- | --- |
 | **strona** | bez tego nie pokaże się żadna strona |
-| testy | przeładowanie i wolny port w `czytaj-pisz` |
+| testy | przeładowanie i wolny port w `dev` |
 | eksport | `ghpages` |
 | init | tworzenie projektu |
 | spis | `list` i `stop` |

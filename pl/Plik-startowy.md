@@ -34,7 +34,7 @@ Jest z tego pożytek: strona i framework mają **ten sam egzemplarz** Preacta. Z
 
 ## Typy
 
-`@cis/tsx-web` eksportuje także typy: `Podane` (co przyjmuje `start`), `Serwer` (co zwraca), `PodanyPreact`, `PodanyHljs` i `PodanyKatex`. Na co dzień nie są potrzebne.
+`@cis/tsx-web` eksportuje także typy: `Provided` (co przyjmuje `start`), `Server` (co zwraca), `ProvidedPreact`, `ProvidedHljs` i `ProvidedKatex`. Na co dzień nie są potrzebne.
 
 ## Czytaj dalej
 

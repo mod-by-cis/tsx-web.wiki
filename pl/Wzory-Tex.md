@@ -3,17 +3,17 @@
 Tex pokazuje wzory matematyczne. Piszesz je w składni [LaTeX](https://www.latex-project.org/).
 
 ```tsx
-import { tex, texBlok } from "@cis/tsx-web/pipes/tex";
+import { tex, texBlock } from "@cis/tsx-web/pipes/tex";
 
 <p>Pole koła: {tex`\pi r^2`}</p>
 
-{texBlok`
+{texBlock`
 	x = \frac{-b \pm \sqrt{b^2 - 4ac}}{2a}
 `}
 ```
 
 - `tex` to wzór w zdaniu
-- `texBlok` to wzór na środku, w osobnej linii
+- `texBlock` to wzór na środku, w osobnej linii
 
 Ukośniki i klamry piszesz normalnie. Tylko `${…}` wstawia wartość z kodu:
 

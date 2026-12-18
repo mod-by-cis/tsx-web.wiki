@@ -61,11 +61,11 @@ Funkcję `jsx` daje [Preact](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jes
 **5. Wielka litera znaczy komponent.** `<karta>` to znacznik HTML, a `<Karta>` to Twoja funkcja.
 
 ```tsx
-function Karta( { tytul }: { tytul: string } ) {
-	return <h2>{tytul}</h2>;
+function Karta( { title }: { title: string } ) {
+	return <h2>{title}</h2>;
 }
 
-<Karta tytul="Koty" />;
+<Karta title="Koty" />;
 ```
 
 ## Różnice, na które trafisz w poradnikach

@@ -42,7 +42,7 @@ Odstęp jest wliczony w szerokość, więc dwa razy `50%` mieści się w jednym 
 Gdy kod masz w zmiennej, użyj komponentu:
 
 ```tsx
-<Tec blok lang="rust">{tekst}</Tec>
+<Tec block lang="rust">{tekst}</Tec>
 ```
 
 ## Skąd kolory
