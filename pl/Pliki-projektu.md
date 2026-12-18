@@ -71,8 +71,11 @@ Rura to nie dowolny komponent. Zapisuje się ją zawsze jako **szablon z tagiem*
 | --- | --- |
 | `` tag`treść` `` | `` tec`const x = 1;` ``, `` tex`a^2 + b^2` ``, `` texBlock`…` `` |
 | `` tag( parametry… )`treść` `` | `` tec( "ts" )`const x = 1;` ``, `` tecs( "ts" )`…` `` |
+| każda z nich, ze wstawkami `${…}` | `` tec( "ts" )`const x = ${2 + 3};` `` daje `const x = 5;` |
 
-Treść między odwrotnymi apostrofami jest w dowolnym wybranym języku: TypeScript, LaTeX albo innym. Rura zamienia ją na fragment strony. Plik `.pipe.tsx` może obok rury eksportować komponent, który ją rysuje (jak `Tec` i `Tex`), ale wejściem rury jest zawsze szablon z tagiem. Komponent, który przyjmuje tylko właściwości i dzieci, to element (`.element.tsx`).
+Treść między odwrotnymi apostrofami jest w dowolnym wybranym języku: TypeScript, LaTeX albo innym. Rura zamienia ją na fragment strony.
+
+W treści mogą być wstawki `${…}`. To zwykły JavaScript: liczy się przed rurą, a wynik wchodzi do treści jako tekst. Tak wstawisz do kodu albo wzoru wartość ze zmiennej, np. `` tex`r = ${promien}` ``. Gdy w Tec potrzebujesz dosłownego `${`, napisz `\${`. Plik `.pipe.tsx` może obok rury eksportować komponent, który ją rysuje (jak `Tec` i `Tex`), ale wejściem rury jest zawsze szablon z tagiem. Komponent, który przyjmuje tylko właściwości i dzieci, to element (`.element.tsx`).
 
 ## Kto wygrywa w CSS
 

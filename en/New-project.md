@@ -12,7 +12,7 @@ Node and npm are not needed.
 ## The command
 
 ```sh
-deno run -A --reload jsr:@cis/tsx-web@0.1.0-rc.1 init project-name
+deno run -A --reload jsr:@cis/tsx-web init project-name
 ```
 
 - `deno run` runs a program.
@@ -89,7 +89,7 @@ The server prints the address, usually `http://localhost:8000/`. Change some tex
 Go to the project folder and run `init` without a name:
 
 ```sh
-deno run -A --reload jsr:@cis/tsx-web@0.1.0-rc.1 init
+deno run -A --reload jsr:@cis/tsx-web init
 ```
 
 `init` **overwrites nothing**:

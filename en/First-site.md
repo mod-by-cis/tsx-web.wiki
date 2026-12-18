@@ -5,7 +5,7 @@ This page leads from an empty folder to a finished site on the internet. Each st
 ## 1. A new project
 
 ```sh
-deno run -A --reload jsr:@cis/tsx-web@0.1.0-rc.1 init my-site
+deno run -A --reload jsr:@cis/tsx-web init my-site
 cd my-site
 deno task dev
 ```

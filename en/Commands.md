@@ -60,7 +60,7 @@ The first form is for PowerShell, the second for Linux and Mac.
 ## Package commands
 
 ```sh
-deno run -A jsr:@cis/tsx-web@0.1.0-rc.1 init project-name
+deno run -A jsr:@cis/tsx-web init project-name
 deno run -A jsr:@cis/tsx-web outdated
 deno run -A jsr:@cis/tsx-web libs signals
 deno run -A jsr:@cis/tsx-web new page koty/czarne

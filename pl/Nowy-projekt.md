@@ -12,7 +12,7 @@ Node i npm nie są potrzebne.
 ## Polecenie
 
 ```sh
-deno run -A --reload jsr:@cis/tsx-web@0.1.0-rc.1 init nazwa-projektu
+deno run -A --reload jsr:@cis/tsx-web init nazwa-projektu
 ```
 
 - `deno run` uruchamia program.
@@ -89,7 +89,7 @@ Serwer wypisze adres, zwykle `http://localhost:8000/`. Zmień tekst w `web/route
 Wejdź do folderu projektu i uruchom `init` bez nazwy:
 
 ```sh
-deno run -A --reload jsr:@cis/tsx-web@0.1.0-rc.1 init
+deno run -A --reload jsr:@cis/tsx-web init
 ```
 
 `init` **niczego nie nadpisuje**:

@@ -5,7 +5,7 @@ Ta strona prowadzi od pustego folderu do gotowej strony w internecie. Każdy kro
 ## 1. Nowy projekt
 
 ```sh
-deno run -A --reload jsr:@cis/tsx-web@0.1.0-rc.1 init moja-strona
+deno run -A --reload jsr:@cis/tsx-web init moja-strona
 cd moja-strona
 deno task dev
 ```

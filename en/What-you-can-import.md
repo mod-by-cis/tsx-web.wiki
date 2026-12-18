@@ -30,7 +30,7 @@ It is the same package.
 
 ```json
 "imports": {
-	"@cis/tsx-web": "jsr:@cis/tsx-web@^0.1.0-rc.1"
+	"@cis/tsx-web": "jsr:@cis/tsx-web@^0.1.0"
 }
 ```
 

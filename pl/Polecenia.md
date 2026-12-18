@@ -60,7 +60,7 @@ Pierwszy zapis jest dla PowerShell, drugi dla Linuksa i Maca.
 ## Polecenia paczki
 
 ```sh
-deno run -A jsr:@cis/tsx-web@0.1.0-rc.1 init nazwa-projektu
+deno run -A jsr:@cis/tsx-web init nazwa-projektu
 deno run -A jsr:@cis/tsx-web outdated
 deno run -A jsr:@cis/tsx-web libs signals
 deno run -A jsr:@cis/tsx-web new page koty/czarne

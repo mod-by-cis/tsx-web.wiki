@@ -71,8 +71,11 @@ A pipe is not just any component. It is always written as a **tagged template** 
 | --- | --- |
 | `` tag`content` `` | `` tec`const x = 1;` ``, `` tex`a^2 + b^2` ``, `` texBlock`…` `` |
 | `` tag( parameters… )`content` `` | `` tec( "ts" )`const x = 1;` ``, `` tecs( "ts" )`…` `` |
+| either of them, with `${…}` inserts | `` tec( "ts" )`const x = ${2 + 3};` `` gives `const x = 5;` |
 
-The content between the backticks is in any chosen language: TypeScript, LaTeX or another. The pipe turns it into a piece of the page. A `.pipe.tsx` file may export, next to the pipe, a component that draws it (like `Tec` and `Tex`), but the input of a pipe is always a tagged template. A component that takes only properties and children is an element (`.element.tsx`).
+The content between the backticks is in any chosen language: TypeScript, LaTeX or another. The pipe turns it into a piece of the page.
+
+The content may hold `${…}` inserts. These are plain JavaScript: they are worked out before the pipe, and the result goes into the content as text. This is how you put a value from a variable into code or a formula, e.g. `` tex`r = ${radius}` ``. When you need a literal `${` in Tec, write `\${`. A `.pipe.tsx` file may export, next to the pipe, a component that draws it (like `Tec` and `Tex`), but the input of a pipe is always a tagged template. A component that takes only properties and children is an element (`.element.tsx`).
 
 ## Who wins in CSS
 
