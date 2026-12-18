@@ -4,11 +4,14 @@ How to release a new version of TSX-WEB on [JSR](https://github.com/mod-by-cis/t
 
 ## Step by step
 
-1. The first time, create the package `tsx-web` in the scope `@cis` at <https://jsr.io/new>.
-2. Change `version` in `deno.json`.
-3. Check the package: `deno publish --dry-run`.
-4. Make a commit. `deno publish` will not send files that are not saved in Git.
-5. Send it: `deno publish`. The browser opens and asks you to confirm.
+1. Change `version` in `deno.json`, e.g. to `0.1.2`.
+2. Check the package: `deno publish --dry-run`.
+3. Make a commit on the `main` branch and push it.
+4. Add a tag named like the version and push it: `git tag -a 0.1.2 -m "TSX-WEB 0.1.2"`, then `git push origin 0.1.2`.
+
+GitHub Actions does the rest (`.github/workflows/publish.yml`). It checks that the tag is on `main` and matches `version`, runs `deno fmt --check` and `deno lint`, and then `deno publish`. Publishing from GitHub Actions gives the package proof of origin (*provenance*) and an entry in a public transparency log. You can watch it in the repository's **Actions** tab.
+
+The GitHub release (the notes) is made separately, e.g. `gh release create 0.1.2 --notes-file …`.
 
 **A released version cannot be changed or replaced.** A mistake is corrected with the next version. A bad version can be *yanked*: new projects will not pick it, and old ones keep working.
 
@@ -40,12 +43,17 @@ Trial versions have an ending, e.g. `0.2.0-rc.1`. An ordinary range does not pic
 
 JSR also gives the package a [score](https://jsr.io/docs/scoring), among other things for descriptions and compatibility with runtimes.
 
-## In the next version
+## Runtimes
 
-Version `0.1.0` has a score of 94%. We will add the two missing points in the next version:
+Two runtimes are marked in the package settings on JSR:
 
-- 🔏 **provenance:** the package will be published from GitHub Actions, not from the author's computer; every version will get an entry in a public transparency log
-- 🧭 **a second runtime:** JSR counts only Deno, Node.js, Bun, Cloudflare Workers and browsers, and Ende is not on that list; we will decide which runtime to add before that version
+| Runtime | Compatible | Why |
+| --- | --- | --- |
+| 🦕 Deno | ✅ | the server and the commands (`mod.ts`) use the Deno API |
+| 🌐 browsers | ✅ | `page/*`, `pipes/tec`, `routes/bindtitle` and `elements/*` do not touch the Deno API; the engine sends them to the browser in hydrated components |
+| Node.js, Bun, Cloudflare Workers | ❌ | the server needs the Deno API |
+
+`pipes/tex` and `routes/guidebar` work only on the server: [What you can import](https://github.com/mod-by-cis/tsx-web/wiki/What-you-can-import). Ende is not on JSR's list, so it cannot be marked there.
 
 ## Read on
 

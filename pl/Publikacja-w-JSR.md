@@ -4,11 +4,14 @@ Jak wydać nową wersję TSX-WEB w [JSR](https://github.com/mod-by-cis/tsx-web/w
 
 ## Krok po kroku
 
-1. Za pierwszym razem utwórz paczkę `tsx-web` w zakresie `@cis` na <https://jsr.io/new>.
-2. Zmień `version` w `deno.json`.
-3. Sprawdź paczkę: `deno publish --dry-run`.
-4. Zrób commit. `deno publish` nie wyśle plików, które nie są zapisane w Git.
-5. Wyślij: `deno publish`. Otworzy się przeglądarka z prośbą o potwierdzenie.
+1. Zmień `version` w `deno.json`, np. na `0.1.2`.
+2. Sprawdź paczkę: `deno publish --dry-run`.
+3. Zrób commit na gałęzi `main` i wypchnij go.
+4. Dodaj tag o tej samej nazwie co wersja i wypchnij go: `git tag -a 0.1.2 -m "TSX-WEB 0.1.2"`, potem `git push origin 0.1.2`.
+
+Resztę robi GitHub Actions (`.github/workflows/publish.yml`). Sprawdza, czy tag leży na `main` i czy zgadza się z `version`, uruchamia `deno fmt --check` i `deno lint`, a potem `deno publish`. Publikacja z GitHub Actions daje paczce dowód pochodzenia (*provenance*) i wpis w publicznym dzienniku przejrzystości. Postęp widać w zakładce **Actions** repozytorium.
+
+Wydanie na GitHub (opis zmian) robisz osobno, np. `gh release create 0.1.2 --notes-file …`.
 
 **Wydanej wersji nie da się zmienić ani podmienić.** Błąd poprawia się następną wersją. Złą wersję można oznaczyć jako wycofaną (*yank*): nowe projekty jej nie wybiorą, a stare dalej działają.
 
@@ -40,12 +43,17 @@ Wersje próbne mają dopisek, np. `0.2.0-rc.1`. Zwykły zakres takich wersji nie
 
 JSR daje też paczce [ocenę](https://jsr.io/docs/scoring), między innymi za opisy i zgodność ze środowiskami.
 
-## W następnej wersji
+## Środowiska
 
-Wersja `0.1.0` ma ocenę 94%. Brakujące dwa punkty dodamy w kolejnej wersji:
+W ustawieniach paczki na JSR zaznaczone są dwa środowiska:
 
-- 🔏 **pochodzenie (provenance):** paczka będzie publikowana z GitHub Actions, a nie z komputera autora; każda wersja dostanie wpis w publicznym dzienniku przejrzystości
-- 🧭 **drugie środowisko:** JSR liczy tylko Deno, Node.js, Bun, Cloudflare Workers i przeglądarki, a Ende na tej liście nie ma; które środowisko dojdzie, ustalimy przed tą wersją
+| Środowisko | Zgodność | Dlaczego |
+| --- | --- | --- |
+| 🦕 Deno | ✅ | serwer i polecenia (`mod.ts`) używają API Deno |
+| 🌐 przeglądarki | ✅ | `page/*`, `pipes/tec`, `routes/bindtitle` i `elements/*` nie sięgają do API Deno; silnik wysyła je do przeglądarki w komponentach ożywianych |
+| Node.js, Bun, Cloudflare Workers | ❌ | serwer potrzebuje API Deno |
+
+`pipes/tex` i `routes/guidebar` działają tylko na serwerze: [Co można importować](https://github.com/mod-by-cis/tsx-web/wiki/Co-można-importować). Ende nie ma na liście JSR, więc nie da się go tam zaznaczyć.
 
 ## Czytaj dalej
 
