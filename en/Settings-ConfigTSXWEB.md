@@ -42,19 +42,21 @@ The libraries that [hydrated components](https://github.com/mod-by-cis/tsx-web/w
 
 Example: [signals](https://github.com/mod-by-cis/tsx-web/wiki/What-are-signals) in hydrated components.
 
-In `deno.json`:
+`init` writes them by itself. In `deno.json`:
 
 ```json
-"@preact/signals": "https://esm.sh/@preact/signals@2.12.0?external=preact"
+"@preact/signals": "https://esm.sh/@preact/signals@2.12.0?external=preact,@preact/signals-core",
+"@preact/signals/utils": "https://esm.sh/@preact/signals@2.12.0/utils?external=preact,@preact/signals-core,@preact/signals",
+"@preact/signals-core": "https://esm.sh/@preact/signals-core@1.15.0"
 ```
 
 In `ConfigTSXWEB.toml`:
 
 ```toml
-browser-imports = [ "preact", "preact/", "@preact/signals" ]
+browser-imports = [ "preact", "preact/", "@preact/signals", "@preact/signals/utils", "@preact/signals-core" ]
 ```
 
-The ending `?external=preact` makes signals use the same Preact as the site: [What is esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/What-is-esm-sh).
+The ending `?external=` makes signals use the same Preact as the site: [What is esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/What-is-esm-sh).
 
 You do not have to add `highlight.js/`. TSX-WEB adds it by itself when a hydrated component uses Tec.
 

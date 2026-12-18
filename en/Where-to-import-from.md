@@ -21,8 +21,8 @@ You write long addresses once, in `deno.json`, and give them short names:
 ```json
 "imports": {
 	"@/": "./",
-	"preact": "https://esm.sh/preact@11.2.0",
-	"preact/": "https://esm.sh/preact@11.2.0/"
+	"preact": "https://esm.sh/preact@11.3.0",
+	"preact/": "https://esm.sh/preact@11.3.0/"
 }
 ```
 
@@ -41,7 +41,7 @@ You write a new version in one place.
 
 ## Why give a version
 
-`https://esm.sh/preact` means "the newest". Tomorrow it may be another version, and the site will behave differently. `@11.2.0` always gives the same.
+`https://esm.sh/preact` means "the newest". Tomorrow it may be another version, and the site will behave differently. `@11.3.0` always gives the same.
 
 In addition, Deno saves checksums of fetched files in `deno.lock`. When a file at the same address changes, Deno reports it.
 

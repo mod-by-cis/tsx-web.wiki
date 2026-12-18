@@ -64,6 +64,17 @@ export default hydrate( import.meta.url, Calendar, ( { day }: { day: Date } ) =>
 
 A hydrated component may use Preact and whatever you list in `browser-imports`: [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#browser-imports). Everything it imports goes to the browser, so import only what you need.
 
+## An error in one component
+
+Every hydrated component comes alive on its own, inside an error boundary. When one throws an error in the browser, or its module does not load:
+
+- the HTML from the server stays in its place, as without JavaScript
+- the element gets the attribute `data-hydration-error` with the error text
+- the error goes to the browser console
+- the other components on the page keep working
+
+There is nothing to turn on. The boundary works only in the browser. An error while drawing on the server still stops the whole page.
+
 ## Read on
 
 - [What are signals](https://github.com/mod-by-cis/tsx-web/wiki/What-are-signals)

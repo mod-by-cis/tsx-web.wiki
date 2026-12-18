@@ -40,19 +40,21 @@ Biblioteki, których mogą używać [ożywiane komponenty](https://github.com/mo
 
 Przykład: [sygnały](https://github.com/mod-by-cis/tsx-web/wiki/Czym-są-sygnały) w ożywianych komponentach.
 
-W `deno.json`:
+`init` wpisuje je sam. W `deno.json`:
 
 ```json
-"@preact/signals": "https://esm.sh/@preact/signals@2.12.0?external=preact"
+"@preact/signals": "https://esm.sh/@preact/signals@2.12.0?external=preact,@preact/signals-core",
+"@preact/signals/utils": "https://esm.sh/@preact/signals@2.12.0/utils?external=preact,@preact/signals-core,@preact/signals",
+"@preact/signals-core": "https://esm.sh/@preact/signals-core@1.15.0"
 ```
 
 W `ConfigTSXWEB.toml`:
 
 ```toml
-browser-imports = [ "preact", "preact/", "@preact/signals" ]
+browser-imports = [ "preact", "preact/", "@preact/signals", "@preact/signals/utils", "@preact/signals-core" ]
 ```
 
-Dopisek `?external=preact` sprawia, że sygnały użyją tego samego Preacta co strona: [Czym jest esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-esm-sh).
+Dopisek `?external=` sprawia, że sygnały użyją tego samego Preacta co strona: [Czym jest esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-esm-sh).
 
 `highlight.js/` nie musisz dopisywać. TSX-WEB dodaje go sam, gdy ożywiany komponent używa Tec.
 

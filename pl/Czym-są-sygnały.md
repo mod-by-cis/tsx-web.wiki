@@ -38,19 +38,23 @@ Do jednego przełącznika wystarczy `useState`. Sygnały pomagają, gdy wiele cz
 
 ## Włączenie w TSX-WEB
 
-Sygnały są osobną biblioteką, więc trzeba je dodać w dwóch plikach.
+Sygnały są osobną biblioteką. `init` dodaje je sam, w dwóch plikach.
 
 W `deno.json`, w `imports`:
 
 ```json
-"@preact/signals": "https://esm.sh/@preact/signals@2.12.0?external=preact"
+"@preact/signals": "https://esm.sh/@preact/signals@2.12.0?external=preact,@preact/signals-core",
+"@preact/signals/utils": "https://esm.sh/@preact/signals@2.12.0/utils?external=preact,@preact/signals-core,@preact/signals",
+"@preact/signals-core": "https://esm.sh/@preact/signals-core@1.15.0"
 ```
 
 W `ConfigTSXWEB.toml`:
 
 ```toml
-browser-imports = [ "preact", "preact/", "@preact/signals" ]
+browser-imports = [ "preact", "preact/", "@preact/signals", "@preact/signals/utils", "@preact/signals-core" ]
 ```
+
+`@preact/signals/utils` to pomocnicze komponenty i hooki do sygnałów. `@preact/signals-core` to sam silnik sygnałów, bez Preacta.
 
 Preact 11 wymaga sygnałów od wersji 2.11.4.
 

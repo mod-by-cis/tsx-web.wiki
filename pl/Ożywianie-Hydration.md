@@ -64,6 +64,17 @@ export default hydrate( import.meta.url, Kalendarz, ( { dzien }: { dzien: Date }
 
 Ożywiany komponent może używać Preacta i tego, co wpiszesz do `browser-imports`: [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#browser-imports). Wszystko, co importuje, trafia do przeglądarki, więc importuj tylko to, co potrzebne.
 
+## Błąd w jednym komponencie
+
+Każdy ożywiany komponent ożywa osobno, w granicy błędów. Gdy jeden rzuci błąd w przeglądarce albo jego moduł się nie wczyta:
+
+- w jego miejscu zostaje HTML z serwera, tak jak bez JavaScriptu
+- element dostaje atrybut `data-hydration-error` z treścią błędu
+- błąd trafia do konsoli przeglądarki
+- pozostałe komponenty na stronie działają dalej
+
+Nic nie trzeba włączać. Granica działa tylko w przeglądarce. Błąd przy rysowaniu na serwerze nadal zatrzymuje całą stronę.
+
 ## Czytaj dalej
 
 - [Czym są sygnały](https://github.com/mod-by-cis/tsx-web/wiki/Czym-są-sygnały)

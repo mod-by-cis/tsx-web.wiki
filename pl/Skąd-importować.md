@@ -21,8 +21,8 @@ Długie adresy wpisujesz raz, w `deno.json`, i nadajesz im krótkie nazwy:
 ```json
 "imports": {
 	"@/": "./",
-	"preact": "https://esm.sh/preact@11.2.0",
-	"preact/": "https://esm.sh/preact@11.2.0/"
+	"preact": "https://esm.sh/preact@11.3.0",
+	"preact/": "https://esm.sh/preact@11.3.0/"
 }
 ```
 
@@ -41,7 +41,7 @@ Nową wersję wpisujesz w jednym miejscu.
 
 ## Dlaczego podawać wersję
 
-`https://esm.sh/preact` znaczy „najnowsza”. Jutro może to być inna wersja i strona zachowa się inaczej. Zapis `@11.2.0` zawsze daje to samo.
+`https://esm.sh/preact` znaczy „najnowsza”. Jutro może to być inna wersja i strona zachowa się inaczej. Zapis `@11.3.0` zawsze daje to samo.
 
 Dodatkowo Deno zapisuje w `deno.lock` sumy kontrolne pobranych plików. Gdy plik pod tym samym adresem się zmieni, Deno to zgłosi.
 

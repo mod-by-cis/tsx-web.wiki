@@ -50,15 +50,15 @@ Inny sposób na to samo to [sygnały](https://github.com/mod-by-cis/tsx-web/wiki
 
 ## Wersja
 
-`init` wpisuje Preact 11.2.0 do `deno.json`. Wersję zmieniasz w trzech miejscach naraz:
+`init` wpisuje Preact 11.3.0 do `deno.json`. Wersję zmieniasz w trzech miejscach naraz:
 
 ```json
-"preact": "https://esm.sh/preact@11.2.0",
-"preact/": "https://esm.sh/preact@11.2.0/",
-"preact-render-to-string": "https://esm.sh/preact-render-to-string@6.8.3"
+"preact": "https://esm.sh/preact@11.3.0",
+"preact/": "https://esm.sh/preact@11.3.0/",
+"preact-render-to-string": "https://esm.sh/preact-render-to-string@6.8.4?external=preact"
 ```
 
-Dwie pierwsze linie muszą mieć **tę samą** wersję. Inaczej powstaną dwa egzemplarze i hooki przestaną działać. Preact 11 wymaga `preact-render-to-string` od 6.8.2.
+Dwie pierwsze linie muszą mieć **tę samą** wersję. Trzecia ma dopisek `?external=preact`: bierze wtedy Preacta z tych dwóch linii. Inaczej powstaną dwa egzemplarze i hooki przestaną działać (błąd `Cannot read properties of undefined (reading '__H')`). Preact 11 wymaga `preact-render-to-string` od 6.8.2.
 
 ## Czytaj dalej
 

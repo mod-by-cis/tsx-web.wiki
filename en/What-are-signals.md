@@ -38,19 +38,23 @@ For a single switch `useState` is enough. Signals help when many parts of a page
 
 ## Turning them on in TSX-WEB
 
-Signals are a separate library, so you add them in two files.
+Signals are a separate library. `init` adds them by itself, in two files.
 
 In `deno.json`, in `imports`:
 
 ```json
-"@preact/signals": "https://esm.sh/@preact/signals@2.12.0?external=preact"
+"@preact/signals": "https://esm.sh/@preact/signals@2.12.0?external=preact,@preact/signals-core",
+"@preact/signals/utils": "https://esm.sh/@preact/signals@2.12.0/utils?external=preact,@preact/signals-core,@preact/signals",
+"@preact/signals-core": "https://esm.sh/@preact/signals-core@1.15.0"
 ```
 
 In `ConfigTSXWEB.toml`:
 
 ```toml
-browser-imports = [ "preact", "preact/", "@preact/signals" ]
+browser-imports = [ "preact", "preact/", "@preact/signals", "@preact/signals/utils", "@preact/signals-core" ]
 ```
+
+`@preact/signals/utils` holds helper components and hooks for signals. `@preact/signals-core` is the signal engine alone, without Preact.
 
 Preact 11 needs signals from version 2.11.4 up.
 
