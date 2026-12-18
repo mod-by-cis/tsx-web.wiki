@@ -24,8 +24,9 @@ export declare function add( a: number, b: number ): number;
 | --- | --- | --- |
 | `deno.d.ts` | all `Deno.…` functions | |
 | `ende.d.ts` | the same for Ende | 2026.12.12 |
-| `preact.d.ts` | Preact, hooks, JSX and `preact-render-to-string` | 11.2.0 |
+| `preact.d.ts` | Preact, hooks, JSX and `preact-render-to-string` | 11.3.0 |
 | `preact-signals.d.ts` | signals | 2.12.0 |
+| `remap.d.ts` | the same types under the names `@cis/tsx-web/remap/…` | |
 | `LICENSE-MIT.txt` | the licence of these definitions | |
 
 ## `deno.d.ts` or `ende.d.ts`

@@ -13,7 +13,7 @@ Write, save the file, and see the page in your browser straight away.
 
 ## How it works
 
-- **A folder is an address.** The file `site/routes/contact/index.tsx` is the page `/contact`.
+- **A folder is an address.** The file `web/routes/contact/index.tsx` is the page `/contact`.
 - **No build step.** TSX-WEB itself turns TypeScript and TSX into what the browser understands.
 - **Changes show at once.** In testing mode the page reloads when you save a file.
 - **The framework lives in the package.** Your project holds only your site, its settings and a short start file.

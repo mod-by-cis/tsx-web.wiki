@@ -50,10 +50,29 @@ You may keep components wherever you like, except `web/assets/`. The engine find
 | --- | --- |
 | `.hydration.tsx` | a component [hydrated](https://github.com/mod-by-cis/tsx-web/wiki/Hydration) in the browser |
 | `.element.tsx`, `.elements.tsx` | elements, that is new HTML tags |
-| `.pipe.tsx`, `.pipes.tsx` | syntax extensions, like [Tec](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec) and [Tex](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex) |
+| `.pipe.tsx`, `.pipes.tsx` | pipes: tagged templates, like [Tec](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec) and [Tex](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex) |
 | `.fragment.tsx`, `.fragments.tsx` | ready-made fragments of a page |
 
 A `.css` file with the same name goes only onto pages that use that component.
+
+A part's file may export `preview`, a function that returns an example of use. In `deno task dev` the page `/__parts` shows all parts and draws their previews:
+
+```tsx
+export const preview = () => <Card>sample content</Card>;
+```
+
+### What a pipe is
+
+A pipe is a kind of macro: it lets you get something by writing something else, or by describing it in some language. For example, a formula written in LaTeX becomes a drawn formula (KaTeX does that). Likewise, program code typed as plain text becomes a coloured code block (highlight.js does that).
+
+A pipe is not just any component. It is always written as a **tagged template** (a mechanism of JavaScript itself) in one of two forms:
+
+| Form | Example |
+| --- | --- |
+| `` tag`content` `` | `` tec`const x = 1;` ``, `` tex`a^2 + b^2` ``, `` texBlock`…` `` |
+| `` tag( parameters… )`content` `` | `` tec( "ts" )`const x = 1;` ``, `` tecs( "ts" )`…` `` |
+
+The content between the backticks is in any chosen language: TypeScript, LaTeX or another. The pipe turns it into a piece of the page. A `.pipe.tsx` file may export, next to the pipe, a component that draws it (like `Tec` and `Tex`), but the input of a pipe is always a tagged template. A component that takes only properties and children is an element (`.element.tsx`).
 
 ## Who wins in CSS
 

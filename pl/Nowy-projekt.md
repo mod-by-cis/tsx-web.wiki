@@ -12,7 +12,7 @@ Node i npm nie są potrzebne.
 ## Polecenie
 
 ```sh
-deno run -A --reload jsr:@cis/tsx-web init nazwa-projektu
+deno run -A --reload jsr:@cis/tsx-web@0.1.0-rc.1 init nazwa-projektu
 ```
 
 - `deno run` uruchamia program.
@@ -89,7 +89,7 @@ Serwer wypisze adres, zwykle `http://localhost:8000/`. Zmień tekst w `web/route
 Wejdź do folderu projektu i uruchom `init` bez nazwy:
 
 ```sh
-deno run -A --reload jsr:@cis/tsx-web init
+deno run -A --reload jsr:@cis/tsx-web@0.1.0-rc.1 init
 ```
 
 `init` **niczego nie nadpisuje**:
@@ -105,6 +105,7 @@ deno run -A --reload jsr:@cis/tsx-web init
 
 ## Czytaj dalej
 
+- [Pierwsza strona krok po kroku](https://github.com/mod-by-cis/tsx-web/wiki/Pierwsza-strona)
 - [Plik startowy](https://github.com/mod-by-cis/tsx-web/wiki/Plik-startowy)
 - [Ustawienia ConfigTSXWEB](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB)
 - [Co można importować](https://github.com/mod-by-cis/tsx-web/wiki/Co-można-importować)

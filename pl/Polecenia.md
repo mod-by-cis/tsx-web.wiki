@@ -14,6 +14,15 @@ Są dwa rodzaje poleceń. Pierwsze uruchamiasz **w projekcie** przez `deno task`
 
 Serwer pilnuje całego projektu poza `dist/`, `__to_delete/` i `.git/`. Po zmianie uruchamia się od nowa, a otwarta strona sama się przeładowuje.
 
+Błędy widać na stronie, a nie tylko w terminalu:
+
+- błąd przy starcie (np. zły `guide.pos`): serwer zostaje włączony i na każdy adres pokazuje stronę błędu z komunikatem i śladem stosu; po zapisaniu poprawki wraca sama
+- błąd przy rysowaniu strony: ta sama strona błędu z adresem zamiast gołego „500”
+- błąd ożywiania w przeglądarce: czerwony panel w prawym dolnym rogu
+- ostrzeżenia z [`[dev] warn-only`](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#dev): żółty pasek na górze strony
+
+Pod adresem `/__parts` jest lista wszystkich części, których używają strony: rodzaj, plik, strony, CSS i podgląd z eksportu `preview` ([Pliki projektu](https://github.com/mod-by-cis/tsx-web/wiki/Pliki-projektu)). Ta strona istnieje tylko w `dev`.
+
 Gdy port 8000 jest zajęty, bierze następny wolny i mówi o tym. Po zapisaniu pliku zostaje pod tym samym adresem.
 
 ### `start`: stały adres
@@ -51,8 +60,15 @@ Pierwszy zapis jest dla PowerShell, drugi dla Linuksa i Maca.
 ## Polecenia paczki
 
 ```sh
-deno run -A jsr:@cis/tsx-web init nazwa-projektu
+deno run -A jsr:@cis/tsx-web@0.1.0-rc.1 init nazwa-projektu
 deno run -A jsr:@cis/tsx-web outdated
+deno run -A jsr:@cis/tsx-web libs signals
+deno run -A jsr:@cis/tsx-web new page koty/czarne
+deno run -A jsr:@cis/tsx-web routes
+deno run -A jsr:@cis/tsx-web doctor
+deno run -A jsr:@cis/tsx-web fix-types
+deno run -A jsr:@cis/tsx-web check-remap
+deno run -A jsr:@cis/tsx-web fix-remap
 deno run -A jsr:@cis/tsx-web list
 deno run -A jsr:@cis/tsx-web stop 8001
 deno run -A jsr:@cis/tsx-web stop all
@@ -62,6 +78,13 @@ Z dysku zamiast `jsr:@cis/tsx-web` podajesz ścieżkę, np. `../tsx-web/mod.ts`.
 
 - `init` tworzy projekt: [Nowy projekt](https://github.com/mod-by-cis/tsx-web/wiki/Nowy-projekt).
 - `outdated` pokazuje biblioteki, które mają nowszą wersję.
+- `libs` wypisuje biblioteki z zestawu tsx-web: co z nich można zaimportować, z opisem i gotową linią importu. Ze słowem, np. `libs signals`, pokazuje tylko pasujące.
+- `new` tworzy plik z dobrą końcówką i szkieletem kodu: `new page koty/czarne`, `new hydration web/routes/koty/Licznik`, `new element code/Karta`, `new fragment code/Stopka`, `new layout koty`, `new state koty`. Obok powstaje pusty `.css`, chyba że dopiszesz `--no-css`. Istniejących plików nie nadpisuje. Zobacz [Pliki projektu](https://github.com/mod-by-cis/tsx-web/wiki/Pliki-projektu).
+- `routes` w folderze projektu wypisuje mapę stron: adres, tytuł (w nawiasie domyślny z `ConfigTSXWEB.toml`), `guide`, ramy `_layout.tsx` i pliki `_state.ts`, które obejmują stronę. Wczytuje strony jak serwer, ale portu nie otwiera.
+- `doctor` w folderze projektu robi wszystkie sprawdzenia bez uruchamiania serwera: pliki projektu, biblioteki w porównaniu ze spisem, strony (ramy, `guide`, zasięg `_state.ts`), komponenty ożywiane (czy loader zamienia je na JavaScript) osierocone pliki `.css` i `types/` w porównaniu z paczką. Każdy krok dostaje `ok`, `uwaga` albo `błąd`; przy błędzie kod wyjścia to 1.
+- `fix-types` odświeża `types/` plikami typów z paczki: brakujący tworzy, inny zastępuje (stara wersja idzie do `__to_delete/types/`), taki sam pomija. Innych plików w `types/` nie dotyka.
+- `check-remap` porównuje `deno.json` ze spisem bibliotek tsx-web; niczego nie zmienia.
+- `fix-remap` dopisuje i poprawia wiersze ze spisu w `deno.json` oraz nazwy w `browser-imports`: [Skąd importować](https://github.com/mod-by-cis/tsx-web/wiki/Skąd-importować).
 - `list` pokazuje działające serwery TSX-WEB: port, rodzaj, numer procesu i folder.
 - `stop 8001` zatrzymuje serwer na tym porcie.
 - `stop all` zatrzymuje wszystkie serwery TSX-WEB.

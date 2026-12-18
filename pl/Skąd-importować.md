@@ -49,6 +49,19 @@ Dodatkowo Deno zapisuje w `deno.lock` sumy kontrolne pobranych plików. Gdy plik
 
 Ożywiany komponent może użyć tylko bibliotek z listy `browser-imports` w [Ustawieniach](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#browser-imports). Muszą mieć adres `https://`, bo przeglądarka nie zna `jsr:`.
 
+## Zestaw tsx-web: `@cis/tsx-web/remap/…`
+
+Biblioteki, których tsx-web używa albo które oferuje, są spisane w paczce, w folderze `mapping/`: każda z wersją, adresem i listą tego, co z niej można zaimportować. `init` wpisuje je do `deno.json` dwa razy: pod zwykłą nazwą i pod nazwą z przedrostkiem `@cis/tsx-web/remap/`.
+
+```tsx
+import { useState } from "@cis/tsx-web/remap/preact/hooks";
+import { signal } from "@cis/tsx-web/remap/@preact/signals";
+```
+
+Taki import od razu mówi, że biblioteka pochodzi z zestawu tsx-web. Obie nazwy prowadzą do tego samego adresu, więc dają ten sam moduł. Zwykłe nazwy muszą zostać, bo biblioteki z esm.sh mają w swoim kodzie gołe `"preact"`.
+
+Wersje ustala tsx-web. Przy starcie silnik porównuje `deno.json` z tym spisem: inny adres zatrzymuje start, brak wiersza daje ostrzeżenie. W obu przypadkach silnik wypisuje wiersze do wpisania. Sam je dopisze polecenie `deno run -A jsr:@cis/tsx-web fix-remap`.
+
 ## Inne miejsca
 
 - [jsDelivr](https://www.jsdelivr.com/) i [unpkg](https://unpkg.com/): pliki z npm bez przerabiania. Nie każda paczka zadziała tak wprost.

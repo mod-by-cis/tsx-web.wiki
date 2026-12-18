@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB)
 
-`ConfigTSXWEB.toml` to plik z ustawieniami strony. Leży w głównym folderze projektu, obok `start.ts`. Ma cztery klucze, a każdy jest opcjonalny.
+`ConfigTSXWEB.toml` to plik z ustawieniami strony. Leży w głównym folderze projektu, obok `start.ts`. Ma cztery klucze i sekcję `[dev]`, a każde z nich jest opcjonalne.
 
 ```toml
 lang = "pl"
@@ -19,6 +19,7 @@ Format pliku to [TOML](https://toml.io/pl/). Znak `#` zaczyna komentarz.
 | `title` | napis | `"tsx-web"` |
 | `browser-imports` | lista napisów | `[ "preact", "preact/" ]` |
 | `loader` | jedna z dwóch nazw | `"@deno/loader with node:fs"` |
+| `[dev]` `warn-only` | lista nazw sprawdzeń | `[]` |
 
 Bez pliku obowiązują wszystkie wartości domyślne. **Literówka w nazwie klucza zatrzymuje serwer** i pokazuje listę dozwolonych nazw. Dzięki temu błędne ustawienie nie zostanie po cichu pominięte.
 
@@ -80,6 +81,23 @@ Ustawienie `TSGO` na stałe w Windows:
 ```
 
 Docelowo oba zastąpi własny loader w WebAssembly: [Cel 1: własny loader](https://github.com/mod-by-cis/tsx-web/wiki/Cel-1-własny-loader).
+
+## `[dev]`
+
+Sekcja dla `deno task dev`. Zamienia wybrane błędy na ostrzeżenia, żeby nie przerywały pisania strony:
+
+```toml
+[dev]
+warn-only = [ "guide", "state-scope" ]
+```
+
+| Wartość | Błąd | Co się dzieje zamiast |
+| --- | --- | --- |
+| `"guide"` | zła pozycja albo numer w `guide`, ta sama pozycja w dwóch stronach | strony nie ma w nawigacji |
+| `"state-scope"` | `_state.ts` spoza gałęzi strony | strona go używa |
+| `"libraries"` | inny adres biblioteki niż w spisie tsx-web | zostaje ostrzeżenie |
+
+Każde takie ostrzeżenie trafia do terminala i na żółty pasek na górze każdej strony. `start`, `ghpages` i `doctor` dalej zatrzymują się na tych błędach. Błędów, przy których strony nie da się narysować, wyłączyć się nie da. Sekcja musi stać na końcu pliku, po zwykłych kluczach.
 
 ## Czytaj dalej
 

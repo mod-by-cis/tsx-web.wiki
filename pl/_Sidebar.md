@@ -4,6 +4,7 @@
 
 - [Czym jest TSX-WEB](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX-WEB)
 - [Nowy projekt](https://github.com/mod-by-cis/tsx-web/wiki/Nowy-projekt)
+- [Pierwsza strona](https://github.com/mod-by-cis/tsx-web/wiki/Pierwsza-strona)
 - [Pliki projektu](https://github.com/mod-by-cis/tsx-web/wiki/Pliki-projektu)
 - [Polecenia](https://github.com/mod-by-cis/tsx-web/wiki/Polecenia)
 - [Edytor VS Code](https://github.com/mod-by-cis/tsx-web/wiki/Edytor-VS-Code)
@@ -15,6 +16,7 @@
 - [Plik startowy](https://github.com/mod-by-cis/tsx-web/wiki/Plik-startowy)
 - [Nawigacja (RoutesGuide)](https://github.com/mod-by-cis/tsx-web/wiki/Nawigacja-RoutesGuide)
 - [Ożywianie (hydration)](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration)
+- [Przykłady ożywiania](https://github.com/mod-by-cis/tsx-web/wiki/Przykłady-ożywiania)
 - [Nagłówki (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Nagłówki-Title)
 - [Tabela (Table)](https://github.com/mod-by-cis/tsx-web/wiki/Tabela-Table)
 - [Kod (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec)

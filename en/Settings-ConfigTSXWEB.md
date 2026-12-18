@@ -1,6 +1,6 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB) · **English**
 
-`ConfigTSXWEB.toml` holds the settings of a site. It lives in the main folder of the project, next to `start.ts`. It has four keys, and every one is optional.
+`ConfigTSXWEB.toml` holds the settings of a site. It lives in the main folder of the project, next to `start.ts`. It has four keys and a `[dev]` section, and every one of them is optional.
 
 ```toml
 lang = "en-GB"
@@ -19,6 +19,7 @@ The file format is [TOML](https://toml.io/en/). The `#` sign starts a comment.
 | `title` | text | `"tsx-web"` |
 | `browser-imports` | list of texts | `[ "preact", "preact/" ]` |
 | `loader` | one of two names | `"@deno/loader with node:fs"` |
+| `[dev]` `warn-only` | a list of check names | `[]` |
 
 Without the file, all defaults apply. **A typo in a key name stops the server** and shows the list of allowed names. A wrong setting is therefore never skipped quietly.
 
@@ -82,6 +83,23 @@ Setting `TSGO` permanently on Windows:
 ```
 
 In the end, our own loader in WebAssembly will replace both: [Goal 1: our own loader](https://github.com/mod-by-cis/tsx-web/wiki/Goal-1-our-own-loader).
+
+## `[dev]`
+
+A section for `deno task dev`. It turns chosen errors into warnings, so they do not stop you while you write a page:
+
+```toml
+[dev]
+warn-only = [ "guide", "state-scope" ]
+```
+
+| Value | Error | What happens instead |
+| --- | --- | --- |
+| `"guide"` | a wrong position or number in `guide`, the same position on two pages | the page is not in the navigation |
+| `"state-scope"` | a `_state.ts` from outside the page's branch | the page uses it |
+| `"libraries"` | a library address different from the tsx-web list | a warning remains |
+
+Every such warning goes to the terminal and to a yellow bar at the top of every page. `start`, `ghpages` and `doctor` still stop on these errors. Errors that make a page impossible to draw cannot be turned off. The section must stand at the end of the file, after the plain keys.
 
 ## Read on
 

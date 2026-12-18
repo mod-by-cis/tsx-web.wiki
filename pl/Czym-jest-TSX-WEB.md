@@ -13,7 +13,7 @@ Piszesz, zapisujesz plik i od razu widzisz stronę w przeglądarce.
 
 ## Jak to działa
 
-- **Folder to adres.** Plik `site/routes/kontakt/index.tsx` jest stroną `/kontakt`.
+- **Folder to adres.** Plik `web/routes/kontakt/index.tsx` jest stroną `/kontakt`.
 - **Bez budowania.** TSX-WEB sam zamienia TypeScript i TSX na to, co rozumie przeglądarka.
 - **Zmiana od razu widoczna.** W trybie testów strona przeładowuje się po zapisaniu pliku.
 - **Framework jest w paczce.** W projekcie masz tylko swoją stronę, ustawienia i krótki plik startowy.

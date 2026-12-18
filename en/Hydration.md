@@ -70,13 +70,33 @@ Every hydrated component comes alive on its own, inside an error boundary. When 
 
 - the HTML from the server stays in its place, as without JavaScript
 - the element gets the attribute `data-hydration-error` with the error text
-- the error goes to the browser console
+- the error goes to the browser console, and in `deno task dev` also to a red panel in the bottom right corner of the page
 - the other components on the page keep working
 
-There is nothing to turn on. The boundary works only in the browser. An error while drawing on the server still stops the whole page.
+There is nothing to turn on. This boundary works only in the browser. An error while drawing on the server stops the whole page, unless that place is guarded by `ErrorBoundary`.
+
+## Guard: `ErrorBoundary`
+
+It guards a chosen place on a page. When something inside throws an error, only that place fails, and the rest of the page is drawn:
+
+```tsx
+import { ErrorBoundary } from "@cis/tsx-web/page/error-boundary";
+
+<ErrorBoundary name="3D chart">
+	<Chart3D />
+</ErrorBoundary>
+```
+
+- it works on the server and in the browser, also inside a hydrated component
+- in `deno task dev` a red frame with the `name` and the message takes the place of the children
+- in `start` and `ghpages` that place is empty
+- the error always goes to the terminal (server) or the console (browser)
+
+The engine itself turns on `options.errorBoundaries` in Preact, without which `preact-render-to-string` does not catch errors on the server.
 
 ## Read on
 
+- [Hydration examples: canvas, three.js, SVG](https://github.com/mod-by-cis/tsx-web/wiki/Hydration-examples)
 - [What are signals](https://github.com/mod-by-cis/tsx-web/wiki/What-are-signals)
 - [What is Preact](https://github.com/mod-by-cis/tsx-web/wiki/What-is-Preact)
 - [Hooks in Preact](https://preactjs.com/guide/v11/hooks)

@@ -50,10 +50,29 @@ Komponenty możesz trzymać, gdzie chcesz, poza `web/assets/`. Silnik znajduje j
 | --- | --- |
 | `.hydration.tsx` | komponent [ożywiany](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration) w przeglądarce |
 | `.element.tsx`, `.elements.tsx` | elementy, czyli nowe znaczniki HTML |
-| `.pipe.tsx`, `.pipes.tsx` | rozszerzenia składni, jak [Tec](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec) i [Tex](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex) |
+| `.pipe.tsx`, `.pipes.tsx` | rury: szablony z tagiem, jak [Tec](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec) i [Tex](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex) |
 | `.fragment.tsx`, `.fragments.tsx` | gotowe fragmenty strony |
 
 Plik `.css` o tej samej nazwie trafia tylko na strony, które używają tego komponentu.
+
+Plik części może eksportować `preview`, czyli funkcję zwracającą przykład użycia. W `deno task dev` strona `/__parts` pokazuje wszystkie części i rysuje ich podgląd:
+
+```tsx
+export const preview = () => <Karta>przykładowa treść</Karta>;
+```
+
+### Czym jest rura (pipe)
+
+Rura to rodzaj makra: pozwala uzyskać coś, pisząc coś innego, albo opisując to w jakimś języku. Na przykład wzór zapisany w LaTeX zamienia się w narysowany wzór (robi to KaTeX). Podobnie kod programu, wpisany jako zwykły tekst, staje się pokolorowanym blokiem kodu (robi to highlight.js).
+
+Rura to nie dowolny komponent. Zapisuje się ją zawsze jako **szablon z tagiem** (ang. *tagged template*, mechanizm samego JavaScriptu) w jednej z dwóch postaci:
+
+| Postać | Przykład |
+| --- | --- |
+| `` tag`treść` `` | `` tec`const x = 1;` ``, `` tex`a^2 + b^2` ``, `` texBlock`…` `` |
+| `` tag( parametry… )`treść` `` | `` tec( "ts" )`const x = 1;` ``, `` tecs( "ts" )`…` `` |
+
+Treść między odwrotnymi apostrofami jest w dowolnym wybranym języku: TypeScript, LaTeX albo innym. Rura zamienia ją na fragment strony. Plik `.pipe.tsx` może obok rury eksportować komponent, który ją rysuje (jak `Tec` i `Tex`), ale wejściem rury jest zawsze szablon z tagiem. Komponent, który przyjmuje tylko właściwości i dzieci, to element (`.element.tsx`).
 
 ## Kto wygrywa w CSS
 

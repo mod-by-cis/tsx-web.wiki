@@ -70,13 +70,33 @@ Każdy ożywiany komponent ożywa osobno, w granicy błędów. Gdy jeden rzuci b
 
 - w jego miejscu zostaje HTML z serwera, tak jak bez JavaScriptu
 - element dostaje atrybut `data-hydration-error` z treścią błędu
-- błąd trafia do konsoli przeglądarki
+- błąd trafia do konsoli przeglądarki, a w `deno task dev` także do czerwonego panelu w prawym dolnym rogu strony
 - pozostałe komponenty na stronie działają dalej
 
-Nic nie trzeba włączać. Granica działa tylko w przeglądarce. Błąd przy rysowaniu na serwerze nadal zatrzymuje całą stronę.
+Nic nie trzeba włączać. Ta granica działa tylko w przeglądarce. Błąd przy rysowaniu na serwerze zatrzymuje całą stronę, chyba że to miejsce osłania `ErrorBoundary`.
+
+## Osłona `ErrorBoundary`
+
+Osłania wybrane miejsce strony. Gdy coś w środku rzuci błąd, wysypuje się tylko to miejsce, a reszta strony się rysuje:
+
+```tsx
+import { ErrorBoundary } from "@cis/tsx-web/page/error-boundary";
+
+<ErrorBoundary name="wykres 3D">
+	<Wykres3D />
+</ErrorBoundary>
+```
+
+- działa na serwerze i w przeglądarce, także wewnątrz ożywianego komponentu
+- w `deno task dev` w miejscu dzieci jest czerwona ramka z nazwą z `name` i komunikatem
+- w `start` i `ghpages` to miejsce jest puste
+- błąd zawsze trafia do terminala (serwer) albo konsoli (przeglądarka)
+
+Silnik sam włącza w Preact `options.errorBoundaries`, bez którego `preact-render-to-string` nie łapie błędów na serwerze.
 
 ## Czytaj dalej
 
+- [Przykłady ożywiania: canvas, three.js, SVG](https://github.com/mod-by-cis/tsx-web/wiki/Przykłady-ożywiania)
 - [Czym są sygnały](https://github.com/mod-by-cis/tsx-web/wiki/Czym-są-sygnały)
 - [Czym jest Preact](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-Preact)
 - [Hooki w Preact](https://preactjs.com/guide/v11/hooks)
