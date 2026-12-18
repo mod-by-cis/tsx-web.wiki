@@ -1,10 +1,10 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/Headings-Title)
 
-Trzy widżety do nagłówków. Każdy sam robi **kotwicę**, czyli adres do tego miejsca na stronie, np. `/koty#o-kotach`.
+Trzy elementy do nagłówków. Każdy sam robi **kotwicę**, czyli adres do tego miejsca na stronie, np. `/koty#o-kotach`.
 
 ```tsx
 import { Title } from "@cis/tsx-web/routes/bindtitle";
-import { TitleArticle, TitleSection } from "@cis/tsx-web/widget/title";
+import { TitleArticle, TitleSection } from "@cis/tsx-web/elements/title";
 ```
 
 ## `Title`: sam nagłówek

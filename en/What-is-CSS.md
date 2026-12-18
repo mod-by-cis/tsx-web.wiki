@@ -24,7 +24,7 @@ You put the `.css` file next to the `.tsx` file, with the same name. TSX-WEB inc
 | File | Where it works |
 | --- | --- |
 | `web/routes/cats/index.css` | only the page `/cats` |
-| `Card.widget.css` next to `Card.widget.tsx` | pages that use that widget |
+| `Card.element.css` next to `Card.element.tsx` | pages that use that element |
 | `web/routes/cats/_layout.css` | the page `/cats` and the pages below it |
 | `web/assets/styles.css` | all pages |
 
@@ -33,12 +33,12 @@ You put the `.css` file next to the `.tsx` file, with the same name. TSX-WEB inc
 When two rules say different things, you usually have to count which is "stronger". TSX-WEB uses **layers** (`@layer`), so the order is simple:
 
 ```
-engine  <  widgets  <  fragments  <  frames  <  page  <  styles.css
+engine  <  elements  <  fragments  <  frames  <  page  <  styles.css
 ```
 
 A later one wins over an earlier one. Your `styles.css` wins over everything. Details: [Project files](https://github.com/mod-by-cis/tsx-web/wiki/Project-files).
 
-For arranging parts of a page there is a ready [Table](https://github.com/mod-by-cis/tsx-web/wiki/Table-widget), based on CSS grid.
+For arranging parts of a page there is a ready [Table](https://github.com/mod-by-cis/tsx-web/wiki/Table-element), based on CSS grid.
 
 ## The standard
 

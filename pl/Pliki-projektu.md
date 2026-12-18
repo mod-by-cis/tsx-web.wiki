@@ -49,7 +49,7 @@ Komponenty możesz trzymać, gdzie chcesz, poza `web/assets/`. Silnik znajduje j
 | Końcówka | Co to jest |
 | --- | --- |
 | `.hydration.tsx` | komponent [ożywiany](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration) w przeglądarce |
-| `.widget.tsx`, `.widgets.tsx` | widgety |
+| `.element.tsx`, `.elements.tsx` | elementy, czyli nowe znaczniki HTML |
 | `.pipe.tsx`, `.pipes.tsx` | rozszerzenia składni, jak [Tec](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec) i [Tex](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex) |
 | `.fragment.tsx`, `.fragments.tsx` | gotowe fragmenty strony |
 
@@ -58,11 +58,11 @@ Plik `.css` o tej samej nazwie trafia tylko na strony, które używają tego kom
 ## Kto wygrywa w CSS
 
 ```
-shell  <  widget  <  fragment  <  layout  <  route  <  styles.css
+shell  <  element  <  fragment  <  layout  <  route  <  styles.css
 ```
 
 - `shell`: baza z silnika
-- `widget`: ożywiane komponenty, widgety i rozszerzenia
+- `element`: elementy, ożywiane komponenty i rozszerzenia
 - `fragment`: fragmenty
 - `layout`: ramy `_layout.css`
 - `route`: `index.css` strony

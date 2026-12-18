@@ -31,7 +31,7 @@ W kodzie piszesz już tylko nazwę:
 ```ts
 import { h } from "preact";
 import { useState } from "preact/hooks";
-import Karta from "@/web/widget/Karta.widget.tsx";
+import Karta from "@/web/elements/Karta.element.tsx";
 ```
 
 - nazwa **bez ukośnika** to jedna, dokładna rzecz

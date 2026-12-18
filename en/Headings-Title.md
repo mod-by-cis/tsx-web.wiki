@@ -1,10 +1,10 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Nagłówki-Title) · **English**
 
-Three widgets for headings. Each makes an **anchor** by itself: an address of that place on the page, e.g. `/cats#about-cats`.
+Three elements for headings. Each makes an **anchor** by itself: an address of that place on the page, e.g. `/cats#about-cats`.
 
 ```tsx
 import { Title } from "@cis/tsx-web/routes/bindtitle";
-import { TitleArticle, TitleSection } from "@cis/tsx-web/widget/title";
+import { TitleArticle, TitleSection } from "@cis/tsx-web/elements/title";
 ```
 
 ## `Title`: just a heading

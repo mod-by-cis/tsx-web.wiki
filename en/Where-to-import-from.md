@@ -31,7 +31,7 @@ In the code you then write only the name:
 ```ts
 import { h } from "preact";
 import { useState } from "preact/hooks";
-import Card from "@/web/widget/Card.widget.tsx";
+import Card from "@/web/elements/Card.element.tsx";
 ```
 
 - a name **without a slash** is one exact thing

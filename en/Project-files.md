@@ -49,7 +49,7 @@ You may keep components wherever you like, except `web/assets/`. The engine find
 | Ending | What it is |
 | --- | --- |
 | `.hydration.tsx` | a component [hydrated](https://github.com/mod-by-cis/tsx-web/wiki/Hydration) in the browser |
-| `.widget.tsx`, `.widgets.tsx` | widgets |
+| `.element.tsx`, `.elements.tsx` | elements, that is new HTML tags |
 | `.pipe.tsx`, `.pipes.tsx` | syntax extensions, like [Tec](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec) and [Tex](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex) |
 | `.fragment.tsx`, `.fragments.tsx` | ready-made fragments of a page |
 
@@ -58,11 +58,11 @@ A `.css` file with the same name goes only onto pages that use that component.
 ## Who wins in CSS
 
 ```
-shell  <  widget  <  fragment  <  layout  <  route  <  styles.css
+shell  <  element  <  fragment  <  layout  <  route  <  styles.css
 ```
 
 - `shell`: the base from the engine
-- `widget`: hydrated components, widgets and extensions
+- `element`: elements, hydrated components and extensions
 - `fragment`: fragments
 - `layout`: frames, `_layout.css`
 - `route`: the page's `index.css`

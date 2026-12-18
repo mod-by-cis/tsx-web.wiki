@@ -32,7 +32,7 @@ To skip the guard in an exceptional case: `git commit --no-verify`.
 | `mod.ts` | the entry of the package: `start` and the commands |
 | `core/` | the engine: only what a page cannot do without |
 | `cli/` | using the engine: `init`, `list`, `stop`, testing, export |
-| `widget/` | ready-made widgets, optional |
+| `elements/` | ready-made elements (new HTML tags), optional |
 | `templates/` | files that `init` copies to a project |
 | `types/` | [type definitions](https://github.com/mod-by-cis/tsx-web/wiki/Type-definitions) |
 | `book/` | this documentation, a separate repository |
@@ -60,7 +60,7 @@ Folders are divided by **what a thing deals with**, not into browser and server.
 | `dev/` | a free port and page reloading when testing |
 | `servers/` | `list`, `stop` and the register of running servers |
 
-`core/` takes nothing from `cli/` or `widget/`. `mod.ts` joins them.
+`core/` takes nothing from `cli/` or `elements/`. `mod.ts` joins them.
 
 ## Documentation in `book/`
 

@@ -1,9 +1,9 @@
-**Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/Table-widget)
+**Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/Table-element)
 
 `Table` to siatka, na której układasz części strony. Najpierw mówisz, ile ma kolumn i wierszy, potem kładziesz na niej pola.
 
 ```tsx
-import { Box, Col, repeat, Row, Table } from "@cis/tsx-web/widget/table";
+import { Box, Col, repeat, Row, Table } from "@cis/tsx-web/elements/table";
 
 <Table cols={[ "1fr", "2fr" ]} rows={[ "auto", "auto" ]} gapX="1rem" gapY="1rem">
 	<Row row={1}>Cały pierwszy wiersz</Row>
@@ -14,7 +14,7 @@ import { Box, Col, repeat, Row, Table } from "@cis/tsx-web/widget/table";
 
 ## Pola
 
-| Widżet | Co zajmuje | Położenie |
+| Element | Co zajmuje | Położenie |
 | --- | --- | --- |
 | `Box` | dowolny prostokąt | `start={[ kolumna, wiersz ]}`, opcjonalnie `end` |
 | `Row` | cały wiersz | `row={1}` albo `row={[ 2, 3 ]}` |

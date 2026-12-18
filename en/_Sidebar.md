@@ -16,7 +16,7 @@
 - [Navigation (RoutesGuide)](https://github.com/mod-by-cis/tsx-web/wiki/Navigation-RoutesGuide)
 - [Hydration](https://github.com/mod-by-cis/tsx-web/wiki/Hydration)
 - [Headings (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Headings-Title)
-- [Table](https://github.com/mod-by-cis/tsx-web/wiki/Table-widget)
+- [Table](https://github.com/mod-by-cis/tsx-web/wiki/Table-element)
 - [Code (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec)
 - [Formulae (Tex)](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex)
 

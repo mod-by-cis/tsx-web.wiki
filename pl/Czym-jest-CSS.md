@@ -24,7 +24,7 @@ Plik `.css` kładziesz obok pliku `.tsx`, z tą samą nazwą. TSX-WEB dołączy 
 | Plik | Gdzie działa |
 | --- | --- |
 | `web/routes/koty/index.css` | tylko strona `/koty` |
-| `Karta.widget.css` obok `Karta.widget.tsx` | strony, które używają tego widgetu |
+| `Karta.element.css` obok `Karta.element.tsx` | strony, które używają tego elementu |
 | `web/routes/koty/_layout.css` | strona `/koty` i strony pod nią |
 | `web/assets/styles.css` | wszystkie strony |
 
@@ -33,7 +33,7 @@ Plik `.css` kładziesz obok pliku `.tsx`, z tą samą nazwą. TSX-WEB dołączy 
 Gdy dwie reguły mówią co innego, zwykle trzeba liczyć, która jest „silniejsza”. TSX-WEB używa **warstw** (`@layer`), więc kolejność jest prosta:
 
 ```
-silnik  <  widgety  <  fragmenty  <  ramy  <  strona  <  styles.css
+silnik  <  elementy  <  fragmenty  <  ramy  <  strona  <  styles.css
 ```
 
 Dalsza wygrywa z wcześniejszą. Twój `styles.css` wygrywa ze wszystkim. Szczegóły: [Pliki projektu](https://github.com/mod-by-cis/tsx-web/wiki/Pliki-projektu).

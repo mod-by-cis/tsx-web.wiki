@@ -32,7 +32,7 @@ Wyjątkowe pominięcie: `git commit --no-verify`.
 | `mod.ts` | wejście paczki: `start` i polecenia |
 | `core/` | silnik: tylko to, bez czego strona się nie pokaże |
 | `cli/` | używanie silnika: `init`, `list`, `stop`, testy, eksport |
-| `widget/` | gotowe widgety, opcjonalne |
+| `elements/` | gotowe elementy (nowe znaczniki HTML), opcjonalne |
 | `templates/` | pliki, które `init` kopiuje do projektu |
 | `types/` | [definicje typów](https://github.com/mod-by-cis/tsx-web/wiki/Definicje-typów) |
 | `book/` | ta dokumentacja, osobne repozytorium |
@@ -60,7 +60,7 @@ Foldery są podzielone według tego, **czym się coś zajmuje**, a nie na przegl
 | `dev/` | wolny port i przeładowanie strony przy testach |
 | `servers/` | `list`, `stop` i spis działających serwerów |
 
-`core/` nie bierze niczego z `cli/` ani z `widget/`. Łączy je `mod.ts`.
+`core/` nie bierze niczego z `cli/` ani z `elements/`. Łączy je `mod.ts`.
 
 ## Dokumentacja w `book/`
 

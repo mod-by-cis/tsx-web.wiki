@@ -3,7 +3,7 @@
 `Table` is a grid on which you arrange parts of a page. First you say how many columns and rows it has, then you place fields on it.
 
 ```tsx
-import { Box, Col, repeat, Row, Table } from "@cis/tsx-web/widget/table";
+import { Box, Col, repeat, Row, Table } from "@cis/tsx-web/elements/table";
 
 <Table cols={[ "1fr", "2fr" ]} rows={[ "auto", "auto" ]} gapX="1rem" gapY="1rem">
 	<Row row={1}>The whole first row</Row>
@@ -14,7 +14,7 @@ import { Box, Col, repeat, Row, Table } from "@cis/tsx-web/widget/table";
 
 ## Fields
 
-| Widget | What it takes up | Position |
+| Element | What it takes up | Position |
 | --- | --- | --- |
 | `Box` | any rectangle | `start={[ column, row ]}`, optionally `end` |
 | `Row` | a whole row | `row={1}` or `row={[ 2, 3 ]}` |
