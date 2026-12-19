@@ -59,9 +59,10 @@ There is no need to write a parser from scratch. Ready-made Rust libraries exist
 
 ## A possible step in between
 
-TypeScript 7.1 brings a trial package with the compiler in one file, **`tsc.wasm`** ([announcement of the RC version](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/)). It runs through [WASI](https://github.com/mod-by-cis/tsx-web/wiki/What-is-WASI), without a separate program for each system.
+Two ready-made paths, both still experimental and not yet tried in TSX-WEB:
 
-It could replace `tsc.exe` before our own loader exists. For now it is experimental, and it has not been tried in TSX-WEB yet.
+- **TypeScript 7.1 in WASM.** TypeScript 7.1 has been stable since 17 December 2026 ([announcement](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/)). It has a trial package, `@typescript/typescript-wasip1-wasm`, with the compiler in one file, `lib/tsc.wasm`. It runs through [WASI](https://github.com/mod-by-cis/tsx-web/wiki/What-is-WASI), without a separate program for each system. It could replace `tsc.exe` before our own loader exists.
+- **tsrs.** TypeScript ported from Go to Rust; a Cloudflare and VoidZero project announced on 20 October 2026 ([announcement](https://blog.cloudflare.com/typescript-rust-port/)). It has a WASM version (`@tsrs/wasm`) without Go's garbage collector. A candidate for full type checking in the PWA.
 
 ## Where it is in the code
 

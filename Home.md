@@ -1,21 +1,32 @@
 # TSX-WEB
 
-## [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX-WEB)
+[![JSDelivr](https://img.shields.io/badge/jsDelivr-CDN-E84D3D?logo=jsdelivr&logoColor=white)](https://cdn.jsdelivr.net/gh/mod-by-cis/tsx-web/)
+[![JSR](https://img.shields.io/jsr/v/@cis/tsx-web?label=JSR&logo=jsr&logoColor=F7DF1E&color=083344)](https://jsr.io/@cis/tsx-web)
+[![esm.sh JSR](https://img.shields.io/badge/esm.sh-JSR-083344)](https://esm.sh/jsr/@cis/tsx-web)
+[![GitHub Release](https://img.shields.io/github/v/release/mod-by-cis/tsx-web?label=Release&logo=github&logoColor=white&color=2EA043)](https://github.com/mod-by-cis/tsx-web/releases/latest)
+[![GitHub](https://img.shields.io/badge/GitHub-Repository-181717?logo=github&logoColor=white)](https://github.com/mod-by-cis/tsx-web)
+[![esm.sh GitHub](https://img.shields.io/badge/esm.sh-GitHub-181717)](https://esm.sh/gh/mod-by-cis/tsx-web)
+
+## `POL` [📚 Po polsku](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX-WEB)
 
 Framework do tworzenia stron internetowych w HTML, CSS, TypeScript i Preact, bez etapu budowania.
 
-- [Nowy projekt](https://github.com/mod-by-cis/tsx-web/wiki/Nowy-projekt)
-- [Pierwsza strona krok po kroku](https://github.com/mod-by-cis/tsx-web/wiki/Pierwsza-strona)
-- [Co można importować](https://github.com/mod-by-cis/tsx-web/wiki/Co-można-importować)
-- [Technologie](https://github.com/mod-by-cis/tsx-web/wiki/Technologie)
-- [Cele](https://github.com/mod-by-cis/tsx-web/wiki/Cele)
+- [🚀 Nowy projekt](https://github.com/mod-by-cis/tsx-web/wiki/Nowy-projekt)
+- [👣 Pierwsza strona krok po kroku](https://github.com/mod-by-cis/tsx-web/wiki/Pierwsza-strona)
+- [🎨 Przykłady ożywiania](https://github.com/mod-by-cis/tsx-web/wiki/Przykłady-ożywiania)
+- [🗂️ Co można importować](https://github.com/mod-by-cis/tsx-web/wiki/Co-można-importować)
+- [▶️ Polecenia](https://github.com/mod-by-cis/tsx-web/wiki/Polecenia)
+- [🧰 Technologie](https://github.com/mod-by-cis/tsx-web/wiki/Technologie)
+- [🎯 Cele](https://github.com/mod-by-cis/tsx-web/wiki/Cele)
 
-## [English](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX-WEB)
+## `ENG` [📚 In English](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX-WEB)
 
 A framework for making websites in HTML, CSS, TypeScript and Preact, with no build step.
 
-- [New project](https://github.com/mod-by-cis/tsx-web/wiki/New-project)
-- [First site, step by step](https://github.com/mod-by-cis/tsx-web/wiki/First-site)
-- [What you can import](https://github.com/mod-by-cis/tsx-web/wiki/What-you-can-import)
-- [Technologies](https://github.com/mod-by-cis/tsx-web/wiki/Technologies)
-- [Goals](https://github.com/mod-by-cis/tsx-web/wiki/Goals)
+- [🚀 New project](https://github.com/mod-by-cis/tsx-web/wiki/New-project)
+- [👣 First site, step by step](https://github.com/mod-by-cis/tsx-web/wiki/First-site)
+- [🎨 Hydration examples](https://github.com/mod-by-cis/tsx-web/wiki/Hydration-examples)
+- [🗂️ What you can import](https://github.com/mod-by-cis/tsx-web/wiki/What-you-can-import)
+- [▶️ Commands](https://github.com/mod-by-cis/tsx-web/wiki/Commands) 
+- [🧰 Technologies](https://github.com/mod-by-cis/tsx-web/wiki/Technologies)
+- [🎯 Goals](https://github.com/mod-by-cis/tsx-web/wiki/Goals)

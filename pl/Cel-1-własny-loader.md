@@ -59,9 +59,10 @@ Połączenie Rust z JavaScriptem robi [wasm-bindgen](https://wasm-bindgen.github
 
 ## Możliwy krok pośredni
 
-TypeScript 7.1 przynosi próbną paczkę z kompilatorem w jednym pliku **`tsc.wasm`** ([ogłoszenie wersji RC](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/)). Uruchamia się go przez [WASI](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-WASI), bez osobnego programu dla każdego systemu.
+Dwie gotowe drogi, obie jeszcze eksperymentalne i w TSX-WEB nie próbowane:
 
-Mógłby zastąpić `tsc.exe`, zanim powstanie własny loader. Na razie to wersja eksperymentalna i w TSX-WEB jeszcze jej nie próbowano.
+- **TypeScript 7.1 w WASM.** TypeScript 7.1 jest stabilny od 17 grudnia 2026 ([ogłoszenie](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1/)). Ma próbną paczkę `@typescript/typescript-wasip1-wasm` z kompilatorem w jednym pliku `lib/tsc.wasm`. Uruchamia się go przez [WASI](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-WASI), bez osobnego programu dla każdego systemu. Mógłby zastąpić `tsc.exe`, zanim powstanie własny loader.
+- **tsrs.** TypeScript przeniesiony z Go do Rust; projekt Cloudflare i VoidZero, ogłoszony 20 października 2026 ([ogłoszenie](https://blog.cloudflare.com/typescript-rust-port/)). Ma wersję WASM (`@tsrs/wasm`) bez odśmiecacza pamięci z Go. Kandydat do pełnego sprawdzania typów w PWA.
 
 ## Gdzie jest to w kodzie
 

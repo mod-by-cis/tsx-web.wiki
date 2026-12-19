@@ -8,13 +8,17 @@
 | --- | --- | --- |
 | [Deno](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-Deno) | na teraz | działa |
 | [Ende](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-Ende) | Deno bez Node i npm | w przygotowaniu |
-| własne, w WebAssembly | docelowo domyślne | jeszcze go nie ma |
+| własne, w WebAssembly | docelowo domyślne, w przeglądarce jako PWA | jeszcze go nie ma |
 
 ## Dlaczego własne
 
 - **Nic zbędnego.** Z dziesiątek funkcji Deno używamy małej części: [spis](https://github.com/mod-by-cis/tsx-web/wiki/Co-bierzemy-z-Deno-i-Ende).
 - **Nic cudzego, co się zmieni.** Nowa wersja Deno albo Ende nie zepsuje Twojej strony.
 - **Wszędzie tak samo.** Jeden plik WASM zamiast osobnego programu dla Windows, Linuksa i Maca.
+
+## Kto wykonuje JavaScript
+
+W PWA JavaScript stron wykonuje przeglądarka, a nasz rdzeń w WASM robi resztę: tłumaczy TSX, wybiera strony, zbiera CSS. Własnego silnika JavaScript nie wbudowujemy (np. V8 przez `deno_core`): to dług technologiczny, sprzeczny z celem.
 
 ## Co już temu służy
 
