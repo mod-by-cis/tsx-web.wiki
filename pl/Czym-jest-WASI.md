@@ -52,7 +52,7 @@ interface environment {
 
 Czyli: funkcja `get-arguments` nic nie przyjmuje i oddaje listę napisów.
 
-## W TSX-WEB
+## W 🌐️TSX-WEB
 
 WASI jest podstawą [własnego środowiska](https://github.com/mod-by-cis/tsx-web/wiki/Cel-2-niezależność-od-środowiska). Przez WASI działa też próbny `tsc.wasm` z TypeScriptu 7.1: [Cel 1](https://github.com/mod-by-cis/tsx-web/wiki/Cel-1-własny-loader#możliwy-krok-pośredni).
 

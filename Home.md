@@ -1,4 +1,4 @@
-# TSX-WEB
+# 🌐️TSX-WEB
 
 [![POL](https://img.shields.io/badge/TSX--WEB_Przewodnik-POL-DC143C?logo=readthedocs&logoColor=white)](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX-WEB)
 [![ENG](https://img.shields.io/badge/TSX--WEB_Guide-ENG-012169?logo=readthedocs&logoColor=white)](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX-WEB)

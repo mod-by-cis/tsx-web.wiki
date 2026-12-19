@@ -73,7 +73,7 @@ nazwa-projektu/
 
 Co jeszcze rozpoznaje silnik: [Pliki projektu](https://github.com/mod-by-cis/tsx-web/wiki/Pliki-projektu).
 
-Samego TSX-WEB w projekcie nie ma. Framework zostaje w paczce, więc nową wersję dostajesz, zmieniając jeden numer w `deno.json`.
+Samego 🌐️TSX-WEB w projekcie nie ma. Framework zostaje w paczce, więc nową wersję dostajesz, zmieniając jeden numer w `deno.json`.
 
 ## Uruchomienie
 
@@ -100,7 +100,7 @@ deno run -A --reload jsr:@cis/tsx-web init
 ## Co jest w `deno.json`
 
 - `tasks`: polecenia `start`, `dev` i `ghpages`
-- `imports`: skąd brać TSX-WEB, Preact i dodatki; to [mapa importów](https://github.com/mod-by-cis/tsx-web/wiki/Skąd-importować)
+- `imports`: skąd brać 🌐️TSX-WEB, Preact i dodatki; to [mapa importów](https://github.com/mod-by-cis/tsx-web/wiki/Skąd-importować)
 - `compilerOptions`: jak czytać [TSX](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX)
 
 ## Czytaj dalej

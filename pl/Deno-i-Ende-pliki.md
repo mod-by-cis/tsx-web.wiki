@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/Deno-and-Ende-files)
 
-Co TSX-WEB robi z plikami na dysku. Część spisu [Co bierzemy z Deno i Ende](https://github.com/mod-by-cis/tsx-web/wiki/Co-bierzemy-z-Deno-i-Ende), tam są też objaśnienia kolumn.
+Co 🌐️TSX-WEB robi z plikami na dysku. Część spisu [Co bierzemy z Deno i Ende](https://github.com/mod-by-cis/tsx-web/wiki/Co-bierzemy-z-Deno-i-Ende), tam są też objaśnienia kolumn.
 
 ## Czytanie
 
@@ -49,7 +49,7 @@ Silnik rozpoznaje błędy po rodzaju, przez [`Deno.errors`](https://docs.deno.co
 
 ## Granica dostępu
 
-Program w WASI widzi tylko te foldery, które dostał przy uruchomieniu. Dla TSX-WEB to folder projektu, a dla spisu serwerów także folder w katalogu użytkownika.
+Program w WASI widzi tylko te foldery, które dostał przy uruchomieniu. Dla 🌐️TSX-WEB to folder projektu, a dla spisu serwerów także folder w katalogu użytkownika.
 
 ## Czytaj dalej
 

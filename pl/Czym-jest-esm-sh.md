@@ -6,7 +6,7 @@ esm.sh to serwer, który podaje paczki z npm jako **gotowe moduły ES**. Importu
 import { h } from "https://esm.sh/preact@11.3.0";
 ```
 
-Działa tak samo na serwerze i w przeglądarce. Dlatego TSX-WEB bierze stąd Preact, highlight.js i KaTeX.
+Działa tak samo na serwerze i w przeglądarce. Dlatego 🌐️TSX-WEB bierze stąd Preact, highlight.js i KaTeX.
 
 ## Budowa adresu
 

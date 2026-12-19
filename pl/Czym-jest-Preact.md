@@ -17,7 +17,7 @@ Piszesz raz, używasz wiele razy.
 
 Komponenty pisze się tak samo jak w [React](https://react.dev/). Preact jest wielokrotnie mniejszy i bliższy przeglądarce: używa zwykłych zdarzeń i zwykłych nazw atrybutów, np. `class`. Pełna lista: [różnice względem Reacta](https://preactjs.com/guide/v11/differences-to-react).
 
-## W TSX-WEB
+## W 🌐️TSX-WEB
 
 Preact pracuje w dwóch miejscach:
 

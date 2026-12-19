@@ -1,6 +1,6 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Cele) · **English**
 
-TSX-WEB has two goals. The first is the main one; the second grows out of it.
+🌐️TSX-WEB has two goals. The first is the main one; the second grows out of it.
 
 ## 1. Our own loader
 
@@ -10,7 +10,7 @@ Details: [Goal 1: our own loader](https://github.com/mod-by-cis/tsx-web/wiki/Goa
 
 ## 2. Independence from the runtime
 
-The same project is to run in Deno, in Ende and in **TSX-WEB's own runtime**, which will be the default in the end.
+The same project is to run in Deno, in Ende and in **🌐️TSX-WEB's own runtime**, which will be the default in the end.
 
 Details: [Goal 2: independence from the runtime](https://github.com/mod-by-cis/tsx-web/wiki/Goal-2-independence-from-the-runtime).
 
@@ -24,7 +24,7 @@ That is why we do not embed a JavaScript engine of our own (e.g. V8 through `den
 
 **🟦 Plan one: the heart (works today).** You have Deno and VS Code with TypeScript 7. You write TypeScript with Preact and take libraries from JSR, esm.sh or your disk. You run `@cis/tsx-web` and have your site. You can put it on GitHub Pages. This plan stays. Later: Ende instead of Deno, and other places to publish.
 
-**🟩 Plan two: TSX-WEB as a PWA.** The site `https://mod-by-cis.github.io/tsx-web`, which you install as an app (PWA) on a phone or a computer. No Deno, no Ende, and it works offline too.
+**🟩 Plan two: 🌐️TSX-WEB as a PWA.** The site `https://mod-by-cis.github.io/tsx-web`, which you install as an app (PWA) on a phone or a computer. No Deno, no Ende, and it works offline too.
 
 1. You write code in the PWA editor.
 2. You press "START" and see the result in a separate tab. No build step and no server.
@@ -68,7 +68,7 @@ To replace Deno and Ende, we first have to know exactly **what we take from them
 
 | Thing | State |
 | --- | --- |
-| Deno | works; TSX-WEB is developed and checked here |
+| Deno | works; 🌐️TSX-WEB is developed and checked here |
 | Ende | the code is written for it, but has not been run in it yet |
 | loader without Node | works, uses TypeScript 7 |
 | our own loader | does not exist yet |

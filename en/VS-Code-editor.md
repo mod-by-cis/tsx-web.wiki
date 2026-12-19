@@ -1,15 +1,15 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Edytor-VS-Code) · **English**
 
-TSX-WEB works with any editor. This page shows how to set up **VS Code** so that it gives hints and finds errors before you open the page.
+🌐️TSX-WEB works with any editor. This page shows how to set up **VS Code** so that it gives hints and finds errors before you open the page.
 
 ## The TypeScript 7 extension
 
 <https://marketplace.visualstudio.com/items?itemName=TypeScriptTeam.native-preview>
 
-It is published by Microsoft and free. It contains **native TypeScript 7**: an ordinary program, not a script for Node. TSX-WEB uses it for two things:
+It is published by Microsoft and free. It contains **native TypeScript 7**: an ordinary program, not a script for Node. 🌐️TSX-WEB uses it for two things:
 
 1. **The editor.** Hints, go to definition and the error list work faster.
-2. **The loader without Node.** TSX-WEB uses the same program to turn TypeScript into JavaScript. It finds it by itself; there is nothing to set.
+2. **The loader without Node.** 🌐️TSX-WEB uses the same program to turn TypeScript into JavaScript. It finds it by itself; there is nothing to set.
 
 ### Installing
 

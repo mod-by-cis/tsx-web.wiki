@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/What-is-Rust)
 
-Rust to język do pisania szybkich i bezpiecznych programów. W TSX-WEB ma jedno zadanie: **tworzyć WebAssembly**.
+Rust to język do pisania szybkich i bezpiecznych programów. W 🌐️TSX-WEB ma jedno zadanie: **tworzyć WebAssembly**.
 
 ```rust
 pub fn dodaj(a: i32, b: i32) -> i32 {
@@ -15,11 +15,11 @@ pub fn dodaj(a: i32, b: i32) -> i32 {
 - **Gotowe narzędzia.** Kompilator sam umie zrobić plik `.wasm`.
 - **Gotowe części do loadera.** Parsery TypeScriptu [Oxc](https://oxc.rs/) i [SWC](https://swc.rs/) są napisane właśnie w Rust.
 
-## W TSX-WEB
+## W 🌐️TSX-WEB
 
 Zwykła strona Rust nie potrzebuje. Przyda się w dwóch sytuacjach:
 
-1. **Rozwój TSX-WEB**: [własny loader](https://github.com/mod-by-cis/tsx-web/wiki/Cel-1-własny-loader) i [własne środowisko](https://github.com/mod-by-cis/tsx-web/wiki/Co-musi-zawierać-WASM)
+1. **Rozwój 🌐️TSX-WEB**: [własny loader](https://github.com/mod-by-cis/tsx-web/wiki/Cel-1-własny-loader) i [własne środowisko](https://github.com/mod-by-cis/tsx-web/wiki/Co-musi-zawierać-WASM)
 2. **Twoja strona**, gdy coś liczy długo, np. układ dużego grafu
 
 ## Od Rust do przeglądarki

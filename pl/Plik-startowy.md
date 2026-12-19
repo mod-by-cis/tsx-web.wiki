@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/Start-file)
 
-`start.ts` to jedyny plik, który łączy Twój projekt z TSX-WEB. Tworzy go `init`.
+`start.ts` to jedyny plik, który łączy Twój projekt z 🌐️TSX-WEB. Tworzy go `init`.
 
 ```ts
 import { start } from "@cis/tsx-web";
@@ -14,7 +14,7 @@ export default await start( import.meta.url, { preact, renderToString, hljs, kat
 
 ## Co tu się dzieje
 
-1. `import.meta.url` to adres tego pliku. Stąd TSX-WEB wie, gdzie jest projekt.
+1. `import.meta.url` to adres tego pliku. Stąd 🌐️TSX-WEB wie, gdzie jest projekt.
 2. `start` czyta ustawienia, szuka stron w `web/routes/` i przygotowuje kod ożywianych komponentów.
 3. Zwraca serwer. `export default` oddaje go programowi `deno serve`, który go uruchamia.
 

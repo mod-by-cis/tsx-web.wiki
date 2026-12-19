@@ -36,7 +36,7 @@ function Counter() {
 
 For a single switch `useState` is enough. Signals help when many parts of a page look at the same data.
 
-## Turning them on in TSX-WEB
+## Turning them on in 🌐️TSX-WEB
 
 Signals are a separate library. `init` adds them by itself, in two files.
 

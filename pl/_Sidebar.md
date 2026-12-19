@@ -1,8 +1,9 @@
+
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX-WEB)
 
 **Start**
 
-- [Czym jest TSX-WEB](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX-WEB)
+- [Czym jest 🌐️TSX-WEB](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX-WEB)
 - [Nowy projekt](https://github.com/mod-by-cis/tsx-web/wiki/Nowy-projekt)
 - [Pierwsza strona](https://github.com/mod-by-cis/tsx-web/wiki/Pierwsza-strona)
 - [Pliki projektu](https://github.com/mod-by-cis/tsx-web/wiki/Pliki-projektu)
@@ -24,7 +25,7 @@
 
 **Repozytorium**
 
-- [Praca nad TSX-WEB](https://github.com/mod-by-cis/tsx-web/wiki/Repozytorium)
+- [Praca nad 🌐️TSX-WEB](https://github.com/mod-by-cis/tsx-web/wiki/Repozytorium)
 - [Publikacja w JSR](https://github.com/mod-by-cis/tsx-web/wiki/Publikacja-w-JSR)
 - [Definicje typów](https://github.com/mod-by-cis/tsx-web/wiki/Definicje-typów)
 

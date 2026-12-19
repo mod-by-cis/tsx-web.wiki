@@ -1,6 +1,6 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Publikacja-w-JSR) · **English**
 
-How to release a new version of TSX-WEB on [JSR](https://github.com/mod-by-cis/tsx-web/wiki/What-is-JSR). This page is for the maintainer of the package.
+How to release a new version of 🌐️TSX-WEB on [JSR](https://github.com/mod-by-cis/tsx-web/wiki/What-is-JSR). This page is for the maintainer of the package.
 
 ## Step by step
 

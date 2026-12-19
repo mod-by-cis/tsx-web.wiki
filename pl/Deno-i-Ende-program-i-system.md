@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/Deno-and-Ende-program-and-system)
 
-Co TSX-WEB chce wiedzieć o sobie i o komputerze oraz jakie programy uruchamia. Część spisu [Co bierzemy z Deno i Ende](https://github.com/mod-by-cis/tsx-web/wiki/Co-bierzemy-z-Deno-i-Ende).
+Co 🌐️TSX-WEB chce wiedzieć o sobie i o komputerze oraz jakie programy uruchamia. Część spisu [Co bierzemy z Deno i Ende](https://github.com/mod-by-cis/tsx-web/wiki/Co-bierzemy-z-Deno-i-Ende).
 
 ## Uruchomienie i ustawienia
 

@@ -16,7 +16,7 @@ button.addEventListener( "click", () => {
 
 That is why the same language also works on a server, in Deno and Ende. Only `document` is missing there, because there is no page.
 
-## In TSX-WEB
+## In 🌐️TSX-WEB
 
 You do not write JavaScript directly. You write in [TypeScript](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TypeScript) and [TSX](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX), and the browser gets finished JavaScript. The loader makes it: [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#loader).
 
@@ -31,7 +31,7 @@ import { h } from "preact";
 export function greeting() { … }
 ```
 
-These are **ES modules**, written into the standard. The older way, `require()`, comes from Node, and TSX-WEB does not use it.
+These are **ES modules**, written into the standard. The older way, `require()`, comes from Node, and 🌐️TSX-WEB does not use it.
 
 ## The standard
 

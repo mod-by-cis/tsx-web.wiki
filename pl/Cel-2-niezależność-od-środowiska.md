@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/Goal-2-independence-from-the-runtime)
 
-**Środowisko** to program, który uruchamia TSX-WEB: czyta pliki z dysku, odbiera zapytania z sieci i wykonuje JavaScript. Dziś jest nim Deno.
+**Środowisko** to program, który uruchamia 🌐️TSX-WEB: czyta pliki z dysku, odbiera zapytania z sieci i wykonuje JavaScript. Dziś jest nim Deno.
 
 ## Trzy środowiska
 

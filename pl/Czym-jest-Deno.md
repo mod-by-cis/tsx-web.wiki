@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/What-is-Deno)
 
-Deno to program, który uruchamia TypeScript i JavaScript **poza przeglądarką**. W TSX-WEB jest środowiskiem: czyta pliki, otwiera port i wykonuje kod stron.
+Deno to program, który uruchamia TypeScript i JavaScript **poza przeglądarką**. W 🌐️TSX-WEB jest środowiskiem: czyta pliki, otwiera port i wykonuje kod stron.
 
 ```sh
 deno run plik.ts
@@ -21,9 +21,9 @@ deno serve start.ts
 
 Wszystko jest w jednym pliku programu. Osobnych narzędzi nie instalujesz.
 
-## W TSX-WEB
+## W 🌐️TSX-WEB
 
-Deno działa już teraz i w nim TSX-WEB powstaje. Polecenia z projektu: [Polecenia](https://github.com/mod-by-cis/tsx-web/wiki/Polecenia). Pełny spis funkcji, których używamy: [Co bierzemy z Deno i Ende](https://github.com/mod-by-cis/tsx-web/wiki/Co-bierzemy-z-Deno-i-Ende).
+Deno działa już teraz i w nim 🌐️TSX-WEB powstaje. Polecenia z projektu: [Polecenia](https://github.com/mod-by-cis/tsx-web/wiki/Polecenia). Pełny spis funkcji, których używamy: [Co bierzemy z Deno i Ende](https://github.com/mod-by-cis/tsx-web/wiki/Co-bierzemy-z-Deno-i-Ende).
 
 ## Uprawnienia
 
@@ -36,11 +36,11 @@ Program w Deno domyślnie **nie może nic**: ani czytać plików, ani łączyć 
 | `--allow-env` | zmienne środowiskowe |
 | `-A` | wszystko |
 
-TSX-WEB używa dziś `-A`, bo silnik czyta projekt, otwiera port i pobiera biblioteki. Szerzej: [uprawnienia w Deno](https://docs.deno.com/runtime/fundamentals/security/).
+🌐️TSX-WEB używa dziś `-A`, bo silnik czyta projekt, otwiera port i pobiera biblioteki. Szerzej: [uprawnienia w Deno](https://docs.deno.com/runtime/fundamentals/security/).
 
 ## Deno a Node
 
-Deno ma w sobie zamienniki modułów Node (`node:fs` i podobne), żeby działały paczki z npm. TSX-WEB unika ich celowo. Jedyne miejsce, gdzie się pojawiają, to loader `"@deno/loader with node:fs"`. Jak z niego zrezygnować: [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#loader).
+Deno ma w sobie zamienniki modułów Node (`node:fs` i podobne), żeby działały paczki z npm. 🌐️TSX-WEB unika ich celowo. Jedyne miejsce, gdzie się pojawiają, to loader `"@deno/loader with node:fs"`. Jak z niego zrezygnować: [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#loader).
 
 ## Instalacja
 

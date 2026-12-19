@@ -73,7 +73,7 @@ project-name/
 
 What else the engine recognises: [Project files](https://github.com/mod-by-cis/tsx-web/wiki/Project-files).
 
-TSX-WEB itself is not in the project. The framework stays in the package, so you get a new version by changing one number in `deno.json`.
+🌐️TSX-WEB itself is not in the project. The framework stays in the package, so you get a new version by changing one number in `deno.json`.
 
 ## Running it
 
@@ -100,7 +100,7 @@ deno run -A --reload jsr:@cis/tsx-web init
 ## What is in `deno.json`
 
 - `tasks`: the commands `start`, `dev` and `ghpages`
-- `imports`: where TSX-WEB, Preact and the add-ons come from; this is the [import map](https://github.com/mod-by-cis/tsx-web/wiki/Where-to-import-from)
+- `imports`: where 🌐️TSX-WEB, Preact and the add-ons come from; this is the [import map](https://github.com/mod-by-cis/tsx-web/wiki/Where-to-import-from)
 - `compilerOptions`: how to read [TSX](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX)
 
 ## Read on

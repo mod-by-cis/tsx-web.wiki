@@ -52,7 +52,7 @@ interface environment {
 
 That is: the function `get-arguments` accepts nothing and gives back a list of texts.
 
-## In TSX-WEB
+## In 🌐️TSX-WEB
 
 WASI is the basis of [our own runtime](https://github.com/mod-by-cis/tsx-web/wiki/Goal-2-independence-from-the-runtime). The trial `tsc.wasm` from TypeScript 7.1 also works through WASI: [Goal 1](https://github.com/mod-by-cis/tsx-web/wiki/Goal-1-our-own-loader#a-possible-step-in-between).
 

@@ -1,6 +1,6 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX) · **English**
 
-TSX lets you write tags similar to HTML **inside TypeScript**. Hence the first part of the name TSX-WEB.
+TSX lets you write tags similar to HTML **inside TypeScript**. Hence the first part of the name 🌐️TSX-WEB.
 
 ```tsx
 const name = "Tibbles";

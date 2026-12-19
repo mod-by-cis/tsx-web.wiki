@@ -85,9 +85,9 @@ From disk, give a path instead of `jsr:@cis/tsx-web`, e.g. `../tsx-web/mod.ts`.
 - `fix-types` refreshes `types/` with the package type files: it creates missing ones, replaces different ones (the old version goes to `__to_delete/types/`) and skips identical ones. Other files in `types/` are left alone.
 - `check-remap` compares `deno.json` with the tsx-web library list; it changes nothing.
 - `fix-remap` adds and corrects the lines from the list in `deno.json` and the names in `browser-imports`: [Where to import from](https://github.com/mod-by-cis/tsx-web/wiki/Where-to-import-from).
-- `list` shows the running TSX-WEB servers: port, kind, process number and folder.
+- `list` shows the running 🌐️TSX-WEB servers: port, kind, process number and folder.
 - `stop 8001` stops the server on that port.
-- `stop all` stops every TSX-WEB server.
+- `stop all` stops every 🌐️TSX-WEB server.
 - `stop` alone stops nothing; it only shows the list.
 
 ### Newer versions of libraries

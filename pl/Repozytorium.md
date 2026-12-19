@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/Repository)
 
-Kod TSX-WEB: <https://github.com/mod-by-cis/tsx-web>. Ta strona jest dla osoby, która chce rozwijać **sam framework**. Do zrobienia własnej strony repozytorium nie jest potrzebne, wystarczy [Nowy projekt](https://github.com/mod-by-cis/tsx-web/wiki/Nowy-projekt).
+Kod 🌐️TSX-WEB: <https://github.com/mod-by-cis/tsx-web>. Ta strona jest dla osoby, która chce rozwijać **sam framework**. Do zrobienia własnej strony repozytorium nie jest potrzebne, wystarczy [Nowy projekt](https://github.com/mod-by-cis/tsx-web/wiki/Nowy-projekt).
 
 ## Pobranie
 
@@ -104,7 +104,7 @@ Kod jest na licencji [MPL-2.0](https://www.mozilla.org/en-US/MPL/2.0/):
 
 - możesz go używać wszędzie, także w zamkniętych i płatnych stronach
 - Twoja strona zostaje Twoja, licencja jej nie obejmuje
-- jeśli zmienisz **pliki TSX-WEB** i rozdajesz je dalej, ich nowy kod musi być też na MPL-2.0
+- jeśli zmienisz **pliki 🌐️TSX-WEB** i rozdajesz je dalej, ich nowy kod musi być też na MPL-2.0
 
 Pytania i odpowiedzi: [MPL 2.0 FAQ](https://www.mozilla.org/en-US/MPL/2.0/FAQ/).
 

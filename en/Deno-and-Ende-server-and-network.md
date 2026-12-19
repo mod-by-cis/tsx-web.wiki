@@ -1,6 +1,6 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Deno-i-Ende-serwer-i-sieć) · **English**
 
-How TSX-WEB talks to the browser and to the internet. Part of the list [What we take from Deno and Ende](https://github.com/mod-by-cis/tsx-web/wiki/What-we-take-from-Deno-and-Ende).
+How 🌐️TSX-WEB talks to the browser and to the internet. Part of the list [What we take from Deno and Ende](https://github.com/mod-by-cis/tsx-web/wiki/What-we-take-from-Deno-and-Ende).
 
 ## The server
 

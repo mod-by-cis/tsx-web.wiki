@@ -2,7 +2,7 @@
 
 **Start**
 
-- [What is TSX-WEB](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX-WEB)
+- [What is 🌐️TSX-WEB](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX-WEB)
 - [New project](https://github.com/mod-by-cis/tsx-web/wiki/New-project)
 - [First site](https://github.com/mod-by-cis/tsx-web/wiki/First-site)
 - [Project files](https://github.com/mod-by-cis/tsx-web/wiki/Project-files)
@@ -24,7 +24,7 @@
 
 **Repository**
 
-- [Working on TSX-WEB](https://github.com/mod-by-cis/tsx-web/wiki/Repository)
+- [Working on 🌐️TSX-WEB](https://github.com/mod-by-cis/tsx-web/wiki/Repository)
 - [Publishing to JSR](https://github.com/mod-by-cis/tsx-web/wiki/Publishing-to-JSR)
 - [Type definitions](https://github.com/mod-by-cis/tsx-web/wiki/Type-definitions)
 

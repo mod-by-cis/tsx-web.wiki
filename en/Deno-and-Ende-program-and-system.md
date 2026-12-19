@@ -1,6 +1,6 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Deno-i-Ende-program-i-system) · **English**
 
-What TSX-WEB wants to know about itself and the computer, and which programs it runs. Part of the list [What we take from Deno and Ende](https://github.com/mod-by-cis/tsx-web/wiki/What-we-take-from-Deno-and-Ende).
+What 🌐️TSX-WEB wants to know about itself and the computer, and which programs it runs. Part of the list [What we take from Deno and Ende](https://github.com/mod-by-cis/tsx-web/wiki/What-we-take-from-Deno-and-Ende).
 
 ## Start and settings
 

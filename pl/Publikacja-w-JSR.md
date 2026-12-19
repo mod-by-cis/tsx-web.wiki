@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/Publishing-to-JSR)
 
-Jak wydać nową wersję TSX-WEB w [JSR](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-JSR). Ta strona jest dla opiekuna paczki.
+Jak wydać nową wersję 🌐️TSX-WEB w [JSR](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-JSR). Ta strona jest dla opiekuna paczki.
 
 ## Krok po kroku
 

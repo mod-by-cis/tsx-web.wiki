@@ -12,7 +12,7 @@ app.get( "/cats", ( c ) => c.html( "<h1>Cats</h1>" ) );
 export default app;
 ```
 
-## In TSX-WEB
+## In 🌐️TSX-WEB
 
 Hono is inside the engine. You neither import nor configure it. Addresses come from folders:
 
@@ -32,7 +32,7 @@ During the `ghpages` export the engine asks Hono for every page directly in memo
 - It is on [JSR](https://github.com/mod-by-cis/tsx-web/wiki/What-is-JSR), so npm is not needed.
 - It also works in WebAssembly: [Hono and WASI](https://hono.dev/docs/getting-started/webassembly-wasi). That matters for [goal 2](https://github.com/mod-by-cis/tsx-web/wiki/Goal-2-independence-from-the-runtime).
 
-TSX-WEB uses version 5.
+🌐️TSX-WEB uses version 5.
 
 ## Read on
 

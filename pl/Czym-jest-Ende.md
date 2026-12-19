@@ -20,15 +20,15 @@ Ende to odmiana (fork) Deno, z której **usunięto Node i npm**. Zostaje sposób
 
 Całość: [Coming from Deno](https://docs.ende.sh/runtime/getting_started/coming_from_deno/).
 
-## W TSX-WEB
+## W 🌐️TSX-WEB
 
-**Stan: w przygotowaniu.** Kod jest pisany także pod Ende, ale TSX-WEB nie był w nim jeszcze uruchomiony. Wiadomo już, co będzie potrzebne:
+**Stan: w przygotowaniu.** Kod jest pisany także pod Ende, ale 🌐️TSX-WEB nie był w nim jeszcze uruchomiony. Wiadomo już, co będzie potrzebne:
 
 1. W `ConfigTSXWEB.toml`: `loader = "loader without node"`. Drugi loader używa modułów `node:`, których Ende nie ma.
 2. Biblioteki z [esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-esm-sh), a nie z `npm:`. Tak już jest w każdym projekcie z `init`.
 3. Polecenia zaczynają się od `ende`: `ende serve -A start.ts`.
 
-Ende jest bliżej naszego celu niż Deno. Skoro TSX-WEB zadziała bez Node i npm tutaj, zadziała też we [własnym środowisku](https://github.com/mod-by-cis/tsx-web/wiki/Cel-2-niezależność-od-środowiska).
+Ende jest bliżej naszego celu niż Deno. Skoro 🌐️TSX-WEB zadziała bez Node i npm tutaj, zadziała też we [własnym środowisku](https://github.com/mod-by-cis/tsx-web/wiki/Cel-2-niezależność-od-środowiska).
 
 ## Instalacja
 

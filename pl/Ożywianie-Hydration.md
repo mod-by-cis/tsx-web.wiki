@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/Hydration)
 
-Zwykła strona w TSX-WEB to gotowy HTML z serwera. **Ożywianie** (po angielsku *hydration*) sprawia, że wybrany komponent zaczyna działać w przeglądarce: reaguje na kliknięcia, pisanie i ruch myszy. Kod reszty strony do przeglądarki nie trafia. Dlatego mówi się też o ożywianiu częściowym, *partial hydration*.
+Zwykła strona w 🌐️TSX-WEB to gotowy HTML z serwera. **Ożywianie** (po angielsku *hydration*) sprawia, że wybrany komponent zaczyna działać w przeglądarce: reaguje na kliknięcia, pisanie i ruch myszy. Kod reszty strony do przeglądarki nie trafia. Dlatego mówi się też o ożywianiu częściowym, *partial hydration*.
 
 ## Pierwszy ożywiany komponent
 

@@ -1,6 +1,6 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Cel-2-niezależność-od-środowiska) · **English**
 
-A **runtime** is the program that runs TSX-WEB: it reads files from disk, receives requests from the network and executes JavaScript. Today that is Deno.
+A **runtime** is the program that runs 🌐️TSX-WEB: it reads files from disk, receives requests from the network and executes JavaScript. Today that is Deno.
 
 ## Three runtimes
 

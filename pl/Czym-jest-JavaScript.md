@@ -16,7 +16,7 @@ przycisk.addEventListener( "click", () => {
 
 Dlatego ten sam język działa też na serwerze, w Deno i Ende. Nie ma tam tylko `document`, bo nie ma strony.
 
-## W TSX-WEB
+## W 🌐️
 
 JavaScriptu nie piszesz wprost. Piszesz w [TypeScript](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TypeScript) i [TSX](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX), a przeglądarka dostaje gotowy JavaScript. Zamienia go loader: [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#loader).
 
@@ -31,7 +31,7 @@ import { h } from "preact";
 export function powitanie() { … }
 ```
 
-To **moduły ES**, zapisane w standardzie. Starszy sposób, `require()`, pochodzi z Node i TSX-WEB go nie używa.
+To **moduły ES**, zapisane w standardzie. Starszy sposób, `require()`, pochodzi z Node i 🌐️TSX-WEB go nie używa.
 
 ## Standard
 

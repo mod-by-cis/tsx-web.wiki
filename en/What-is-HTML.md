@@ -14,11 +14,11 @@ HTML describes **the content of a page and its structure**: what is a heading, a
 
 A `<button>` and a coloured `<div>` can look the same. But only `<button>` works from the keyboard, and a screen reader will say it is a button. So choose a tag by its **meaning** and set its look in [CSS](https://github.com/mod-by-cis/tsx-web/wiki/What-is-CSS).
 
-## In TSX-WEB
+## In 🌐️TSX-WEB
 
 You write HTML in `.tsx` files: [What is TSX](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX). The server turns them into plain HTML and sends that to the browser. The content is therefore visible at once, also without JavaScript.
 
-TSX-WEB adds the obligatory part, `<!doctype html>`, `<html>` and `<head>`, by itself. You start from `<main>`.
+🌐️TSX-WEB adds the obligatory part, `<!doctype html>`, `<html>` and `<head>`, by itself. You start from `<main>`.
 
 ## The standard
 

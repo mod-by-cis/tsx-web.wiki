@@ -1,6 +1,6 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration) · **English**
 
-An ordinary page in TSX-WEB is finished HTML from the server. **Hydration** makes a chosen component start working in the browser: it reacts to clicks, typing and mouse movement. The code of the rest of the page does not go to the browser. That is why it is also called *partial hydration*.
+An ordinary page in 🌐️TSX-WEB is finished HTML from the server. **Hydration** makes a chosen component start working in the browser: it reacts to clicks, typing and mouse movement. The code of the rest of the page does not go to the browser. That is why it is also called *partial hydration*.
 
 ## The first hydrated component
 

@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/What-WASM-must-contain)
 
-Wnioski ze [spisu](https://github.com/mod-by-cis/tsx-web/wiki/Co-bierzemy-z-Deno-i-Ende): z czego ma się składać własne środowisko TSX-WEB, co jest gotowe, a czego brakuje.
+Wnioski ze [spisu](https://github.com/mod-by-cis/tsx-web/wiki/Co-bierzemy-z-Deno-i-Ende): z czego ma się składać własne środowisko 🌐️TSX-WEB, co jest gotowe, a czego brakuje.
 
 ## Trzy warstwy
 

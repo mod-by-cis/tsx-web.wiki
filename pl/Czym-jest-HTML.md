@@ -14,11 +14,11 @@ HTML opisuje **treść strony i jej budowę**: co jest nagłówkiem, akapitem, l
 
 `<button>` i pokolorowany `<div>` mogą wyglądać tak samo. Ale tylko `<button>` działa z klawiatury, a czytnik ekranu powie, że to przycisk. Dlatego wybieraj znacznik według **znaczenia**, a wygląd ustaw w [CSS](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-CSS).
 
-## W TSX-WEB
+## W 🌐️TSX-WEB
 
 HTML piszesz w plikach `.tsx`: [Czym jest TSX](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX). Serwer zamienia je na zwykły HTML i taki wysyła do przeglądarki. Treść widać więc od razu, także bez JavaScriptu.
 
-Część obowiązkową, czyli `<!doctype html>`, `<html>` i `<head>`, TSX-WEB dopisuje sam. Ty zaczynasz od `<main>`.
+Część obowiązkową, czyli `<!doctype html>`, `<html>` i `<head>`, 🌐️TSX-WEB dopisuje sam. Ty zaczynasz od `<main>`.
 
 ## Standard
 

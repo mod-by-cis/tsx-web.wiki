@@ -17,9 +17,9 @@ CSS describes **how a page looks**: colours, fonts, spacing, layout.
 - `padding: 1rem` is a **declaration**: what is to change
 - `& h2` is nesting: headings inside the card
 
-## In TSX-WEB
+## In 🌐️TSX-WEB
 
-You put the `.css` file next to the `.tsx` file, with the same name. TSX-WEB includes it by itself, and only where it is needed:
+You put the `.css` file next to the `.tsx` file, with the same name. 🌐️TSX-WEB includes it by itself, and only where it is needed:
 
 | File | Where it works |
 | --- | --- |
@@ -30,7 +30,7 @@ You put the `.css` file next to the `.tsx` file, with the same name. TSX-WEB inc
 
 ### Layers, or who wins
 
-When two rules say different things, you usually have to count which is "stronger". TSX-WEB uses **layers** (`@layer`), so the order is simple:
+When two rules say different things, you usually have to count which is "stronger". 🌐️TSX-WEB uses **layers** (`@layer`), so the order is simple:
 
 ```
 engine  <  elements  <  fragments  <  frames  <  page  <  styles.css

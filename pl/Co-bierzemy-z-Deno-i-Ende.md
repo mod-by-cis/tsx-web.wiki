@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/What-we-take-from-Deno-and-Ende)
 
-To spis wszystkiego, co TSX-WEB bierze ze środowiska. Powstał z kodu silnika. Służy jednemu: **wiedzieć, co musi umieć nasz WASM**, żeby zastąpić Deno i Ende.
+To spis wszystkiego, co 🌐️TSX-WEB bierze ze środowiska. Powstał z kodu silnika. Służy jednemu: **wiedzieć, co musi umieć nasz WASM**, żeby zastąpić Deno i Ende.
 
 Nie ma tu Preacta ani innych bibliotek. One są zwykłym JavaScriptem i przejdą do nowego środowiska bez zmian.
 

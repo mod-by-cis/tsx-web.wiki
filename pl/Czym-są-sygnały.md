@@ -36,7 +36,7 @@ function Licznik() {
 
 Do jednego przełącznika wystarczy `useState`. Sygnały pomagają, gdy wiele części strony patrzy na te same dane.
 
-## Włączenie w TSX-WEB
+## Włączenie w 🌐️TSX-WEB
 
 Sygnały są osobną biblioteką. `init` dodaje je sam, w dwóch plikach.
 

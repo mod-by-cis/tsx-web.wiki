@@ -35,7 +35,7 @@ Dla nas liczą się dwie rzeczy:
 
 Ogłoszenie wersji 7.1 RC: [blog TypeScriptu](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/).
 
-## W TSX-WEB
+## W 🌐️TSX-WEB
 
 - `.ts` to zwykły kod, `.tsx` to kod ze znacznikami: [Czym jest TSX](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX)
 - strony i silnik uruchamia Deno, które samo usuwa typy

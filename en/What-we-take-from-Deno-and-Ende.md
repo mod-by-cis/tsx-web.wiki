@@ -1,6 +1,6 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Co-bierzemy-z-Deno-i-Ende) · **English**
 
-This is a list of everything TSX-WEB takes from the runtime. It was made from the code of the engine. It serves one purpose: **to know what our WASM must be able to do** to replace Deno and Ende.
+This is a list of everything 🌐️TSX-WEB takes from the runtime. It was made from the code of the engine. It serves one purpose: **to know what our WASM must be able to do** to replace Deno and Ende.
 
 Preact and other libraries are not here. They are ordinary JavaScript and will move to a new runtime unchanged.
 

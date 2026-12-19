@@ -1,6 +1,6 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Plik-startowy) · **English**
 
-`start.ts` is the only file that connects your project with TSX-WEB. `init` creates it.
+`start.ts` is the only file that connects your project with 🌐️TSX-WEB. `init` creates it.
 
 ```ts
 import { start } from "@cis/tsx-web";
@@ -14,7 +14,7 @@ export default await start( import.meta.url, { preact, renderToString, hljs, kat
 
 ## What happens here
 
-1. `import.meta.url` is the address of this file. From it TSX-WEB knows where the project is.
+1. `import.meta.url` is the address of this file. From it 🌐️TSX-WEB knows where the project is.
 2. `start` reads the settings, looks for pages in `web/routes/` and prepares the code of hydrated components.
 3. It returns a server. `export default` hands it to `deno serve`, which runs it.
 

@@ -17,9 +17,9 @@ CSS opisuje **wygląd strony**: kolory, czcionki, odstępy, układ.
 - `padding: 1rem` to **deklaracja**: co ma się zmienić
 - `& h2` to zagnieżdżenie: nagłówki wewnątrz karty
 
-## W TSX-WEB
+## W 🌐️TSX-WEB
 
-Plik `.css` kładziesz obok pliku `.tsx`, z tą samą nazwą. TSX-WEB dołączy go sam i tylko tam, gdzie jest potrzebny:
+Plik `.css` kładziesz obok pliku `.tsx`, z tą samą nazwą. 🌐️TSX-WEB dołączy go sam i tylko tam, gdzie jest potrzebny:
 
 | Plik | Gdzie działa |
 | --- | --- |
@@ -30,7 +30,7 @@ Plik `.css` kładziesz obok pliku `.tsx`, z tą samą nazwą. TSX-WEB dołączy 
 
 ### Warstwy, czyli kto wygrywa
 
-Gdy dwie reguły mówią co innego, zwykle trzeba liczyć, która jest „silniejsza”. TSX-WEB używa **warstw** (`@layer`), więc kolejność jest prosta:
+Gdy dwie reguły mówią co innego, zwykle trzeba liczyć, która jest „silniejsza”. 🌐️TSX-WEB używa **warstw** (`@layer`), więc kolejność jest prosta:
 
 ```
 silnik  <  elementy  <  fragmenty  <  ramy  <  strona  <  styles.css

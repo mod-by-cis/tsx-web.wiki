@@ -24,7 +24,7 @@ Najmniej widoczna część, a najtrudniejsza do zastąpienia. Deno i Ende biorą
 | plik jako JSON | `with { type: "json" }`, numer wersji paczki | init |
 | `import.meta.url` | skąd jest ten plik, gdzie jest projekt | **strona** |
 | `import.meta.main` | czy paczkę uruchomiono jako polecenie | init, spis |
-| pole `links` | paczka z dysku zamiast z JSR | praca nad TSX-WEB |
+| pole `links` | paczka z dysku zamiast z JSR | praca nad 🌐️TSX-WEB |
 | `deno task` | polecenia `start`, `dev`, `ghpages` | wygoda |
 
 ## Czy ma to WASI

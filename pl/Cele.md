@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/Goals)
 
-TSX-WEB ma dwa cele. Pierwszy jest główny, drugi z niego wyrasta.
+🌐️TSX-WEB ma dwa cele. Pierwszy jest główny, drugi z niego wyrasta.
 
 ## 1. Własny loader
 
@@ -10,7 +10,7 @@ Szczegóły: [Cel 1: własny loader](https://github.com/mod-by-cis/tsx-web/wiki/
 
 ## 2. Niezależność od środowiska
 
-Ten sam projekt ma działać w Deno, w Ende i we **własnym środowisku TSX-WEB**, które docelowo będzie domyślne.
+Ten sam projekt ma działać w Deno, w Ende i we **własnym środowisku 🌐️TSX-WEB**, które docelowo będzie domyślne.
 
 Szczegóły: [Cel 2: niezależność od środowiska](https://github.com/mod-by-cis/tsx-web/wiki/Cel-2-niezależność-od-środowiska).
 
@@ -24,7 +24,7 @@ Dlatego nie wbudowujemy własnego silnika JavaScript (np. V8 przez `deno_core`):
 
 **🟦 Plan pierwszy: serce (działa dziś).** Masz Deno i VS Code z TypeScriptem 7. Piszesz w TypeScript z Preactem, biblioteki bierzesz z JSR, esm.sh albo z dysku. Uruchamiasz `@cis/tsx-web` i masz stronę. Możesz ją wrzucić na GitHub Pages. Ten plan zostaje. Później: Ende zamiast Deno i inne miejsca publikacji.
 
-**🟩 Plan drugi: TSX-WEB jako PWA.** Strona `https://mod-by-cis.github.io/tsx-web`, którą instalujesz jako aplikację (PWA) na telefonie albo komputerze. Bez Deno, bez Ende, także bez internetu.
+**🟩 Plan drugi: 🌐️TSX-WEB jako PWA.** Strona `https://mod-by-cis.github.io/tsx-web`, którą instalujesz jako aplikację (PWA) na telefonie albo komputerze. Bez Deno, bez Ende, także bez internetu.
 
 1. Piszesz kod w edytorze PWA.
 2. Klikasz „START” i oglądasz wynik w osobnej karcie. Bez budowania i bez serwera.
@@ -68,7 +68,7 @@ Oznaczenia: ✅ ustalone, 💭 pomysł do omówienia.
 
 | Rzecz | Stan |
 | --- | --- |
-| Deno | działa, tu TSX-WEB powstaje i jest sprawdzany |
+| Deno | działa, tu 🌐️TSX-WEB powstaje i jest sprawdzany |
 | Ende | kod jest pod nie pisany, ale jeszcze nie był w nim uruchomiony |
 | loader bez Node | działa, używa TypeScriptu 7 |
 | własny loader | jeszcze go nie ma |

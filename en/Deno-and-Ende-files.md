@@ -1,6 +1,6 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Deno-i-Ende-pliki) · **English**
 
-What TSX-WEB does with files on disk. Part of the list [What we take from Deno and Ende](https://github.com/mod-by-cis/tsx-web/wiki/What-we-take-from-Deno-and-Ende), where the columns are explained.
+What 🌐️TSX-WEB does with files on disk. Part of the list [What we take from Deno and Ende](https://github.com/mod-by-cis/tsx-web/wiki/What-we-take-from-Deno-and-Ende), where the columns are explained.
 
 ## Reading
 
@@ -49,7 +49,7 @@ The engine recognises errors by kind, through [`Deno.errors`](https://docs.deno.
 
 ## The limit of access
 
-A program in WASI sees only the folders it was given at the start. For TSX-WEB that is the project folder, and for the register of servers also a folder in the user's directory.
+A program in WASI sees only the folders it was given at the start. For 🌐️TSX-WEB that is the project folder, and for the register of servers also a folder in the user's directory.
 
 ## Read on
 

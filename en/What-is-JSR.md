@@ -1,6 +1,6 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-JSR) · **English**
 
-JSR is a registry of packages for TypeScript and JavaScript. TSX-WEB comes from here.
+JSR is a registry of packages for TypeScript and JavaScript. 🌐️TSX-WEB comes from here.
 
 ```ts
 import { parse } from "jsr:@std/toml@^1.0.11";
@@ -27,9 +27,9 @@ Before version 1 the caret is stricter: `^0.1.0` means from 0.1.0, but before 0.
 
 ## What a package may not do
 
-A package on JSR **may not import from `https://` addresses**. That is why TSX-WEB does not contain Preact from esm.sh, and your project supplies it: [Start file](https://github.com/mod-by-cis/tsx-web/wiki/Start-file).
+A package on JSR **may not import from `https://` addresses**. That is why 🌐️TSX-WEB does not contain Preact from esm.sh, and your project supplies it: [Start file](https://github.com/mod-by-cis/tsx-web/wiki/Start-file).
 
-## What TSX-WEB takes from JSR
+## What 🌐️TSX-WEB takes from JSR
 
 | Package | What for |
 | --- | --- |

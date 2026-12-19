@@ -35,7 +35,7 @@ Two things count for us:
 
 The announcement of 7.1 RC: [the TypeScript blog](https://devblogs.microsoft.com/typescript/announcing-typescript-7-1-rc/).
 
-## In TSX-WEB
+## In 🌐️TSX-WEB
 
 - `.ts` is ordinary code, `.tsx` is code with tags: [What is TSX](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX)
 - Deno runs the pages and the engine, and removes the types itself

@@ -17,7 +17,7 @@ You write it once and use it many times.
 
 You write components just as in [React](https://react.dev/). Preact is many times smaller and closer to the browser: it uses ordinary events and ordinary attribute names, e.g. `class`. The full list: [differences to React](https://preactjs.com/guide/v11/differences-to-react).
 
-## In TSX-WEB
+## In 🌐️TSX-WEB
 
 Preact works in two places:
 

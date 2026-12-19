@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/What-is-JSR)
 
-JSR to rejestr paczek dla TypeScriptu i JavaScriptu. Stąd pochodzi TSX-WEB.
+JSR to rejestr paczek dla TypeScriptu i JavaScriptu. Stąd pochodzi 🌐️TSX-WEB.
 
 ```ts
 import { parse } from "jsr:@std/toml@^1.0.11";
@@ -27,9 +27,9 @@ Przed wersją 1 daszek jest ostrzejszy: `^0.1.0` znaczy od 0.1.0, ale przed 0.2.
 
 ## Czego nie wolno w paczce
 
-Paczka w JSR **nie może importować z adresów `https://`**. Dlatego TSX-WEB nie ma w sobie Preacta z esm.sh, a podaje go Twój projekt: [Plik startowy](https://github.com/mod-by-cis/tsx-web/wiki/Plik-startowy).
+Paczka w JSR **nie może importować z adresów `https://`**. Dlatego 🌐️TSX-WEB nie ma w sobie Preacta z esm.sh, a podaje go Twój projekt: [Plik startowy](https://github.com/mod-by-cis/tsx-web/wiki/Plik-startowy).
 
-## Co TSX-WEB bierze z JSR
+## Co 🌐️TSX-WEB bierze z JSR
 
 | Paczka | Do czego |
 | --- | --- |

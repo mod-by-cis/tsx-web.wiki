@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX)
 
-TSX pozwala pisać znaczniki podobne do HTML **wewnątrz TypeScriptu**. Stąd pierwsza część nazwy TSX-WEB.
+TSX pozwala pisać znaczniki podobne do HTML **wewnątrz TypeScriptu**. Stąd pierwsza część nazwy 🌐️TSX-WEB.
 
 ```tsx
 const imie = "Mruczek";

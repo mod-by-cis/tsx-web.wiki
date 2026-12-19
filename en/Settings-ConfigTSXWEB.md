@@ -59,7 +59,7 @@ browser-imports = [ "preact", "preact/", "@preact/signals", "@preact/signals/uti
 
 The ending `?external=` makes signals use the same Preact as the site: [What is esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/What-is-esm-sh).
 
-You do not have to add `highlight.js/`. TSX-WEB adds it by itself when a hydrated component uses Tec.
+You do not have to add `highlight.js/`. 🌐️TSX-WEB adds it by itself when a hydrated component uses Tec.
 
 ## `loader`
 

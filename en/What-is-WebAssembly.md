@@ -34,7 +34,7 @@ instance.exports.add( 2, 3 ); // 5
 - It does not see the page directly. It asks JavaScript to change the HTML.
 - By itself it reads neither files nor the network. Outside the browser, [WASI](https://github.com/mod-by-cis/tsx-web/wiki/What-is-WASI) gives it that.
 
-## In TSX-WEB
+## In 🌐️TSX-WEB
 
 Today we use WASM indirectly: `@deno/loader` is a Rust program compiled to WASM.
 
@@ -43,7 +43,7 @@ In the future there is to be more of it:
 1. [our own loader](https://github.com/mod-by-cis/tsx-web/wiki/Goal-1-our-own-loader) in WASM
 2. [our own runtime](https://github.com/mod-by-cis/tsx-web/wiki/What-WASM-must-contain), which will run the whole site
 
-Hence the name too: the "web" in TSX-WEB is also **Web**Assembly.
+Hence the name too: the "web" in 🌐️TSX-WEB is also **Web**Assembly.
 
 ### Your own `.wasm` file today
 
@@ -54,7 +54,7 @@ const bytes = await ( await fetch( "/add.wasm" ) ).arrayBuffer();
 const { instance } = await WebAssembly.instantiate( bytes );
 ```
 
-This differs from the form at the top of the page. The TSX-WEB server does not yet mark `.wasm` files with the type `application/wasm`, which `instantiateStreaming` requires.
+This differs from the form at the top of the page. The 🌐️TSX-WEB server does not yet mark `.wasm` files with the type `application/wasm`, which `instantiateStreaming` requires.
 
 ## Read on
 

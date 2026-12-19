@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/Technologies)
 
-Mapa technologii, z których składa się strona w TSX-WEB. Każda ma osobną, krótką stronę: co to jest, po co i skąd wiedzieć więcej.
+Mapa technologii, z których składa się strona w 🌐️TSX-WEB. Każda ma osobną, krótką stronę: co to jest, po co i skąd wiedzieć więcej.
 
 ## Droga od pliku do ekranu
 
@@ -48,7 +48,7 @@ Z tych czterech rzeczy składa się strona w przeglądarce:
 
 | Miejsce | Co tam jest |
 | --- | --- |
-| [JSR](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-JSR) | paczki w TypeScript, także TSX-WEB |
+| [JSR](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-JSR) | paczki w TypeScript, także 🌐️TSX-WEB |
 | [esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-esm-sh) | paczki z npm, gotowe do importu bez npm |
 | [githubusercontent](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-githubusercontent) | pojedyncze pliki z GitHuba |
 

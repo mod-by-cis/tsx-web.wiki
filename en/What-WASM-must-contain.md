@@ -1,6 +1,6 @@
 [Polski](https://github.com/mod-by-cis/tsx-web/wiki/Co-musi-zawierać-WASM) · **English**
 
-Conclusions from [the list](https://github.com/mod-by-cis/tsx-web/wiki/What-we-take-from-Deno-and-Ende): what TSX-WEB's own runtime should consist of, what is ready and what is missing.
+Conclusions from [the list](https://github.com/mod-by-cis/tsx-web/wiki/What-we-take-from-Deno-and-Ende): what 🌐️TSX-WEB's own runtime should consist of, what is ready and what is missing.
 
 ## Three layers
 
