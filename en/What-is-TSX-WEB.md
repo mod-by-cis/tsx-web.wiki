@@ -3,12 +3,7 @@
 
 
 ![@cis/tsx-web](assets/social-preview-en.png)
----
-[[/assets/social-preview-en.png]]
 
---- 
-[[assets/social-preview-en.png]]
----
 
 **🌐️TSX-WEB is a framework for making websites in HTML, CSS, TypeScript and Preact, with no build step.**
 
