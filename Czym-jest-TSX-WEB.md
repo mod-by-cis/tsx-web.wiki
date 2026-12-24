@@ -1,6 +1,6 @@
 **Polski** · [English](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX-WEB)
 
-![@cis/tsx-web](../assets/social-preview-pl.png)
+![@cis/tsx-web](assets/social-preview-pl.png)
 
 **🌐️TSX-WEB to framework do tworzenia stron internetowych w HTML, CSS, TypeScript i Preact, bez etapu budowania.**
 
