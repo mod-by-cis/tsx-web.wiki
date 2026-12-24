@@ -40,7 +40,7 @@ For a single switch `useState` is enough. Signals help when many parts of a page
 
 Signals are a separate library. `init` adds them by itself, in two files.
 
-In `deno.json`, in `imports`:
+In `deno.jsonc`, in `imports`:
 
 ```json
 "@preact/signals": "https://esm.sh/@preact/signals@2.12.0?external=preact,@preact/signals-core",

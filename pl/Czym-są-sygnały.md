@@ -40,7 +40,7 @@ Do jednego przełącznika wystarczy `useState`. Sygnały pomagają, gdy wiele cz
 
 Sygnały są osobną biblioteką. `init` dodaje je sam, w dwóch plikach.
 
-W `deno.json`, w `imports`:
+W `deno.jsonc`, w `imports`:
 
 ```json
 "@preact/signals": "https://esm.sh/@preact/signals@2.12.0?external=preact,@preact/signals-core",

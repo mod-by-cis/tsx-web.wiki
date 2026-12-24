@@ -14,6 +14,7 @@ web/
 - `web/routes/koty/index.css` działa tylko na tej stronie
 - `web/assets/styles.css` działa na wszystkich stronach i wygrywa z każdym innym CSS
 - folder w `web/routes/` zaczynający się od `_` nie jest adresem
+- plik `_cluster.ts` nazywa grupę nawigacji, która nie ma własnej strony: [Nawigacja](https://github.com/mod-by-cis/tsx-web/wiki/Nawigacja-RoutesGuide#grupa-bez-strony-_clusterts)
 
 ## Rama gałęzi: `_layout.tsx`
 
@@ -53,7 +54,7 @@ Komponenty możesz trzymać, gdzie chcesz, poza `web/assets/`. Silnik znajduje j
 | `.pipe.tsx`, `.pipes.tsx` | rury: szablony z tagiem, jak [Tec](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec) i [Tex](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex) |
 | `.fragment.tsx`, `.fragments.tsx` | gotowe fragmenty strony |
 
-Plik `.css` o tej samej nazwie trafia tylko na strony, które używają tego komponentu.
+Plik `.css` o tej samej nazwie trafia tylko na strony, które używają tego komponentu. Komponent może mieć też dodatkowe arkusze z wyróżnikiem w nazwie, np. `Karta.ciemna.element.css` obok `Karta.element.tsx`.
 
 Plik części może eksportować `preview`, czyli funkcję zwracającą przykład użycia. W `deno task dev` strona `/__parts` pokazuje wszystkie części i rysuje ich podgląd:
 
@@ -80,11 +81,12 @@ W treści mogą być wstawki `${…}`. To zwykły JavaScript: liczy się przed r
 ## Kto wygrywa w CSS
 
 ```
-shell  <  element  <  fragment  <  layout  <  route  <  styles.css
+reset  <  shell  <  element  <  fragment  <  layout  <  route  <  styles.css
 ```
 
-- `shell`: baza z silnika
-- `element`: elementy, ożywiane komponenty i rozszerzenia
+- `reset`: ujednolicenie różnic między przeglądarkami i zerowanie ich stylów; każdy z dwóch plików wyłączasz w [Ustawieniach](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#css-reset)
+- `shell`: baza z silnika, zmienne motywu (`theme.css`) i nawigacja
+- `element`: elementy, ożywiane komponenty i rury, także te z paczki
 - `fragment`: fragmenty
 - `layout`: ramy `_layout.css`
 - `route`: `index.css` strony

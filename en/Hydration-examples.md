@@ -6,14 +6,9 @@ The rule shared by all of them: the server draws what can be drawn without a bro
 
 ## 1. Canvas with three.js
 
-You add libraries from outside the tsx-web set yourself, in two places:
+three.js is in the tsx-web library set. `init` writes it into `imports` in `deno.jsonc` and into `browser-imports` in `ConfigTSXWEB.toml`, so you add nothing. Another library from outside the set you add yourself in both places: [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#browser-imports).
 
-```json
-"three": "https://esm.sh/three@0.187.0"
-```
-
-- in `deno.json`, in `imports`, as above
-- in `ConfigTSXWEB.toml`, in `browser-imports`: add `"three"`, because the component's code goes to the browser
+This example shows the mechanism itself. The ready-made element for a three scene is [`Canvas3D`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#canvas3d-3d-canvas): it fits the size, runs the frame loop and cleans up.
 
 The server draws only the `<canvas>`, and the scene is made in `useEffect`. The function returned from `useEffect` cleans up: it stops the animation and frees WebGL.
 
@@ -216,6 +211,10 @@ export default function ExamplesPage() {
 ```
 
 Inputs go to the browser as JSON, so give numbers, strings, lists and objects, not functions: [Hydration](https://github.com/mod-by-cis/tsx-web/wiki/Hydration).
+
+## A bigger example: the starter
+
+The [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter) project has the page `web/routes/elements/Cockpit-and-Canvas3D`: a [`Cockpit`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#cockpit-view-with-drawers) with drawers, a three scene in [`Canvas3D`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#canvas3d-3d-canvas) and [3D view controls](https://github.com/mod-by-cis/tsx-web/wiki/View-controls#3d-view-cd3) with the `offMov` and `offRot` locks.
 
 ## Read on
 

@@ -22,7 +22,7 @@ export default await start( import.meta.url, { preact, renderToString, hljs, kat
 
 Paczka z JSR nie może pobierać niczego z adresów `https://`, a Preact bierzemy właśnie z [esm.sh](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-esm-sh). Dlatego pobiera go projekt i podaje w `start`.
 
-Jest z tego pożytek: strona i framework mają **ten sam egzemplarz** Preacta. Z dwoma egzemplarzami hooki i konteksty by nie działały. Wersję Preacta wybierasz sam w `deno.json`.
+Jest z tego pożytek: strona i framework mają **ten sam egzemplarz** Preacta. Z dwoma egzemplarzami hooki i konteksty by nie działały. Wersję Preacta wybierasz sam w `deno.jsonc`.
 
 ## Cztery biblioteki
 

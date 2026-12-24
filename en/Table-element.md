@@ -3,7 +3,7 @@
 `Table` is a grid on which you arrange parts of a page. First you say how many columns and rows it has, then you place fields on it.
 
 ```tsx
-import { Box, Col, repeat, Row, Table } from "@cis/tsx-web/elements/table";
+import { Box, Col, repeat, Row, Table } from "@u/table";
 
 <Table cols={[ "1fr", "2fr" ]} rows={[ "auto", "auto" ]} gapX="1rem" gapY="1rem">
 	<Row row={1}>The whole first row</Row>
@@ -60,7 +60,7 @@ With gaps, use `fr` rather than per cent: 40% + 60% + a gap does not fit in the 
 
 ## A bar that stays put
 
-An element with `data-listwa="gora"` (top) or `data-listwa="dol"` (bottom) is measured as a bar at the top or bottom of the screen. A `"fill1"` row takes exactly the space between them.
+An element with `data-sticky-bar="top"` or `data-sticky-bar="bottom"` is measured as a bar at the top or bottom of the screen. A `"fill1"` row takes exactly the space between them. [`HrefList`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#hreflist-footer-with-links), for example, is such a bar at the bottom.
 
 ## When to use a plain `<table>`
 

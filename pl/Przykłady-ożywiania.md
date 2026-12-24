@@ -6,14 +6,9 @@ Zasada wspólna dla wszystkich: serwer rysuje to, co da się narysować bez prze
 
 ## 1. Canvas z three.js
 
-Biblioteki spoza zestawu tsx-web dopisujesz sam, w dwóch miejscach:
+three.js jest w zestawie bibliotek tsx-web. `init` wpisuje go do `imports` w `deno.jsonc` i do `browser-imports` w `ConfigTSXWEB.toml`, więc nic nie musisz dopisywać. Inną bibliotekę spoza zestawu dopisujesz sam w obu tych miejscach: [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB#browser-imports).
 
-```json
-"three": "https://esm.sh/three@0.187.0"
-```
-
-- w `deno.json`, w `imports`, jak wyżej
-- w `ConfigTSXWEB.toml`, w `browser-imports`: dopisz `"three"`, bo kod komponentu idzie do przeglądarki
+Ten przykład pokazuje sam mechanizm. Gotowy element do sceny three to [`Canvas3D`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#canvas3d-płótno-3d): sam dopasowuje rozmiar, prowadzi pętlę klatek i sprząta.
 
 Serwer rysuje sam `<canvas>`, a scena powstaje w `useEffect`. Funkcja zwracana z `useEffect` sprząta: zatrzymuje animację i zwalnia WebGL.
 
@@ -216,6 +211,10 @@ export default function ExamplesPage() {
 ```
 
 Dane wejściowe przechodzą do przeglądarki jako JSON, więc podawaj liczby, napisy, listy i obiekty, a nie funkcje: [Ożywianie (hydration)](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration).
+
+## Większy przykład: starter
+
+Projekt [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter) ma stronę `web/routes/elements/Cockpit-and-Canvas3D`: [`Cockpit`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#cockpit-widok-z-szufladami) z szufladami, scena three w [`Canvas3D`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#canvas3d-płótno-3d) i [kontrole widoku 3D](https://github.com/mod-by-cis/tsx-web/wiki/Kontrole-widoku#widok-3d-cd3) z blokadami `offMov` i `offRot`.
 
 ## Czytaj dalej
 

@@ -4,7 +4,7 @@ Jak wydać nową wersję 🌐️TSX-WEB w [JSR](https://github.com/mod-by-cis/ts
 
 ## Krok po kroku
 
-1. Zmień `version` w `deno.json`, np. na `0.1.2`.
+1. Zmień `version` w `deno.jsonc`, np. na `0.1.2`.
 2. Sprawdź paczkę: `deno publish --dry-run`.
 3. Zrób commit na gałęzi `main` i wypchnij go.
 4. Dodaj tag o tej samej nazwie co wersja i wypchnij go: `git tag -a 0.1.2 -m "TSX-WEB 0.1.2"`, potem `git push origin 0.1.2`.
@@ -17,7 +17,7 @@ Wydanie na GitHub (opis zmian) robisz osobno, np. `gh release create 0.1.2 --not
 
 ## Co trafia do paczki
 
-Wszystko z folderu oprócz tego, co wyklucza `.gitignore` i pole `publish.exclude` w `deno.json`. Wykrzyknik cofa wykluczenie: `"!types/"` znaczy „`types/` jednak wyślij”. Jest to potrzebne, bo `deno.json` wyklucza `types/` ze sprawdzania, a `init` kopiuje te pliki do projektów.
+Wszystko z folderu oprócz tego, co wyklucza `.gitignore` i pole `publish.exclude` w `deno.jsonc`. Wykrzyknik cofa wykluczenie: `"!types/"` znaczy „`types/` jednak wyślij”. Jest to potrzebne, bo `deno.jsonc` wyklucza `types/` ze sprawdzania, a `init` kopiuje te pliki do projektów.
 
 `deno publish --dry-run` wypisuje pełną listę plików.
 
@@ -50,7 +50,7 @@ W ustawieniach paczki na JSR zaznaczone są dwa środowiska:
 | Środowisko | Zgodność | Dlaczego |
 | --- | --- | --- |
 | 🦕 Deno | ✅ | serwer i polecenia (`mod.ts`) używają API Deno |
-| 🌐 przeglądarki | ✅ | `page/*`, `pipes/tec`, `routes/bindtitle` i `elements/*` nie sięgają do API Deno; silnik wysyła je do przeglądarki w komponentach ożywianych |
+| 🌐 przeglądarki | ✅ | `page/*`, `pipes/tec`, `elements/*` i `controls/*` nie sięgają do API Deno; silnik wysyła je do przeglądarki w komponentach ożywianych |
 | Node.js, Bun, Cloudflare Workers | ❌ | serwer potrzebuje API Deno |
 
 `pipes/tex` i `routes/guidebar` działają tylko na serwerze: [Co można importować](https://github.com/mod-by-cis/tsx-web/wiki/Co-można-importować). Ende nie ma na liście JSR, więc nie da się go tam zaznaczyć.

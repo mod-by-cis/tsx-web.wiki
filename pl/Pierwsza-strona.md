@@ -5,12 +5,12 @@ Ta strona prowadzi od pustego folderu do gotowej strony w internecie. Każdy kro
 ## 1. Nowy projekt
 
 ```sh
-deno run -A --reload jsr:@cis/tsx-web init moja-strona
+deno run -A jsr:@cis/tsx-web init "Moja strona" --repo moja-strona --page-lang pl
 cd moja-strona
 deno task dev
 ```
 
-`init` zadaje dziesięć pytań; na każde wystarczy Enter. Szczegóły: [Nowy projekt](https://github.com/mod-by-cis/tsx-web/wiki/Nowy-projekt). Serwer wypisze adres, zwykle `http://localhost:8000/`.
+To samo z menu: `deno run -A jsr:@cis/tsx-web --ui --lang pl`. Szczegóły: [Nowy projekt](https://github.com/mod-by-cis/tsx-web/wiki/Nowy-projekt). Serwer wypisze adres, zwykle `http://localhost:8000/`.
 
 ## 2. Pierwsza zmiana
 
@@ -19,8 +19,10 @@ Otwórz `web/routes/index.tsx`, zmień tekst i zapisz. Strona w przeglądarce pr
 ## 3. Nowa strona
 
 ```sh
-deno run -A jsr:@cis/tsx-web new page koty
+deno task x new page koty
 ```
+
+`deno task x` to polecenia paczki w wersji z tego projektu. Zamiast niego możesz pisać `deno run -A jsr:@cis/tsx-web`.
 
 Powstaje `web/routes/koty/index.tsx` i pusty `web/routes/koty/index.css`. Folder to adres, więc strona jest pod `/koty`. Styl z `index.css` działa tylko na tej stronie.
 
@@ -40,7 +42,7 @@ export const guide = RoutesGuide( { pos: "B", name: "Koty" } );
 ## 5. Rama dla kilku stron
 
 ```sh
-deno run -A jsr:@cis/tsx-web new layout koty
+deno task x new layout koty
 ```
 
 `web/routes/koty/_layout.tsx` otacza stronę `/koty` i wszystkie strony pod nią. Ramy nakładają się od zewnętrznej (`web/routes/_layout.tsx`) do wewnętrznej.
@@ -48,8 +50,8 @@ deno run -A jsr:@cis/tsx-web new layout koty
 ## 6. Własne części
 
 ```sh
-deno run -A jsr:@cis/tsx-web new element code/Karta
-deno run -A jsr:@cis/tsx-web new fragment code/Stopka
+deno task x new element code/Karta
+deno task x new fragment code/Stopka
 ```
 
 - element to nowy znacznik HTML, np. `<Karta>…</Karta>`
@@ -57,11 +59,13 @@ deno run -A jsr:@cis/tsx-web new fragment code/Stopka
 
 Części możesz trzymać w dowolnym folderze poza `web/assets/`. Silnik rozpoznaje je po końcówce nazwy: [Pliki projektu](https://github.com/mod-by-cis/tsx-web/wiki/Pliki-projektu).
 
+Gotowe elementy z paczki, np. `Section`, `Table`, `Button`, `Slider`: [Elementy](https://github.com/mod-by-cis/tsx-web/wiki/Elementy).
+
 ## 7. Kod i wzory
 
 ```tsx
-import { tec } from "@cis/tsx-web/pipes/tec";
-import { tex } from "@cis/tsx-web/pipes/tex";
+import { tec } from "@p/tec";
+import { tex } from "@p/tex";
 
 <p>Zmienna {tec( "ts" )`const x = 1;`} i wzór {tex`\pi r^2`}</p>
 ```
@@ -71,7 +75,7 @@ To są rury: [Kod (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec), [W
 ## 8. Coś, co reaguje na użytkownika
 
 ```sh
-deno run -A jsr:@cis/tsx-web new hydration code/Licznik
+deno task x new hydration code/Licznik
 ```
 
 Plik `.hydration.tsx` ożywa w przeglądarce: [Ożywianie (hydration)](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration). Cztery większe przykłady, z `<canvas>` i SVG: [Przykłady ożywiania](https://github.com/mod-by-cis/tsx-web/wiki/Przykłady-ożywiania).
@@ -79,7 +83,7 @@ Plik `.hydration.tsx` ożywa w przeglądarce: [Ożywianie (hydration)](https://g
 ## 9. Stan wspólny dla kilku stron
 
 ```sh
-deno run -A jsr:@cis/tsx-web new state koty
+deno task x new state koty
 ```
 
 `web/routes/koty/_state.ts` trzyma sygnały, których wartość przetrwa przejście z `/koty` na `/koty/czarne` i z powrotem.
@@ -88,8 +92,8 @@ deno run -A jsr:@cis/tsx-web new state koty
 
 | Polecenie | Co daje |
 | --- | --- |
-| `deno run -A jsr:@cis/tsx-web routes` | mapa stron w terminalu |
-| `deno run -A jsr:@cis/tsx-web doctor` | wszystkie sprawdzenia bez uruchamiania serwera |
+| `deno task x routes` | mapa stron w terminalu |
+| `deno task x doctor` | wszystkie sprawdzenia bez uruchamiania serwera |
 | adres `/__parts` w `deno task dev` | wszystkie części z podglądem |
 
 Gdy coś się zepsuje w `deno task dev`, błąd widać na stronie. Miejsce, które może zawieść, osłoń `ErrorBoundary`: [Ożywianie (hydration)](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration#osłona-errorboundary).

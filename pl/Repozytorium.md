@@ -5,12 +5,12 @@ Kod 🌐️TSX-WEB: <https://github.com/mod-by-cis/tsx-web>. Ta strona jest dla 
 ## Pobranie
 
 ```sh
-git clone https://github.com/mod-by-cis/tsx-web.git
+git clone --recurse-submodules https://github.com/mod-by-cis/tsx-web.git
 cd tsx-web
 git config core.hooksPath .githooks
 ```
 
-Ostatnie polecenie wykonujesz raz. Włącza strażnika.
+`--recurse-submodules` pobiera od razu [przykładowy projekt](#przykładowy-projekt-demosstarter). Ostatnie polecenie wykonujesz raz. Włącza strażnika.
 
 ## Strażnik przed commitem
 
@@ -29,13 +29,21 @@ Wyjątkowe pominięcie: `git commit --no-verify`.
 
 | Miejsce | Co zawiera |
 | --- | --- |
-| `mod.ts` | wejście paczki: `start` i polecenia |
-| `core/` | silnik: tylko to, bez czego strona się nie pokaże |
-| `cli/` | używanie silnika: `init`, `list`, `stop`, testy, eksport |
-| `elements/` | gotowe elementy (nowe znaczniki HTML), opcjonalne |
-| `templates/` | pliki, które `init` kopiuje do projektu |
-| `types/` | [definicje typów](https://github.com/mod-by-cis/tsx-web/wiki/Definicje-typów) |
-| `book/` | ta dokumentacja, osobne repozytorium |
+| `mod.ts` | wejście paczki: łączy `core/`, `infra/deno/`, `elements/` i `controls/`, eksportuje `start` i uruchamia polecenia |
+| `core/` | silnik niezależny od `Deno.*` |
+| `infra/` | środowiska uruchomieniowe: `deno/` działa, `ende/` i `rust/` są na razie puste |
+| `elements/` | gotowe elementy w dwóch grupach: `universal/` i `hydration/` |
+| `controls/` | [kontrole widoku](https://github.com/mod-by-cis/tsx-web/wiki/Kontrole-widoku) 2D (`d2/`) i 3D (`d3/`) |
+| `mapping/` | spis bibliotek z esm.sh: wersja, wiersze `imports`, punkty wejścia |
+| `templates/` | pliki, które kopiują `init` i `new`; `templates/types/` trafia do projektów jako `types/` |
+| `types/` | [definicje typów](https://github.com/mod-by-cis/tsx-web/wiki/Definicje-typów) dla edytora w samym repozytorium |
+| `demos/` | przykładowe projekty jako submoduły Git |
+| `scripts/` | skrypty robocze i wydaniowe |
+| `tests/` | testy |
+| `trash/` | odłożone pliki; Git, `deno fmt` i `deno lint` je pomijają |
+| `.github/` | GitHub Actions: publikacja w JSR i gałąź `dist` |
+
+Do JSR nie trafiają `demos/`, `scripts/`, `.github/`, `.githooks/`, `.vscode/` ani pliki robocze: `CLAUDE.md`, `roadmap.md`, `todo.md`, `next.txt` (pole `publish.exclude` w `deno.jsonc`).
 
 Foldery są podzielone według tego, **czym się coś zajmuje**, a nie na przeglądarkę i serwer.
 
@@ -43,34 +51,49 @@ Foldery są podzielone według tego, **czym się coś zajmuje**, a nie na przegl
 
 | Folder | Czym się zajmuje |
 | --- | --- |
-| `server/` | uruchamia serwer, podaje obrazy i czcionki |
-| `routes/` | nawigacja, kotwice, `Title`, strona 404 |
-| `page/` | szkielet strony, style, ożywianie |
+| `server/` | uruchamia serwer, wczytuje strony, podaje obrazy, czcionki i style |
+| `routes/` | nawigacja, kotwice, ramy `_layout.tsx`, stan `_state.ts`, strona 404, `/__parts` |
+| `page/` | szkielet strony, style, motyw, ożywianie, stan |
 | `pipes/` | `Tec` i `Tex` |
-| `loader/` | zamienia TypeScript i TSX na JavaScript |
-| `config/` | czyta `ConfigTSXWEB.toml` i `deno.json` |
-| `paths/` | gdzie leży projekt, a gdzie paczka |
+| `config/` | czyta `ConfigTSXWEB.toml` i `deno.jsonc`, porównuje biblioteki ze spisem |
+| `paths/` | gdzie leży projekt, a gdzie paczka; obsługa plików |
 | `preact/` | Preact podany przez projekt |
 
-### W `cli/`
+### W `infra/deno/`
 
 | Folder | Czym się zajmuje |
 | --- | --- |
-| `init/` | tworzy projekt |
-| `dev/` | wolny port i przeładowanie strony przy testach |
-| `servers/` | `list`, `stop` i spis działających serwerów |
+| `core/` | parser poleceń, poradniki i menu w terminalu (`--ui`) |
+| `config/` | spis poleceń, flag i komunikatów w dwóch językach |
+| `jobs/` | same polecenia: `init`, `new`, `routes`, `doctor`, `libs`, `outdated`, `fix-types`, `check-remap`, `fix-remap`, `list`, `stop`, eksport do `dist/` |
+| `syntax/` | loadery: zamiana TypeScriptu i TSX na JavaScript |
 
-`core/` nie bierze niczego z `cli/` ani z `elements/`. Łączy je `mod.ts`.
+`core/` nie bierze niczego z `elements/` ani z poleceń w `infra/deno/`. Łączy je `mod.ts`.
 
-## Dokumentacja w `book/`
+## Przykładowy projekt: `demos/starter`
 
-Wiki na GitHubie to osobne repozytorium Git. Można je mieć na dysku obok kodu:
+`demos/starter/` to submoduł Git: osobne repozytorium [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter), gałąź `main`. Lista submodułów jest w `.gitmodules`.
+
+Jego `deno.jsonc` ma `"links": ["../.."]`, więc używa paczki z repozytorium 🌐️TSX-WEB, a nie z JSR. Zmiany w paczce widać w nim od razu.
+
+Zmiana w starterze to dwa commity:
+
+1. w `demos/starter/`: commit i `git push`
+2. w głównym repozytorium: `git add demos/starter` i commit; ten commit zapisuje wskaźnik na commit startera
+
+Repozytorium sklonowane bez `--recurse-submodules` dostanie starter poleceniem `git submodule update --init`.
+
+## Dokumentacja
+
+Wiki na GitHubie to osobne repozytorium Git:
 
 ```sh
-git clone https://github.com/mod-by-cis/tsx-web.wiki.git book
+git clone https://github.com/mod-by-cis/tsx-web.wiki.git
 ```
 
-Folder `book/` jest w `.gitignore`, więc oba repozytoria sobie nie przeszkadzają. VS Code pokazuje je jako dwa osobne.
+## Gałąź `dist`
+
+Gałąź `dist` nie ma wspólnej historii z `main`. Trafiają do niej wyniki niektórych skryptów, np. pliki zbiorcze, żeby nie zaśmiecać głównej gałęzi. Z niej korzysta adres `https://esm.sh/gh/mod-by-cis/tsx-web@dist`.
 
 ## Sprawdzenie przed wysłaniem
 
@@ -85,17 +108,17 @@ Ostatnie polecenie sprawdza paczkę tak, jak zrobi to JSR, ale niczego nie publi
 
 ## Próba na prawdziwym projekcie
 
-Zmiany w kodzie zobaczysz w projekcie utworzonym z dysku:
+Zmiany w kodzie zobaczysz w starterze albo w projekcie utworzonym z dysku:
 
 ```sh
-deno run -A mod.ts init ../proba
+deno run -A mod.ts init "Próba" --repo ../proba
 ```
 
-W jego `deno.json` jest `links`, więc projekt bierze paczkę z Twojego folderu. Uruchom serwer jeszcze raz i masz nową wersję.
+W jego `deno.jsonc` jest `links`, więc projekt bierze paczkę z Twojego folderu. Uruchom serwer jeszcze raz i masz nową wersję. `deno task x -v` pokazuje, skąd projekt wziął paczkę.
 
 ## Dwa pliki dla Gita
 
-- **`.gitignore`**: czego nie zapisywać, np. `dist/`. Czytają go także `deno fmt`, `deno lint` i `deno publish`.
+- **`.gitignore`**: czego nie zapisywać, np. `dist/` i `trash/`. Czytają go także `deno fmt`, `deno lint` i `deno publish`.
 - **`.gitattributes`**: jak traktować niektóre pliki. Długie pliki z `types/` GitHub zwija w porównaniach i nie liczy ich do statystyk języków.
 
 ## Licencja

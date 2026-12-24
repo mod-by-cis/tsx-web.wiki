@@ -43,6 +43,33 @@ B2b      Tytuł
 
 Każdy poziom to osobny pasek pod poprzednim. Widać gałąź, w której jest otwarta strona.
 
+## Grupa bez strony: `_cluster.ts`
+
+Grupa bez własnej strony domyślnie pokazuje samą pozycję, np. `B`. Napis nadaje jej plik `_cluster.ts` w dowolnym folderze `web/routes/`, zwykle w folderze grupy:
+
+```ts
+// web/routes/elements/_cluster.ts
+import { RoutesCluster } from "@cis/tsx-web/routes/guidebar";
+
+export const cluster = RoutesCluster( { pos: "B", name: "Elementy", tag: "2" } );
+```
+
+- o tym, którą grupę nazywa, decyduje `pos`, a nie folder
+- grupa zostaje bez linku
+- grupa, która ma stronę na tej pozycji, bierze napis z `guide` strony, więc `cluster` dla niej to błąd
+
+## Pasek albo kolumna
+
+Wygląd nawigacji ustawiasz w `ConfigTSXWEB.toml`:
+
+| Ustawienie | Co daje |
+| --- | --- |
+| `GuideBarAxis = "Row"` | domyślnie: belki u góry strony, każdy poziom pod poprzednim |
+| `GuideBarAxis = "Col"` | kolumna z lewej, otwierana przyciskiem w prawym górnym rogu |
+| `GuideBarColPinned = true` | przy `"Col"`: kolumna przypięta na starcie i stoi obok treści |
+
+Pinezka w kolumnie przypina ją i odpina w przeglądarce, a przeglądarka zapamiętuje wybór. Przyciski w rogu nie zasłaniają treści: tekst strony opływa je z boku. Zobacz [Ustawienia](https://github.com/mod-by-cis/tsx-web/wiki/Ustawienia-ConfigTSXWEB).
+
 ## Błędy widać od razu
 
 Zły zapis, np. `pos: "a1"`, edytor podkreśla jeszcze przed uruchomieniem. Dwie strony na tym samym miejscu zatrzymują serwer przy starcie i błąd mówi, które to pliki.

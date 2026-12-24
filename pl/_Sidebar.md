@@ -18,10 +18,12 @@
 - [Nawigacja (RoutesGuide)](https://github.com/mod-by-cis/tsx-web/wiki/Nawigacja-RoutesGuide)
 - [Ożywianie (hydration)](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration)
 - [Przykłady ożywiania](https://github.com/mod-by-cis/tsx-web/wiki/Przykłady-ożywiania)
-- [Nagłówki (Title)](https://github.com/mod-by-cis/tsx-web/wiki/Nagłówki-Title)
+- [Sekcja (Section)](https://github.com/mod-by-cis/tsx-web/wiki/Sekcja-Section)
 - [Tabela (Table)](https://github.com/mod-by-cis/tsx-web/wiki/Tabela-Table)
 - [Kod (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec)
 - [Wzory (Tex)](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex)
+- [Elementy](https://github.com/mod-by-cis/tsx-web/wiki/Elementy)
+- [Kontrole widoku](https://github.com/mod-by-cis/tsx-web/wiki/Kontrole-widoku)
 
 **Repozytorium**
 

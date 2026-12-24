@@ -43,6 +43,33 @@ B2b      Title
 
 Every level is a separate bar under the previous one. You see the branch of the open page.
 
+## A group without a page: `_cluster.ts`
+
+A group without its own page shows only its position by default, e.g. `B`. A `_cluster.ts` file in any folder of `web/routes/`, usually the group's folder, gives it a label:
+
+```ts
+// web/routes/elements/_cluster.ts
+import { RoutesCluster } from "@cis/tsx-web/routes/guidebar";
+
+export const cluster = RoutesCluster( { pos: "B", name: "Elements", tag: "2" } );
+```
+
+- `pos` decides which group it names, not the folder
+- the group stays without a link
+- a group that has a page at that position takes its label from the page's `guide`, so a `cluster` for it is an error
+
+## Bars or a column
+
+You set the look of the navigation in `ConfigTSXWEB.toml`:
+
+| Setting | What you get |
+| --- | --- |
+| `GuideBarAxis = "Row"` | default: bars at the top of the page, each level under the previous one |
+| `GuideBarAxis = "Col"` | a column on the left, opened with a button in the top right corner |
+| `GuideBarColPinned = true` | with `"Col"`: the column is pinned at start and stands next to the content |
+
+The pin in the column pins and unpins it in the browser, and the browser remembers the choice. The buttons in the corner do not cover the content: the page text flows around them. See [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB).
+
 ## Errors show at once
 
 The editor underlines a wrong value, e.g. `pos: "a1"`, before you run anything. Two pages in the same place stop the server at the start, and the error names the files.

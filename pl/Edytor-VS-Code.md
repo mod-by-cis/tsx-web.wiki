@@ -13,7 +13,9 @@ Wydaje je Microsoft, jest darmowe. Zawiera **natywny TypeScript 7**, czyli zwyk�
 
 ### Instalacja
 
-Jeśli `init` utworzył `.vscode/extensions.json`, VS Code po otwarciu projektu zaproponuje polecane rozszerzenia. Można też kliknąć link wyżej.
+`init` tworzy `.vscode/extensions.json` (chyba że podasz `--no-tip-vscode`). VS Code po otwarciu projektu zaproponuje wtedy polecane rozszerzenia: TypeScript 7, Deno i Even Better TOML. Można też kliknąć link wyżej.
+
+Obok powstaje `.vscode/settings.json`: formatowanie przez `deno fmt` przy zapisie, schemat dla `ConfigTSXWEB.toml` i włączony TypeScript 7 w edytorze.
 
 ### Włączenie w edytorze
 
@@ -38,16 +40,16 @@ W ścieżce jest folder `node_modules`, ale to tylko nazwa. `tsc.exe` nie potrze
 
 <https://marketplace.visualstudio.com/items?itemName=denoland.vscode-deno>
 
-Zna `deno.json`, więc rozumie importy z `jsr:`, adresy `https://` i skróty, takie jak `@cis/tsx-web`. Sam TypeScript w edytorze `deno.json` nie czyta i może podkreślać taki import na czerwono, choć strona działa poprawnie.
+Zna `deno.jsonc`, więc rozumie importy z `jsr:`, adresy `https://` i skróty, takie jak `@cis/tsx-web`. Sam TypeScript w edytorze `deno.jsonc` nie czyta i może podkreślać taki import na czerwono, choć strona działa poprawnie.
 
 ## `tsconfig.json` i `types/`
 
-`init` dodaje je, gdy odpowiesz „tak” na ostatnie pytanie. Są tylko dla edytora:
+`init` dodaje je sam, chyba że podasz `--no-types`. Są tylko dla edytora:
 
 - `tsconfig.json` mówi TypeScriptowi, jak czytać TSX
 - `types/` zawiera [definicje typów](https://github.com/mod-by-cis/tsx-web/wiki/Definicje-typów) z opisami po polsku
 
-Serwer z nich nie korzysta. Deno czyta tylko `deno.json`.
+Serwer z nich nie korzysta. Deno czyta tylko `deno.jsonc`.
 
 ## Czytaj dalej
 

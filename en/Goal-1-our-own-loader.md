@@ -33,8 +33,8 @@ The loader **does not check types**. The editor and `deno check` do that.
 
 | Stage | Loader | What it needs |
 | --- | --- | --- |
-| now, for convenience | `"@deno/loader with node:fs"` | the `node:` modules built into Deno |
-| now, as a stopgap | `"loader without node"` | TypeScript 7, e.g. from the VS Code extension |
+| now, for tests | `"@deno/loader with node:fs"` | the `node:` modules built into Deno |
+| now, the default | `"loader without node"` | TypeScript 7, e.g. from the VS Code extension |
 | goal | **tsx-web loader** | nothing |
 
 Our own loader will take the place of TypeScript 7 under the same name, `"loader without node"`. Projects that use it will change nothing.

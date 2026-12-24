@@ -5,12 +5,12 @@ This page leads from an empty folder to a finished site on the internet. Each st
 ## 1. A new project
 
 ```sh
-deno run -A --reload jsr:@cis/tsx-web init my-site
+deno run -A jsr:@cis/tsx-web init "My site" --repo my-site --page-lang en-GB
 cd my-site
 deno task dev
 ```
 
-`init` asks ten questions; Enter is enough for each one. Details: [New project](https://github.com/mod-by-cis/tsx-web/wiki/New-project). The server prints an address, usually `http://localhost:8000/`.
+The same from the menu: `deno run -A jsr:@cis/tsx-web --ui --lang en`. Details: [New project](https://github.com/mod-by-cis/tsx-web/wiki/New-project). The server prints an address, usually `http://localhost:8000/`.
 
 ## 2. The first change
 
@@ -19,8 +19,10 @@ Open `web/routes/index.tsx`, change the text and save. The page in the browser r
 ## 3. A new page
 
 ```sh
-deno run -A jsr:@cis/tsx-web new page cats
+deno task x new page cats
 ```
+
+`deno task x` runs the package commands in this project's version. Instead of it you can write `deno run -A jsr:@cis/tsx-web`.
 
 This makes `web/routes/cats/index.tsx` and an empty `web/routes/cats/index.css`. The folder is the address, so the page is at `/cats`. The style from `index.css` works only on this page.
 
@@ -40,7 +42,7 @@ export const guide = RoutesGuide( { pos: "B", name: "Cats" } );
 ## 5. A frame for several pages
 
 ```sh
-deno run -A jsr:@cis/tsx-web new layout cats
+deno task x new layout cats
 ```
 
 `web/routes/cats/_layout.tsx` wraps the page `/cats` and all pages below it. Frames stack from the outermost (`web/routes/_layout.tsx`) to the innermost.
@@ -48,8 +50,8 @@ deno run -A jsr:@cis/tsx-web new layout cats
 ## 6. Your own parts
 
 ```sh
-deno run -A jsr:@cis/tsx-web new element code/Card
-deno run -A jsr:@cis/tsx-web new fragment code/Footer
+deno task x new element code/Card
+deno task x new fragment code/Footer
 ```
 
 - an element is a new HTML tag, e.g. `<Card>…</Card>`
@@ -57,11 +59,13 @@ deno run -A jsr:@cis/tsx-web new fragment code/Footer
 
 You can keep parts in any folder except `web/assets/`. The engine recognises them by the ending of the name: [Project files](https://github.com/mod-by-cis/tsx-web/wiki/Project-files).
 
+Ready-made elements from the package, e.g. `Section`, `Table`, `Button`, `Slider`: [Elements](https://github.com/mod-by-cis/tsx-web/wiki/Elements).
+
 ## 7. Code and formulae
 
 ```tsx
-import { tec } from "@cis/tsx-web/pipes/tec";
-import { tex } from "@cis/tsx-web/pipes/tex";
+import { tec } from "@p/tec";
+import { tex } from "@p/tex";
 
 <p>A variable {tec( "ts" )`const x = 1;`} and a formula {tex`\pi r^2`}</p>
 ```
@@ -71,7 +75,7 @@ These are pipes: [Code (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Code-Te
 ## 8. Something that reacts to the user
 
 ```sh
-deno run -A jsr:@cis/tsx-web new hydration code/Counter
+deno task x new hydration code/Counter
 ```
 
 A `.hydration.tsx` file comes alive in the browser: [Hydration](https://github.com/mod-by-cis/tsx-web/wiki/Hydration). Four bigger examples, with `<canvas>` and SVG: [Hydration examples](https://github.com/mod-by-cis/tsx-web/wiki/Hydration-examples).
@@ -79,7 +83,7 @@ A `.hydration.tsx` file comes alive in the browser: [Hydration](https://github.c
 ## 9. State shared by several pages
 
 ```sh
-deno run -A jsr:@cis/tsx-web new state cats
+deno task x new state cats
 ```
 
 `web/routes/cats/_state.ts` holds signals whose value survives going from `/cats` to `/cats/black` and back.
@@ -88,8 +92,8 @@ deno run -A jsr:@cis/tsx-web new state cats
 
 | Command | What it gives |
 | --- | --- |
-| `deno run -A jsr:@cis/tsx-web routes` | the page map in the terminal |
-| `deno run -A jsr:@cis/tsx-web doctor` | all checks without starting the server |
+| `deno task x routes` | the page map in the terminal |
+| `deno task x doctor` | all checks without starting the server |
 | the address `/__parts` in `deno task dev` | all parts with a preview |
 
 When something breaks in `deno task dev`, the error shows on the page. Guard a place that may fail with `ErrorBoundary`: [Hydration](https://github.com/mod-by-cis/tsx-web/wiki/Hydration#guard-errorboundary).

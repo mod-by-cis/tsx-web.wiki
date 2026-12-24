@@ -33,8 +33,8 @@ Loader **nie sprawdza typów**. Od tego jest edytor i `deno check`.
 
 | Etap | Loader | Czego wymaga |
 | --- | --- | --- |
-| teraz, dla wygody | `"@deno/loader with node:fs"` | modułów `node:` wbudowanych w Deno |
-| teraz, jako plomba | `"loader without node"` | TypeScriptu 7, np. z rozszerzenia VS Code |
+| teraz, do testów | `"@deno/loader with node:fs"` | modułów `node:` wbudowanych w Deno |
+| teraz, domyślnie | `"loader without node"` | TypeScriptu 7, np. z rozszerzenia VS Code |
 | cel | **tsx-web loader** | niczego |
 
 Własny loader zajmie miejsce TypeScriptu 7 pod tą samą nazwą `"loader without node"`. Projekty, które jej używają, nic nie zmienią.

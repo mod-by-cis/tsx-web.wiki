@@ -14,6 +14,7 @@ web/
 - `web/routes/cats/index.css` works only on that page
 - `web/assets/styles.css` works on all pages and wins over every other CSS
 - a folder in `web/routes/` that starts with `_` is not an address
+- a `_cluster.ts` file names a navigation group that has no page of its own: [Navigation](https://github.com/mod-by-cis/tsx-web/wiki/Navigation-RoutesGuide#a-group-without-a-page-_clusterts)
 
 ## Branch frame: `_layout.tsx`
 
@@ -53,7 +54,7 @@ You may keep components wherever you like, except `web/assets/`. The engine find
 | `.pipe.tsx`, `.pipes.tsx` | pipes: tagged templates, like [Tec](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec) and [Tex](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex) |
 | `.fragment.tsx`, `.fragments.tsx` | ready-made fragments of a page |
 
-A `.css` file with the same name goes only onto pages that use that component.
+A `.css` file with the same name goes only onto pages that use that component. A component may also have extra stylesheets with a marker in the name, e.g. `Card.dark.element.css` next to `Card.element.tsx`.
 
 A part's file may export `preview`, a function that returns an example of use. In `deno task dev` the page `/__parts` shows all parts and draws their previews:
 
@@ -80,11 +81,12 @@ The content may hold `${…}` inserts. These are plain JavaScript: they are work
 ## Who wins in CSS
 
 ```
-shell  <  element  <  fragment  <  layout  <  route  <  styles.css
+reset  <  shell  <  element  <  fragment  <  layout  <  route  <  styles.css
 ```
 
-- `shell`: the base from the engine
-- `element`: elements, hydrated components and extensions
+- `reset`: evening out differences between browsers and zeroing their styles; you turn off each of the two files in [Settings](https://github.com/mod-by-cis/tsx-web/wiki/Settings-ConfigTSXWEB#css-reset)
+- `shell`: the base from the engine, theme variables (`theme.css`) and navigation
+- `element`: elements, hydrated components and pipes, also those from the package
 - `fragment`: fragments
 - `layout`: frames, `_layout.css`
 - `route`: the page's `index.css`

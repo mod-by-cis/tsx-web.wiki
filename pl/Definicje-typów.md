@@ -27,6 +27,8 @@ export declare function dodaj( a: number, b: number ): number;
 | `preact.d.ts` | Preact, hooki, JSX i `preact-render-to-string` | 11.3.0 |
 | `preact-signals.d.ts` | sygnały | 2.12.0 |
 | `remap.d.ts` | te same typy pod nazwami `@cis/tsx-web/remap/…` | |
+| `tsx-web.d.ts` | części paczki pod pełnymi adresami i pod skrótami `@u/…`, `@h/…`, `@p/…`, `@c/…` | |
+| `ConfigTSXWEB.schema.json` | schemat `ConfigTSXWEB.toml`: podpowiedzi i sprawdzanie w edytorze | |
 | `LICENSE-MIT.txt` | licencja tych definicji | |
 
 ## `deno.d.ts` albo `ende.d.ts`
@@ -35,8 +37,9 @@ W projekcie może być tylko **jeden** z nich. Oba opisują te same nazwy, więc
 
 ## Jak je dodać
 
-- w nowym projekcie: odpowiedz „tak” na ostatnie pytanie `init`
+- w nowym projekcie: `init` dodaje je sam; flaga `--no-types` je pomija
 - w istniejącym: uruchom `init` jeszcze raz; dopisze tylko to, czego brakuje
+- po nowej wersji paczki: `fix-types` odświeża pliki; inny plik zastępuje, a starą wersję odkłada do `trash/types/`
 
 Razem z nimi powstaje `tsconfig.json`, który mówi edytorowi, gdzie ich szukać.
 

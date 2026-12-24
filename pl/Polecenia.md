@@ -12,7 +12,7 @@ Są dwa rodzaje poleceń. Pierwsze uruchamiasz **w projekcie** przez `deno task`
 
 ### `dev`: do pracy
 
-Serwer pilnuje całego projektu poza `dist/`, `__to_delete/` i `.git/`. Po zmianie uruchamia się od nowa, a otwarta strona sama się przeładowuje.
+Serwer pilnuje całego projektu poza `dist/`, `trash/` i `.git/`. Po zmianie uruchamia się od nowa, a otwarta strona sama się przeładowuje.
 
 Błędy widać na stronie, a nie tylko w terminalu:
 
@@ -29,7 +29,7 @@ Gdy port 8000 jest zajęty, bierze następny wolny i mówi o tym. Po zapisaniu p
 
 Port jest ustalony z góry, domyślnie 8000. Gdy jest zajęty, serwer się **nie** uruchomi i pokaże błąd. Tak ma być: strona pod stałym adresem nie może po cichu przenieść się gdzie indziej.
 
-Inny port wpisujesz w `deno.json`:
+Inny port wpisujesz w `deno.jsonc`:
 
 ```json
 "start": "deno serve -A --port=80 start.ts"
@@ -59,8 +59,28 @@ Pierwszy zapis jest dla PowerShell, drugi dla Linuksa i Maca.
 
 ## Polecenia paczki
 
+Najprościej z menu:
+
 ```sh
-deno run -A jsr:@cis/tsx-web init nazwa-projektu
+deno run -A jsr:@cis/tsx-web --ui --lang pl
+```
+
+W projekcie to samo daje `deno task x --ui`. `deno task x` uruchamia paczkę w wersji wpisanej w `deno.jsonc` projektu, a przy `links` wersję z dysku.
+
+### Flagi globalne
+
+| Flaga | Co robi |
+| --- | --- |
+| `--ui` | menu w terminalu: wybór polecenia i jego opcji |
+| `--lang <en\|pl>` | język menu i komunikatów; bez niej angielski, a `--ui` najpierw pyta |
+| `--dry-run` | tylko wypisuje, co polecenie by zrobiło |
+| `-h`, `--help` | pomoc do polecenia, a bez polecenia pełny poradnik |
+| `-v`, `--version` | wersja użytej paczki, jej źródło (dysk przy `links` albo JSR) i dla dysku commit |
+
+### Wszystkie polecenia
+
+```sh
+deno run -A jsr:@cis/tsx-web init "Moja strona" --repo moja-strona
 deno run -A jsr:@cis/tsx-web outdated
 deno run -A jsr:@cis/tsx-web libs signals
 deno run -A jsr:@cis/tsx-web new page koty/czarne
@@ -77,14 +97,14 @@ deno run -A jsr:@cis/tsx-web stop all
 Z dysku zamiast `jsr:@cis/tsx-web` podajesz ścieżkę, np. `../tsx-web/mod.ts`.
 
 - `init` tworzy projekt: [Nowy projekt](https://github.com/mod-by-cis/tsx-web/wiki/Nowy-projekt).
-- `outdated` pokazuje biblioteki, które mają nowszą wersję.
+- `outdated` (krócej `old`) pokazuje biblioteki, które mają nowszą wersję.
 - `libs` wypisuje biblioteki z zestawu tsx-web: co z nich można zaimportować, z opisem i gotową linią importu. Ze słowem, np. `libs signals`, pokazuje tylko pasujące.
 - `new` tworzy plik z dobrą końcówką i szkieletem kodu: `new page koty/czarne`, `new hydration web/routes/koty/Licznik`, `new element code/Karta`, `new fragment code/Stopka`, `new layout koty`, `new state koty`. Obok powstaje pusty `.css`, chyba że dopiszesz `--no-css`. Istniejących plików nie nadpisuje. Zobacz [Pliki projektu](https://github.com/mod-by-cis/tsx-web/wiki/Pliki-projektu).
 - `routes` w folderze projektu wypisuje mapę stron: adres, tytuł (w nawiasie domyślny z `ConfigTSXWEB.toml`), `guide`, ramy `_layout.tsx` i pliki `_state.ts`, które obejmują stronę. Wczytuje strony jak serwer, ale portu nie otwiera.
 - `doctor` w folderze projektu robi wszystkie sprawdzenia bez uruchamiania serwera: pliki projektu, biblioteki w porównaniu ze spisem, strony (ramy, `guide`, zasięg `_state.ts`), komponenty ożywiane (czy loader zamienia je na JavaScript) osierocone pliki `.css` i `types/` w porównaniu z paczką. Każdy krok dostaje `ok`, `uwaga` albo `błąd`; przy błędzie kod wyjścia to 1.
-- `fix-types` odświeża `types/` plikami typów z paczki: brakujący tworzy, inny zastępuje (stara wersja idzie do `__to_delete/types/`), taki sam pomija. Innych plików w `types/` nie dotyka.
-- `check-remap` porównuje `deno.json` ze spisem bibliotek tsx-web; niczego nie zmienia.
-- `fix-remap` dopisuje i poprawia wiersze ze spisu w `deno.json` oraz nazwy w `browser-imports`: [Skąd importować](https://github.com/mod-by-cis/tsx-web/wiki/Skąd-importować).
+- `fix-types` odświeża `types/` plikami typów z paczki: brakujący tworzy, inny zastępuje (stara wersja idzie do `trash/types/`), taki sam pomija. Innych plików w `types/` nie dotyka.
+- `check-remap` porównuje `deno.jsonc` ze spisem bibliotek tsx-web; niczego nie zmienia.
+- `fix-remap` dopisuje i poprawia wiersze ze spisu w `deno.jsonc` oraz nazwy w `browser-imports`: [Skąd importować](https://github.com/mod-by-cis/tsx-web/wiki/Skąd-importować).
 - `list` pokazuje działające serwery 🌐️TSX-WEB: port, rodzaj, numer procesu i folder.
 - `stop 8001` zatrzymuje serwer na tym porcie.
 - `stop all` zatrzymuje wszystkie serwery 🌐️TSX-WEB.
@@ -92,7 +112,7 @@ Z dysku zamiast `jsr:@cis/tsx-web` podajesz ścieżkę, np. `../tsx-web/mod.ts`.
 
 ### Nowsze wersje bibliotek
 
-`outdated` czyta `deno.json` i pyta esm.sh oraz JSR o najnowsze wersje:
+`outdated` czyta `deno.jsonc` i pyta esm.sh oraz JSR o najnowsze wersje:
 
 ```
 preact  11.2.0  → 11.3.0
@@ -101,7 +121,7 @@ katex   0.19.1  = up to date / aktualna
 
 - niczego nie zmienia, wersję wpisujesz sam
 - inny folder podajesz na końcu: `outdated nazwa-projektu`
-- w folderze bez `deno.json` sprawdza wersje, które `init` wpisuje do nowych projektów
+- w folderze bez `deno.jsonc` sprawdza wersje, które `init` wpisuje do nowych projektów
 
 Deno ma podobne polecenie, [`deno outdated`](https://docs.deno.com/runtime/reference/cli/outdated/), ale ono nie sprawdza adresów `https://esm.sh`.
 
@@ -125,5 +145,5 @@ Spis leży w folderze użytkownika:
 
 ## Czytaj dalej
 
-- [`deno task`](https://docs.deno.com/runtime/reference/cli/task/): jak działają polecenia z `deno.json`
+- [`deno task`](https://docs.deno.com/runtime/reference/cli/task/): jak działają polecenia z `deno.jsonc`
 - [Czym jest Deno](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-Deno)

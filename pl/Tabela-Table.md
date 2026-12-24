@@ -3,7 +3,7 @@
 `Table` to siatka, na której układasz części strony. Najpierw mówisz, ile ma kolumn i wierszy, potem kładziesz na niej pola.
 
 ```tsx
-import { Box, Col, repeat, Row, Table } from "@cis/tsx-web/elements/table";
+import { Box, Col, repeat, Row, Table } from "@u/table";
 
 <Table cols={[ "1fr", "2fr" ]} rows={[ "auto", "auto" ]} gapX="1rem" gapY="1rem">
 	<Row row={1}>Cały pierwszy wiersz</Row>
@@ -60,7 +60,7 @@ Wiele takich samych kolumn daje `repeat`:
 
 ## Pasek, który nie ucieka
 
-Element z `data-listwa="gora"` albo `data-listwa="dol"` jest mierzony jako pasek u góry lub u dołu ekranu. Wiersz `"fill1"` zajmuje dokładnie miejsce między nimi.
+Element z `data-sticky-bar="top"` albo `data-sticky-bar="bottom"` jest mierzony jako pasek u góry lub u dołu ekranu. Wiersz `"fill1"` zajmuje dokładnie miejsce między nimi. Taki pasek u dołu daje np. [`HrefList`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#hreflist-stopka-z-linkami).
 
 ## Kiedy zwykłe `<table>`
 
