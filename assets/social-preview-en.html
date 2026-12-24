@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><style>
+*{margin:0;box-sizing:border-box}
+html,body{width:1280px;height:640px}
+body{font-family:"Inter",sans-serif;color:#e8e9f3;position:relative;overflow:hidden;
+ background:
+  radial-gradient(900px 600px at -5% -10%, rgba(124,58,237,.7), transparent 60%),
+  radial-gradient(800px 560px at 105% 110%, rgba(14,165,233,.5), transparent 60%),
+  radial-gradient(520px 300px at 92% 0%, rgba(251,191,36,.12), transparent 70%),
+  #0b0d1a;}
+.grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:40px 40px}
+.wrap{position:absolute;left:80px;right:80px;top:70px;bottom:62px;display:flex;flex-direction:column}
+h1{font-family:"Inter Display","Inter",sans-serif;font-weight:800;font-size:132px;letter-spacing:-4px;line-height:1;
+ background:linear-gradient(90deg,#f0abfc 0%,#c084fc 30%,#818cf8 62%,#38bdf8 100%);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:8px}
+.sub{margin-top:22px;font-size:34px;font-weight:600;color:#e4e6f5}
+.gold{background:linear-gradient(90deg,#fde68a,#fbbf24 50%,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent;font-weight:800}
+.chips{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px;max-width:1000px}
+.chip{font-size:24px;font-weight:600;padding:11px 18px;border-radius:12px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12)}
+.bottom{margin-top:auto;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+.cmd{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:24px;padding:17px 24px;border-radius:16px;background:rgba(3,6,18,.8);border:1px solid rgba(251,191,36,.35);box-shadow:0 0 0 1px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);white-space:nowrap}
+.cmd .p{color:#fbbf24}
+.links{white-space:nowrap;text-align:right;font-size:21px;font-weight:600;line-height:1.55;color:#a5b4fc}
+.links span{color:#7dd3fc}
+</style></head><body>
+<div class="grid"></div>
+<div class="wrap">
+ <h1>@cis/tsx-web</h1>
+ <div class="sub">Websites in HTML, CSS, TypeScript and Preact. <span class="gold">⚡ No build step.</span></div>
+ <div class="chips">
+  <div class="chip">📦 one-command project</div>
+  <div class="chip">🏝️ partial hydration</div>
+  <div class="chip">🧪 code and math</div>
+  <div class="chip">🌍 GitHub Pages</div>
+  <div class="chip">🚫 no Node, no npm</div>
+ </div>
+ <div class="bottom">
+  <div class="cmd"><span class="p">$</span> deno run -A jsr:@cis/tsx-web --ui --lang en</div>
+  <div class="links"><div>jsr.io/@cis/tsx-web</div><div><span>github.com/mod-by-cis/tsx-web/wiki</span></div></div>
+ </div>
+</div>
+</body></html>
