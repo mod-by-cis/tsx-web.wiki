@@ -72,7 +72,7 @@ Foldery są podzielone według tego, **czym się coś zajmuje**, a nie na przegl
 
 ## Przykładowy projekt: `demos/starter`
 
-`demos/starter/` to submoduł Git: osobne repozytorium [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter), gałąź `main`. Lista submodułów jest w `.gitmodules`.
+`demos/starter/` to submoduł Git: osobne repozytorium [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter), gałąź `main`. Lista submodułów jest w `.gitmodules`. Opis stron startera: [Przykładowy projekt (starter)](https://github.com/mod-by-cis/tsx-web/wiki/Przykładowy-projekt-starter).
 
 Jego `deno.jsonc` ma `"links": ["../.."]`, więc używa paczki z repozytorium 🌐️TSX-WEB, a nie z JSR. Zmiany w paczce widać w nim od razu.
 

@@ -16,13 +16,17 @@
 - [Start file](https://github.com/mod-by-cis/tsx-web/wiki/Start-file)
 - [Navigation (RoutesGuide)](https://github.com/mod-by-cis/tsx-web/wiki/Navigation-RoutesGuide)
 - [Hydration](https://github.com/mod-by-cis/tsx-web/wiki/Hydration)
-- [Hydration examples](https://github.com/mod-by-cis/tsx-web/wiki/Hydration-examples)
 - [Section](https://github.com/mod-by-cis/tsx-web/wiki/Section-element)
 - [Table](https://github.com/mod-by-cis/tsx-web/wiki/Table-element)
 - [Code (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec)
 - [Formulae (Tex)](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex)
 - [Elements](https://github.com/mod-by-cis/tsx-web/wiki/Elements)
 - [View controls](https://github.com/mod-by-cis/tsx-web/wiki/View-controls)
+
+**Examples**
+
+- [Hydration examples](https://github.com/mod-by-cis/tsx-web/wiki/Hydration-examples)
+- [Example project (starter)](https://github.com/mod-by-cis/tsx-web/wiki/Example-project-starter)
 
 **Repository**
 

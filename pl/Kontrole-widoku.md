@@ -130,7 +130,7 @@ Widok obraca się o tyle, o ile obrócisz pokrętło, z zatrzaskiem co π/12. `K
 
 ## Przykład
 
-Pełny przykład z `Cockpit`, `Canvas3D` i kontrolami 3D jest w projekcie [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter): strona `web/routes/elements/Cockpit-and-Canvas3D`.
+Pełny przykład z `Cockpit`, `Canvas3D` i kontrolami 3D jest w [przykładowym projekcie](https://github.com/mod-by-cis/tsx-web/wiki/Przykładowy-projekt-starter#strona-cockpit--canvas3d): strona [Cockpit & Canvas3D](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Cockpit-and-Canvas3D/).
 
 ## Czytaj dalej
 

@@ -214,7 +214,7 @@ Inputs go to the browser as JSON, so give numbers, strings, lists and objects, n
 
 ## A bigger example: the starter
 
-The [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter) project has the page `web/routes/elements/Cockpit-and-Canvas3D`: a [`Cockpit`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#cockpit-view-with-drawers) with drawers, a three scene in [`Canvas3D`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#canvas3d-3d-canvas) and [3D view controls](https://github.com/mod-by-cis/tsx-web/wiki/View-controls#3d-view-cd3) with the `offMov` and `offRot` locks.
+The [example project (starter)](https://github.com/mod-by-cis/tsx-web/wiki/Example-project-starter) has the page `web/routes/elements/Cockpit-and-Canvas3D`: a [`Cockpit`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#cockpit-view-with-drawers) with drawers, a three scene in [`Canvas3D`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#canvas3d-3d-canvas) and [3D view controls](https://github.com/mod-by-cis/tsx-web/wiki/View-controls#3d-view-cd3) with the `offMov` and `offRot` locks.
 
 ## Read on
 

@@ -115,7 +115,7 @@ Wejdź do folderu projektu i uruchom `init` bez `--repo`. `init` **niczego nie n
 
 ## Przykładowy projekt
 
-Gotowy projekt z kilkoma stronami jest w repozytorium [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter). W repozytorium 🌐️TSX-WEB leży jako submoduł w `demos/starter/`: [Praca nad 🌐️TSX-WEB](https://github.com/mod-by-cis/tsx-web/wiki/Repozytorium#przykładowy-projekt-demosstarter).
+Gotowy projekt z kilkoma stronami jest w repozytorium [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter). Opis jego stron: [Przykładowy projekt (starter)](https://github.com/mod-by-cis/tsx-web/wiki/Przykładowy-projekt-starter). W repozytorium 🌐️TSX-WEB leży jako submoduł w `demos/starter/`: [Praca nad 🌐️TSX-WEB](https://github.com/mod-by-cis/tsx-web/wiki/Repozytorium#przykładowy-projekt-demosstarter).
 
 ## Czytaj dalej
 

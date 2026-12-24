@@ -72,7 +72,7 @@ The folders are split by **what something deals with**, not into browser and ser
 
 ## Example project: `demos/starter`
 
-`demos/starter/` is a Git submodule: the separate repository [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter), branch `main`. The list of submodules is in `.gitmodules`.
+`demos/starter/` is a Git submodule: the separate repository [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter), branch `main`. The list of submodules is in `.gitmodules`. The starter's pages: [Example project (starter)](https://github.com/mod-by-cis/tsx-web/wiki/Example-project-starter).
 
 Its `deno.jsonc` has `"links": ["../.."]`, so it uses the package from the 🌐️TSX-WEB repository, not from JSR. Changes in the package show in it at once.
 

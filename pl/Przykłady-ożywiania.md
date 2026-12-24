@@ -214,7 +214,7 @@ Dane wejściowe przechodzą do przeglądarki jako JSON, więc podawaj liczby, na
 
 ## Większy przykład: starter
 
-Projekt [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter) ma stronę `web/routes/elements/Cockpit-and-Canvas3D`: [`Cockpit`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#cockpit-widok-z-szufladami) z szufladami, scena three w [`Canvas3D`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#canvas3d-płótno-3d) i [kontrole widoku 3D](https://github.com/mod-by-cis/tsx-web/wiki/Kontrole-widoku#widok-3d-cd3) z blokadami `offMov` i `offRot`.
+[Przykładowy projekt (starter)](https://github.com/mod-by-cis/tsx-web/wiki/Przykładowy-projekt-starter) ma stronę `web/routes/elements/Cockpit-and-Canvas3D`: [`Cockpit`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#cockpit-widok-z-szufladami) z szufladami, scena three w [`Canvas3D`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#canvas3d-płótno-3d) i [kontrole widoku 3D](https://github.com/mod-by-cis/tsx-web/wiki/Kontrole-widoku#widok-3d-cd3) z blokadami `offMov` i `offRot`.
 
 ## Czytaj dalej
 

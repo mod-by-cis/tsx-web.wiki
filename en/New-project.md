@@ -115,7 +115,7 @@ Go into the project folder and run `init` without `--repo`. `init` **overwrites 
 
 ## Example project
 
-A ready project with a few pages is in the [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter) repository. In the 🌐️TSX-WEB repository it is a submodule in `demos/starter/`: [Working on 🌐️TSX-WEB](https://github.com/mod-by-cis/tsx-web/wiki/Repository#example-project-demosstarter).
+A ready project with a few pages is in the [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter) repository. Its pages are described in [Example project (starter)](https://github.com/mod-by-cis/tsx-web/wiki/Example-project-starter). In the 🌐️TSX-WEB repository it is a submodule in `demos/starter/`: [Working on 🌐️TSX-WEB](https://github.com/mod-by-cis/tsx-web/wiki/Repository#example-project-demosstarter).
 
 ## Read on
 

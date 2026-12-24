@@ -130,7 +130,7 @@ The view turns as far as you turn the knob, with a detent every π/12. `Knob2D` 
 
 ## Example
 
-A full example with `Cockpit`, `Canvas3D` and the 3D controls is in the [tsx-web-demo-starter](https://github.com/mod-by-cis/tsx-web-demo-starter) project: the page `web/routes/elements/Cockpit-and-Canvas3D`.
+A full example with `Cockpit`, `Canvas3D` and the 3D controls is in the [example project](https://github.com/mod-by-cis/tsx-web/wiki/Example-project-starter#the-cockpit--canvas3d-page): the page [Cockpit & Canvas3D](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Cockpit-and-Canvas3D/).
 
 ## Read on
 
