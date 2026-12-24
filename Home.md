@@ -9,6 +9,8 @@
 [![esm.sh GitHub](https://img.shields.io/badge/esm.sh-GitHub-181717)](https://esm.sh/gh/mod-by-cis/tsx-web@dist)
 [![GitHub Release](https://img.shields.io/github/v/release/mod-by-cis/tsx-web?label=Release&logo=github&logoColor=white&color=2EA043)](https://github.com/mod-by-cis/tsx-web/releases/latest)
 
+![@cis/tsx-web](assets/social-preview-pl.png)
+
 ## `POL` [📚 Po polsku](https://github.com/mod-by-cis/tsx-web/wiki/Czym-jest-TSX-WEB)
 
 Framework do tworzenia stron internetowych w HTML, CSS, TypeScript i Preact, bez etapu budowania.
@@ -20,6 +22,10 @@ Framework do tworzenia stron internetowych w HTML, CSS, TypeScript i Preact, bez
 - [▶️ Polecenia](https://github.com/mod-by-cis/tsx-web/wiki/Polecenia)
 - [🧰 Technologie](https://github.com/mod-by-cis/tsx-web/wiki/Technologie)
 - [🎯 Cele](https://github.com/mod-by-cis/tsx-web/wiki/Cele)
+
+---
+
+![@cis/tsx-web](assets/social-preview-en.png)
 
 ## `ENG` [📚 In English](https://github.com/mod-by-cis/tsx-web/wiki/What-is-TSX-WEB)
 
