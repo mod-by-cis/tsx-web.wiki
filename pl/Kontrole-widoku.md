@@ -2,7 +2,7 @@
 
 Kontrole widoku przesuwają, obracają i przybliżają widok. Nie zależą od tego, co widok pokazuje. Ważne jest tylko, czy widok jest 2D, czy 3D.
 
-Kontrole to same pliki `.ts`, bez wyglądu: handlery do podpięcia pod suwaki, przyciski, kółka i blokady. Wygląd dajesz sam, np. elementami [`Slider`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#slider-suwak) i [`Button`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#button-przycisk). Ustawienia 2D i 3D są od siebie niezależne.
+Kontrole to same pliki `.ts`, bez wyglądu: handlery do podpięcia pod suwaki, przyciski, kółka i blokady. Wygląd dają elementy, np. [`Slider`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#slider-suwak), [`Button`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#button-przycisk), [`Stick`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#stick-kółko-ruchu) i [`Knob`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#knob-pokrętło), a rysunek [`Svg2D`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#svg2d-svg-z-widokiem-2d) albo [`Canvas2D`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#canvas2d-płótno-2d). Ustawienia 2D i 3D są od siebie niezależne.
 
 Skrót w importach: `@c/`, np. `@c/d2/view`. Kontrole działają w [ożywianym komponencie](https://github.com/mod-by-cis/tsx-web/wiki/Ożywianie-Hydration).
 
@@ -123,6 +123,9 @@ Widok obraca się o tyle, o ile obrócisz pokrętło, z zatrzaskiem co π/12. `K
 
 ### Mysz i dotyk: `Pointer2D`
 
+`Pointer2D` (tak samo `Pointer3D`) przyjmuje `HTMLElement` albo `SVGElement`, więc działa na `<canvas>` i na `<svg>`.
+
+
 - przeciąganie: rysunek idzie za palcem albo myszą
 - rolka i uszczypnięcie dwoma palcami: zoom `mov_cp`
 - obrót dwoma palcami: `rot_cp`, z zatrzaskiem co π/12
@@ -130,7 +133,10 @@ Widok obraca się o tyle, o ile obrócisz pokrętło, z zatrzaskiem co π/12. `K
 
 ## Przykład
 
-Pełny przykład z `Cockpit`, `Canvas3D` i kontrolami 3D jest w [przykładowym projekcie](https://github.com/mod-by-cis/tsx-web/wiki/Przykładowy-projekt-starter#strona-cockpit--canvas3d): strona [Cockpit & Canvas3D](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Cockpit-and-Canvas3D/).
+Przykłady w [przykładowym projekcie](https://github.com/mod-by-cis/tsx-web/wiki/Przykładowy-projekt-starter):
+
+- 2D: [SVG: róża wiatrów](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/SVG/) i [Canvas2D: graf](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Canvas2D/), z `Stick`, `Knob` i wspólnym paskiem widoku: [opis](https://github.com/mod-by-cis/tsx-web/wiki/Przykładowy-projekt-starter#wspólny-pasek-widoku-2d)
+- 3D: pełny przykład z `Cockpit`, `Canvas3D` i kontrolami 3D na stronie [Cockpit & Canvas3D](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Cockpit-and-Canvas3D/) ([opis](https://github.com/mod-by-cis/tsx-web/wiki/Przykładowy-projekt-starter#strona-cockpit--canvas3d))
 
 ## Czytaj dalej
 

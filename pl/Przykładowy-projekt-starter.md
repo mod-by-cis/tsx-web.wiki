@@ -16,8 +16,13 @@
 | [`/elements/Section/`](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Section/) | `1.1.` Section | każda właściwość [`Section`](https://github.com/mod-by-cis/tsx-web/wiki/Sekcja-Section) z działającym przykładem |
 | [`/elements/Cockpit/`](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Cockpit/) | `1.2.` Cockpit | na razie sam tytuł |
 | [`/elements/Cockpit-and-Canvas3D/`](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Cockpit-and-Canvas3D/) | `1.3.` Cockpit & Canvas3D (three) | rozkład sześcianu na bryły: scena three w `Cockpit`, panele w szufladach |
+| [`/elements/SVG/`](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/SVG/) | `1.4.` SVG: róża wiatrów | róża wiatrów w [`Svg2D`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#svg2d-svg-z-widokiem-2d) z widokiem 2D |
+| [`/elements/Canvas2D/`](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Canvas2D/) | `1.5.` Canvas2D: graf | graf importów paczki 🌐️TSX-WEB w [`Canvas2D`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#canvas2d-płótno-2d) z widokiem 2D |
+| [`/elements/Table/`](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Table/) | `1.6.` Table | [`Table`](https://github.com/mod-by-cis/tsx-web/wiki/Tabela-Table), `Box`, `Row`, `Col`, `repeat`: każda właściwość z działającym przykładem |
+| [`/pipes/Tec/`](https://mod-by-cis.github.io/tsx-web-demo-starter/pipes/Tec/) | `2.1.` Tec: kod | rura [`tec`, `tecs` i `Tec`](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec) |
+| [`/pipes/Tex/`](https://mod-by-cis.github.io/tsx-web-demo-starter/pipes/Tex/) | `2.2.` Tex: wzory | rura [`tex`, `texBlock` i `Tex`](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex) |
 
-Grupa `1.` Elementy nie ma własnej strony. Nazwę daje jej `web/routes/elements/_cluster.ts`: [Nawigacja](https://github.com/mod-by-cis/tsx-web/wiki/Nawigacja-RoutesGuide#grupa-bez-strony-_clusterts).
+Grupy `1.` Elementy i `2.` Rury nie mają własnych stron. Nazwy dają im `web/routes/elements/_cluster.ts` i `web/routes/pipes/_cluster.ts`: [Nawigacja](https://github.com/mod-by-cis/tsx-web/wiki/Nawigacja-RoutesGuide#grupa-bez-strony-_clusterts).
 
 Nawigacja jest kolumną z lewej (`GuideBarAxis = "Col"`), otwieraną przyciskiem w prawym górnym rogu.
 
@@ -46,9 +51,9 @@ tsx-web-demo-starter/
   web/
     routes/             strony: index.tsx i folder elements/
     assets/styles.css   style całej strony
-  content/              treść i dane: fragmenty stron, dane brył
-  logic/                obliczenia i scena three, bez wyglądu
-  widgets/              elementy i komponent ożywiany przykładu 3D
+  content/              treść i dane: fragmenty stron, dane brył, kierunki róży wiatrów, graf
+  logic/                obliczenia, scena three, geometria róży, rysowanie grafu; bez wyglądu
+  widgets/              elementy i komponenty ożywiane przykładów; view-2d/ wspólny dla SVG i Canvas2D
   .github/workflows/    publikacja na GitHub Pages
 ```
 
@@ -78,6 +83,18 @@ Plik `web/routes/elements/Section/index.tsx` pokazuje fragment `content/OpisSect
 | 1.9. | przyklejony nagłówek | `StickyHeadings`, `stickyDisabled` |
 
 Kod przykładów jest pokolorowany rurą [`tecs`](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec).
+
+## Strony Table, Tec i Tex
+
+Każda pokazuje fragment z `content/` w tym samym układzie co strona Section: zwijane sekcje, w każdej kod pokolorowany przez `tecs` i jego wynik pod spodem.
+
+| Strona | Fragment | Sekcje |
+| --- | --- | --- |
+| Table | `content/OpisTable.fragments.tsx` | 1.1 siatka i komórki `Box` (`start`, `end`); 1.2 `Row` i `Col`; 1.3 rozmiary (`auto`, `min`, długości, `{ min, max }`, `max`, `fr`, `fill1`, `repeat`); 1.4 nagłówki obszarów (`headerShow`, `headerLabel`, `headerDisplay`); 1.5 `width`, `height` i przewijanie |
+| Tec | `content/OpisTec.fragments.tsx` | 2.1 kod w linii `tec`; 2.2 blok `tecs` i usuwanie wcięcia; 2.3 bloki obok siebie (`widthTrim`); 2.4 wstawki `${…}` i znaki specjalne; 2.5 komponent `Tec`; 2.6 języki |
+| Tex | `content/OpisTex.fragments.tsx` | 3.1 wzór w linii `tex`; 3.2 blok `texBlock`; 3.3 macierze, `cases`, `aligned`; 3.4 wstawki `${…}` z wartościami z kodu; 3.5 komponent `Tex` i błąd składni na czerwono; 3.6 gdzie działa (tylko serwer) |
+
+Komórki w przykładach tabeli mają ramkę z `content/OpisTable.fragments.css`, żeby było widać ich granice.
 
 ## Strona Cockpit & Canvas3D
 
@@ -162,6 +179,36 @@ Myszą na scenie: lewy przycisk obraca, prawy przesuwa, rolka zbliża (`mov_axpe
 | `widgets/cockpit-with-canvas3d/` | stan (`state.ts`), panele szuflad (`*.elements.tsx`) i komponent ożywiany |
 
 Stan to [sygnały Preact](https://github.com/mod-by-cis/tsx-web/wiki/Czym-są-sygnały). Panele go zmieniają, a scena dostaje z niego jedno zdjęcie (`snapshot.ts`): zwykłe dane bez sygnałów, potrzebne do narysowania klatki. Scena nie trzyma własnego stanu strony. Kamerę liczą `View3D` i `Pointer3D` z `@c/d3/…`, a blokady `PointerOff` z `@c/pointer-off`.
+
+## Wspólny pasek widoku 2D
+
+Strony SVG i Canvas2D mają ten sam `Cockpit`: rysunek w ciele, krótki opis u góry i pasek widoku 2D w dolnej szufladzie. Pasek i stan są w `widgets/view-2d/`:
+
+- `state.ts` (`View2DState`): `View2D`, blokady `PointerOff`, `Stick2D` i `Knob2D`; sygnały z bieżącym widokiem, blokadami i położeniem gałki; pętla klatek, która przesuwa kamerę, dopóki kółko jest wychylone
+- `ViewBar.elements.tsx`: [`Stick`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#stick-kółko-ruchu), [`Knob`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#knob-pokrętło) z bieżącym `rot_cp`, przyciski „＋” i „−” (`mov_cp` co 1/4), obrót o ±π/12, **Widok początkowy**, kłódki `offMov` i `offRot` oraz odczyt: środek, `rot_cp`, `mov_cp` i powiększenie 2^k
+
+Myszą i dotykiem na rysunku ([`Pointer2D`](https://github.com/mod-by-cis/tsx-web/wiki/Kontrole-widoku#mysz-i-dotyk-pointer2d)): przeciąganie przesuwa, rolka i uszczypnięcie przybliżają, obrót dwoma palcami obraca co π/12.
+
+## Strona SVG: róża wiatrów
+
+Komponent ożywiany `widgets/wind-rose/WindRose.hydration.tsx` rysuje różę w [`Svg2D`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#svg2d-svg-z-widokiem-2d):
+
+- 32 kierunki co 11,25° (`content/wind-rose/points.ts`): skróty od `N`, `NbE`, `NNE` do `NbW`, polskie nazwy stron świata i kierunków pośrednich w podpowiedziach
+- gwiazda z ramion czterech długości, każde z ciemnej i jasnej połowy; strony świata w kolorze akcentu
+- podziałka co 1°, dłuższe kreski co 5° i 10°, liczby co 30°
+- napisy wzdłuż obwodu: w rysunku oś y idzie w górę, więc każdy napis ma `scale(1 -1)` i obraca się razem z różą
+- warstwa `overlay` w pikselach ekranu: krzyżyk w środku kamery i znacznik **N**, który zawsze stoi prosto i pokazuje, gdzie jest północ
+
+Namiar róży liczy się od północy zgodnie ze wskazówkami zegara, a kąty widoku 2D przeciwnie, od osi x. `logic/wind-rose/rose.ts` przelicza: kąt rysunku = 90° − namiar.
+
+## Strona Canvas2D: graf
+
+Komponent ożywiany `widgets/graph/GraphCanvas.hydration.tsx` rysuje w [`Canvas2D`](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#canvas2d-płótno-2d) graf importów między głównymi folderami paczki 🌐️TSX-WEB (`content/graph/tsx-web-graph.ts`): `start.ts` projektu, `mod.ts`, `core/`, `infra/deno/`, `elements/`, `controls/`, `mapping/`, `templates/`. Import zwrotny z `core/` do `infra/deno/` jest kreskowany.
+
+- siatka co 1 jednostkę rysunku obraca się i przybliża razem z widokiem
+- położenia węzłów przechodzą przez widok, ale prostokąty i napisy stoją prosto, jak napisy na mapie
+- wskazany węzeł podświetla swoje krawędzie, a pasek u góry wypisuje, co importuje i kto importuje jego
+- kolory z motywu strony, także po przełączeniu na ciemny; płótno nie rozumie `light-dark(…)`, więc `logic/graph/draw.ts` czyta je przez pomocniczy element jako `rgb(…)`
 
 ## Publikacja
 

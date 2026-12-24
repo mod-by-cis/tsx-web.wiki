@@ -38,7 +38,11 @@ Z paczki `@cis/tsx-web` importujesz gotowe części. Każda ma własny adres, wi
 | `@u/input` | `Input` | [Elementy](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#input-pole) |
 | `@u/checkbox` | `Checkbox` | [Elementy](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#checkbox-pole-wyboru) |
 | `@u/slider` | `Slider` | [Elementy](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#slider-suwak) |
+| `@u/stick` | `Stick` | [Elementy](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#stick-kółko-ruchu) |
+| `@u/knob` | `Knob` | [Elementy](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#knob-pokrętło) |
 | `@h/canvas-3d` | `Canvas3D` | [Elementy](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#canvas3d-płótno-3d) |
+| `@h/canvas-2d` | `Canvas2D` | [Elementy](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#canvas2d-płótno-2d) |
+| `@h/svg-2d` | `Svg2D` | [Elementy](https://github.com/mod-by-cis/tsx-web/wiki/Elementy#svg2d-svg-z-widokiem-2d) |
 | `@p/tec` | `tec`, `tecs`, `Tec` | [Kod (Tec)](https://github.com/mod-by-cis/tsx-web/wiki/Kod-Tec) |
 | `@p/tex` | `tex`, `texBlock`, `Tex` | [Wzory (Tex)](https://github.com/mod-by-cis/tsx-web/wiki/Wzory-Tex) |
 | `@c/pointer-off` | `PointerOff` | [Kontrole widoku](https://github.com/mod-by-cis/tsx-web/wiki/Kontrole-widoku#blokady-offmov-i-offrot) |

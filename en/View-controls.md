@@ -2,7 +2,7 @@
 
 View controls move, rotate and zoom a view. They do not depend on what the view shows. All that matters is whether the view is 2D or 3D.
 
-Controls are plain `.ts` files with no look: handlers to connect to sliders, buttons, sticks and locks. You give them a look yourself, e.g. with the [`Slider`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#slider) and [`Button`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#button) elements. The 2D and 3D settings are independent of each other.
+Controls are plain `.ts` files with no look: handlers to connect to sliders, buttons, sticks and locks. Elements give them a look, e.g. [`Slider`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#slider), [`Button`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#button), [`Stick`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#stick-movement-stick) and [`Knob`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#knob-rotation-knob), and the drawing goes into [`Svg2D`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#svg2d-svg-with-a-2d-view) or [`Canvas2D`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#canvas2d-2d-canvas). The 2D and 3D settings are independent of each other.
 
 Short name in imports: `@c/`, e.g. `@c/d2/view`. Controls work in a [hydrated component](https://github.com/mod-by-cis/tsx-web/wiki/Hydration).
 
@@ -123,6 +123,9 @@ The view turns as far as you turn the knob, with a detent every π/12. `Knob2D` 
 
 ### Mouse and touch: `Pointer2D`
 
+`Pointer2D` (and `Pointer3D` too) takes an `HTMLElement` or an `SVGElement`, so it works on a `<canvas>` and on an `<svg>`.
+
+
 - dragging: the drawing follows the finger or the mouse
 - the wheel and pinching with two fingers: zoom `mov_cp`
 - rotating two fingers: `rot_cp`, with a detent every π/12
@@ -130,7 +133,10 @@ The view turns as far as you turn the knob, with a detent every π/12. `Knob2D` 
 
 ## Example
 
-A full example with `Cockpit`, `Canvas3D` and the 3D controls is in the [example project](https://github.com/mod-by-cis/tsx-web/wiki/Example-project-starter#the-cockpit--canvas3d-page): the page [Cockpit & Canvas3D](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Cockpit-and-Canvas3D/).
+Examples in the [example project](https://github.com/mod-by-cis/tsx-web/wiki/Example-project-starter):
+
+- 2D: [SVG: compass rose](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/SVG/) and [Canvas2D: graph](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Canvas2D/), with `Stick`, `Knob` and the shared view bar: [description](https://github.com/mod-by-cis/tsx-web/wiki/Example-project-starter#the-shared-2d-view-bar)
+- 3D: a full example with `Cockpit`, `Canvas3D` and the 3D controls on the page [Cockpit & Canvas3D](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Cockpit-and-Canvas3D/) ([description](https://github.com/mod-by-cis/tsx-web/wiki/Example-project-starter#the-cockpit--canvas3d-page))
 
 ## Read on
 

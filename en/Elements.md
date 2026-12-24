@@ -7,6 +7,8 @@ Elements are new HTML tags from the package. They come in two groups:
 | `elements/universal/` | `@u/` | everywhere: on the server and in a hydrated component (`*.hydration.tsx`) |
 | `elements/hydration/` | `@h/` | only in a hydrated component; on the server it draws an empty container |
 
+In the `universal/` group: `Section`, `Table`, `P`, `HrefList`, `Cockpit`, `Button`, `Label`, `Input`, `Checkbox`, `Slider`, `Stick`, `Knob`. In the `hydration/` group: `Canvas3D`, `Canvas2D`, `Svg2D`.
+
 Every element has its own CSS. It goes only onto pages that use it. An element takes its colours, backgrounds and rounding from variables in `theme.css`, so you change them in `:root` of your `web/assets/styles.css`. Element classes have the form `el-<element>-<role>`.
 
 Two elements have their own pages: [Section](https://github.com/mod-by-cis/tsx-web/wiki/Section-element) and [Table](https://github.com/mod-by-cis/tsx-web/wiki/Table-element).
@@ -146,6 +148,97 @@ import { Slider } from "@u/slider";
 | `layout` | `"stack"` (default): the `readout` right of the label; `"row"`: a number field after the slider |
 | `field`, `fieldValue`, `fieldMin`, `fieldMax`, `onField` | the number field in the `"row"` layout |
 | `unit` | a unit after the field, e.g. `"°"` or `"%"` |
+
+## `Stick`: movement stick
+
+The look of a movement stick: a ring with 24 direction marks and a thumb. The element has no state of its own. You give the thumb position in `thumb`, and the element reports tilting and releasing. The values fit `Stick2D` from the [2D view controls](https://github.com/mod-by-cis/tsx-web/wiki/View-controls#movement-stick-stick2d) directly.
+
+```tsx
+import { Stick } from "@u/stick";
+
+<Stick thumb={thumb} onTilt={( dx, dy, r ) => stick.tilt( dx, dy, r )} onRelease={() => stick.release()} />
+```
+
+| Field | What it means |
+| --- | --- |
+| `thumb` | thumb position `[x, y]` as a fraction of the reach, from -1 to 1, y up; without it the thumb is in the centre |
+| `onTilt` | a tilt: the pointer relative to the centre in pixels (dx right, dy down) and the thumb's reach in pixels |
+| `onRelease` | release |
+| `title`, `disabled`, `class` | hint, disabling, classes |
+
+The `--stick-size` variable in `theme.css` sets the diameter.
+
+## `Knob`: rotation knob
+
+The look of a knob: a dial with 24 detents every π/12 and a pointer. The element has no state of its own. You give the pointer's rotation in `angle`, and the element reports movement. The values fit `Knob2D` from the [2D view controls](https://github.com/mod-by-cis/tsx-web/wiki/View-controls#rotation-knob-knob2d) directly.
+
+```tsx
+import { Knob } from "@u/knob";
+
+<Knob angle={piRadians( rot_cp )} onGrab={( dx, dy ) => knob.grab( dx, dy )} onTurn={( dx, dy ) => knob.turn( dx, dy )} onRelease={() => knob.release()}>
+	{piText( rot_cp )}
+</Knob>
+```
+
+| Field | What it means |
+| --- | --- |
+| `angle` | pointer rotation in radians, anticlockwise; 0 means the pointer points up |
+| `onGrab`, `onTurn` | grabbing and turning: the pointer relative to the centre in pixels (dx right, dy down) |
+| `onRelease` | release |
+| `children` | text in the middle, e.g. the current angle |
+| `title`, `disabled`, `class` | hint, disabling, classes |
+
+The `--knob-size` variable in `theme.css` sets the diameter.
+
+## `Canvas2D`: 2D canvas
+
+A canvas with a 2D context (`CanvasRenderingContext2D`). It works in a hydrated component; on the server it draws an empty box the size of its parent. The `create` function makes the drawing: it gets the context and the canvas, and returns a view with the methods `render( time )`, `resize( width, height )` and `dispose()`.
+
+```tsx
+import { Canvas2D } from "@h/canvas-2d";
+
+<Canvas2D create={( ctx, canvas ) => ( {
+	render: () => ctx.fillRect( 10, 10, 50, 50 ),
+	resize: () => {},
+	dispose: () => {},
+} )}>
+	<p>This browser does not support the canvas.</p>
+</Canvas2D>
+```
+
+The element by itself:
+
+- fits the canvas size to its parent and the sharpness to the screen (`devicePixelRatio`, at most `maxPixelRatio`, 2 by default)
+- before every frame clears the canvas and sets the transform so that `render` draws in CSS pixels
+- calls `render` every frame, but only when the canvas is on screen and the tab is visible
+- calls `dispose` when the element goes away
+- shows `children` when the 2D canvas does not work
+
+With the [2D view](https://github.com/mod-by-cis/tsx-web/wiki/View-controls#2d-view-cd2) in `render`: `ctx.transform( ...view.transform( width, height ) )`.
+
+Theme colours are written as `light-dark(…)`, which the canvas does not understand. The starter's example passes each variable through `color` of a helper element and reads the result as `rgb(…)`.
+
+## `Svg2D`: SVG with a 2D view
+
+An `<svg>` covering its whole parent. It works in a hydrated component; on the server it draws an empty box, because the transform depends on a size only the browser knows.
+
+```tsx
+import { Svg2D } from "@h/svg-2d";
+
+<Svg2D view={view} attach={( svg ) => { const p = new Pointer2D( svg, view, off ); return () => p.dispose(); }}>
+	<circle r={1} />
+</Svg2D>
+```
+
+| Field | What it means |
+| --- | --- |
+| `view` | the view: `transform( width, height )` and `listen( listener )`; `View2D` is enough |
+| `children` | the drawing in drawing coordinates (y up), inside `<g transform="matrix(…)">` |
+| `overlay` | a layer over the drawing in screen pixels: a function `( matrix, width, height )` |
+| `attach` | a hook into the ready `<svg>`, e.g. `Pointer2D`; returns the clean-up |
+| `title`, `class` | a description for screen readers, classes |
+
+After every change of the view the element draws the drawing again. Text in the drawing is mirrored, because the y axis goes up; `transform="scale(1 -1)"` at the text straightens it. Text that must stand upright whatever the rotation goes in `overlay`.
 
 ## `Canvas3D`: 3D canvas
 

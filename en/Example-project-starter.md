@@ -16,8 +16,13 @@
 | [`/elements/Section/`](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Section/) | `1.1.` Section | every property of [`Section`](https://github.com/mod-by-cis/tsx-web/wiki/Section-element) with a working example |
 | [`/elements/Cockpit/`](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Cockpit/) | `1.2.` Cockpit | only a title for now |
 | [`/elements/Cockpit-and-Canvas3D/`](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Cockpit-and-Canvas3D/) | `1.3.` Cockpit & Canvas3D (three) | a cube split into solids: a three scene in `Cockpit`, panels in drawers |
+| [`/elements/SVG/`](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/SVG/) | `1.4.` SVG: róża wiatrów | a compass rose in [`Svg2D`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#svg2d-svg-with-a-2d-view) with a 2D view |
+| [`/elements/Canvas2D/`](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Canvas2D/) | `1.5.` Canvas2D: graf | the import graph of the 🌐️TSX-WEB package in [`Canvas2D`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#canvas2d-2d-canvas) with a 2D view |
+| [`/elements/Table/`](https://mod-by-cis.github.io/tsx-web-demo-starter/elements/Table/) | `1.6.` Table | [`Table`](https://github.com/mod-by-cis/tsx-web/wiki/Table-element), `Box`, `Row`, `Col`, `repeat`: every property with a working example |
+| [`/pipes/Tec/`](https://mod-by-cis.github.io/tsx-web-demo-starter/pipes/Tec/) | `2.1.` Tec: kod | the [`tec`, `tecs` and `Tec`](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec) pipe |
+| [`/pipes/Tex/`](https://mod-by-cis.github.io/tsx-web-demo-starter/pipes/Tex/) | `2.2.` Tex: wzory | the [`tex`, `texBlock` and `Tex`](https://github.com/mod-by-cis/tsx-web/wiki/Formulae-Tex) pipe |
 
-The `1.` Elements group has no page of its own. `web/routes/elements/_cluster.ts` gives it its name: [Navigation](https://github.com/mod-by-cis/tsx-web/wiki/Navigation-RoutesGuide#a-group-without-a-page-_clusterts).
+The groups `1.` Elementy (elements) and `2.` Rury (pipes) have no pages of their own. `web/routes/elements/_cluster.ts` and `web/routes/pipes/_cluster.ts` give them their names: [Navigation](https://github.com/mod-by-cis/tsx-web/wiki/Navigation-RoutesGuide#a-group-without-a-page-_clusterts).
 
 The navigation is a column on the left (`GuideBarAxis = "Col"`), opened with a button in the top right corner.
 
@@ -46,9 +51,9 @@ tsx-web-demo-starter/
   web/
     routes/             pages: index.tsx and the elements/ folder
     assets/styles.css   styles for the whole site
-  content/              text and data: page fragments, solid data
-  logic/                calculations and the three scene, with no look
-  widgets/              elements and the hydrated component of the 3D example
+  content/              text and data: page fragments, solid data, compass rose points, the graph
+  logic/                calculations, the three scene, rose geometry, graph drawing; with no look
+  widgets/              elements and hydrated components of the examples; view-2d/ shared by SVG and Canvas2D
   .github/workflows/    publishing to GitHub Pages
 ```
 
@@ -78,6 +83,18 @@ The file `web/routes/elements/Section/index.tsx` shows the fragment `content/Opi
 | 1.9. | sticky heading | `StickyHeadings`, `stickyDisabled` |
 
 The example code is coloured with the [`tecs`](https://github.com/mod-by-cis/tsx-web/wiki/Code-Tec) pipe.
+
+## The Table, Tec and Tex pages
+
+Each shows a fragment from `content/` in the same layout as the Section page: folding sections, each with code coloured by `tecs` and its result below.
+
+| Page | Fragment | Sections |
+| --- | --- | --- |
+| Table | `content/OpisTable.fragments.tsx` | 1.1 grid and `Box` cells (`start`, `end`); 1.2 `Row` and `Col`; 1.3 sizes (`auto`, `min`, lengths, `{ min, max }`, `max`, `fr`, `fill1`, `repeat`); 1.4 area headers (`headerShow`, `headerLabel`, `headerDisplay`); 1.5 `width`, `height` and scrolling |
+| Tec | `content/OpisTec.fragments.tsx` | 2.1 inline code `tec`; 2.2 `tecs` block and indent removal; 2.3 blocks side by side (`widthTrim`); 2.4 `${…}` insertions and special characters; 2.5 the `Tec` component; 2.6 languages |
+| Tex | `content/OpisTex.fragments.tsx` | 3.1 inline formula `tex`; 3.2 `texBlock` block; 3.3 matrices, `cases`, `aligned`; 3.4 `${…}` insertions with values from code; 3.5 the `Tex` component and a syntax error in red; 3.6 where it works (server only) |
+
+The cells in the table examples have a border from `content/OpisTable.fragments.css`, so their edges are visible.
 
 ## The Cockpit & Canvas3D page
 
@@ -162,6 +179,36 @@ With the mouse on the scene: the left button rotates, the right one moves, the w
 | `widgets/cockpit-with-canvas3d/` | the state (`state.ts`), drawer panels (`*.elements.tsx`) and the hydrated component |
 
 The state is [Preact signals](https://github.com/mod-by-cis/tsx-web/wiki/What-are-signals). The panels change it, and the scene gets one snapshot of it (`snapshot.ts`): plain data without signals, all that is needed to draw a frame. The scene keeps no page state of its own. The camera is computed by `View3D` and `Pointer3D` from `@c/d3/…`, and the locks by `PointerOff` from `@c/pointer-off`.
+
+## The shared 2D view bar
+
+The SVG and Canvas2D pages have the same `Cockpit`: the drawing in the body, a short description at the top and the 2D view bar in the bottom drawer. The bar and its state are in `widgets/view-2d/`:
+
+- `state.ts` (`View2DState`): `View2D`, the `PointerOff` locks, `Stick2D` and `Knob2D`; signals with the current view, the locks and the thumb position; a frame loop that moves the camera while the stick is tilted
+- `ViewBar.elements.tsx`: [`Stick`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#stick-movement-stick), [`Knob`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#knob-rotation-knob) with the current `rot_cp`, the "＋" and "−" buttons (`mov_cp` in steps of 1/4), rotation by ±π/12, **initial view**, the `offMov` and `offRot` locks and a readout: centre, `rot_cp`, `mov_cp` and the 2^k magnification
+
+With the mouse and touch on the drawing ([`Pointer2D`](https://github.com/mod-by-cis/tsx-web/wiki/View-controls#mouse-and-touch-pointer2d)): dragging moves, the wheel and pinching zoom, rotating two fingers turns in steps of π/12.
+
+## The SVG page: compass rose
+
+The hydrated component `widgets/wind-rose/WindRose.hydration.tsx` draws the rose in [`Svg2D`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#svg2d-svg-with-a-2d-view):
+
+- 32 points every 11.25° (`content/wind-rose/points.ts`): abbreviations from `N`, `NbE`, `NNE` to `NbW`, Polish names of the cardinal and intercardinal points in the hints
+- a star of arms of four lengths, each of a dark and a light half; the cardinal points in the accent colour
+- a scale every 1°, longer ticks every 5° and 10°, numbers every 30°
+- text along the circle: the drawing's y axis goes up, so every label has `scale(1 -1)` and turns with the rose
+- an `overlay` layer in screen pixels: a cross at the camera centre and an **N** marker that always stands upright and shows where north is
+
+A rose's bearing counts clockwise from north, while 2D view angles count anticlockwise from the x axis. `logic/wind-rose/rose.ts` converts: drawing angle = 90° − bearing.
+
+## The Canvas2D page: graph
+
+The hydrated component `widgets/graph/GraphCanvas.hydration.tsx` draws in [`Canvas2D`](https://github.com/mod-by-cis/tsx-web/wiki/Elements#canvas2d-2d-canvas) the graph of imports between the main folders of the 🌐️TSX-WEB package (`content/graph/tsx-web-graph.ts`): the project's `start.ts`, `mod.ts`, `core/`, `infra/deno/`, `elements/`, `controls/`, `mapping/`, `templates/`. The reverse import from `core/` to `infra/deno/` is dashed.
+
+- a grid every 1 drawing unit turns and zooms with the view
+- node positions go through the view, but boxes and text stand upright, like labels on a map
+- the pointed node lights up its edges, and the top bar lists what it imports and what imports it
+- colours come from the page theme, also after switching to dark; the canvas does not understand `light-dark(…)`, so `logic/graph/draw.ts` reads them through a helper element as `rgb(…)`
 
 ## Publishing
 

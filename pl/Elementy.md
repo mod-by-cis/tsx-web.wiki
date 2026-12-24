@@ -7,6 +7,8 @@ Elementy to nowe znaczniki HTML z paczki. Są w dwóch grupach:
 | `elements/universal/` | `@u/` | wszędzie: na serwerze i w ożywianym komponencie (`*.hydration.tsx`) |
 | `elements/hydration/` | `@h/` | tylko w ożywianym komponencie; na serwerze rysuje pusty kontener |
 
+W grupie `universal/`: `Section`, `Table`, `P`, `HrefList`, `Cockpit`, `Button`, `Label`, `Input`, `Checkbox`, `Slider`, `Stick`, `Knob`. W grupie `hydration/`: `Canvas3D`, `Canvas2D`, `Svg2D`.
+
 Każdy element ma własny CSS. Trafia on tylko na strony, które go używają. Kolory, tła i zaokrąglenia element bierze ze zmiennych w `theme.css`, więc zmienisz je w `:root` swojego `web/assets/styles.css`. Klasy elementów mają postać `el-<element>-<rola>`.
 
 Dwa elementy mają własne strony: [Sekcja (Section)](https://github.com/mod-by-cis/tsx-web/wiki/Sekcja-Section) i [Tabela (Table)](https://github.com/mod-by-cis/tsx-web/wiki/Tabela-Table).
@@ -146,6 +148,97 @@ import { Slider } from "@u/slider";
 | `layout` | `"stack"` (domyślnie): odczyt `readout` po prawej od podpisu; `"row"`: pole liczbowe za suwakiem |
 | `field`, `fieldValue`, `fieldMin`, `fieldMax`, `onField` | pole liczbowe w układzie `"row"` |
 | `unit` | jednostka za polem, np. `"°"` albo `"%"` |
+
+## `Stick`: kółko ruchu
+
+Wygląd kółka ruchu: obwód z 24 znacznikami kierunków i gałka. Element nie ma własnego stanu. Położenie gałki podajesz w `thumb`, a wychylenie i puszczenie element zgłasza. Wartości pasują wprost do `Stick2D` z [kontroli widoku 2D](https://github.com/mod-by-cis/tsx-web/wiki/Kontrole-widoku#kółko-ruchu-stick2d).
+
+```tsx
+import { Stick } from "@u/stick";
+
+<Stick thumb={gałka} onTilt={( dx, dy, r ) => stick.tilt( dx, dy, r )} onRelease={() => stick.release()} />
+```
+
+| Pole | Co znaczy |
+| --- | --- |
+| `thumb` | położenie gałki `[x, y]` jako ułamek zasięgu, od -1 do 1, y w górę; bez niego gałka w środku |
+| `onTilt` | wychylenie: wskaźnik względem środka w pikselach (dx w prawo, dy w dół) i zasięg gałki w pikselach |
+| `onRelease` | puszczenie |
+| `title`, `disabled`, `class` | podpowiedź, wyłączenie, klasy |
+
+Średnicę ustawia zmienna `--stick-size` z `theme.css`.
+
+## `Knob`: pokrętło
+
+Wygląd pokrętła: tarcza z 24 zatrzaskami co π/12 i wskaźnik. Element nie ma własnego stanu. Obrót wskaźnika podajesz w `angle`, a ruch element zgłasza. Wartości pasują wprost do `Knob2D` z [kontroli widoku 2D](https://github.com/mod-by-cis/tsx-web/wiki/Kontrole-widoku#pokrętło-obrotu-knob2d).
+
+```tsx
+import { Knob } from "@u/knob";
+
+<Knob angle={piRadians( rot_cp )} onGrab={( dx, dy ) => knob.grab( dx, dy )} onTurn={( dx, dy ) => knob.turn( dx, dy )} onRelease={() => knob.release()}>
+	{piText( rot_cp )}
+</Knob>
+```
+
+| Pole | Co znaczy |
+| --- | --- |
+| `angle` | obrót wskaźnika w radianach, przeciwnie do wskazówek zegara; 0 to wskaźnik w górę |
+| `onGrab`, `onTurn` | chwycenie i obracanie: wskaźnik względem środka w pikselach (dx w prawo, dy w dół) |
+| `onRelease` | puszczenie |
+| `children` | napis w środku, np. bieżący kąt |
+| `title`, `disabled`, `class` | podpowiedź, wyłączenie, klasy |
+
+Średnicę ustawia zmienna `--knob-size` z `theme.css`.
+
+## `Canvas2D`: płótno 2D
+
+Płótno z kontekstem 2D (`CanvasRenderingContext2D`). Działa w ożywianym komponencie; na serwerze rysuje puste pudełko o rozmiarze rodzica. Rysunek tworzy funkcja `create`: dostaje kontekst i płótno, a zwraca widok z metodami `render( czas )`, `resize( szerokość, wysokość )` i `dispose()`.
+
+```tsx
+import { Canvas2D } from "@h/canvas-2d";
+
+<Canvas2D create={( ctx, canvas ) => ( {
+	render: () => ctx.fillRect( 10, 10, 50, 50 ),
+	resize: () => {},
+	dispose: () => {},
+} )}>
+	<p>Ta przeglądarka nie obsługuje płótna.</p>
+</Canvas2D>
+```
+
+Element sam:
+
+- dopasowuje rozmiar płótna do rodzica i ostrość do ekranu (`devicePixelRatio`, najwyżej `maxPixelRatio`, domyślnie 2)
+- przed każdą klatką czyści płótno i ustawia przekształcenie tak, że `render` rysuje w pikselach CSS
+- woła `render` w każdej klatce, ale tylko gdy płótno jest na ekranie i karta jest widoczna
+- woła `dispose`, gdy element znika
+- pokazuje `children`, gdy płótno 2D nie działa
+
+Z [widokiem 2D](https://github.com/mod-by-cis/tsx-web/wiki/Kontrole-widoku#widok-2d-cd2) w `render`: `ctx.transform( ...view.transform( szerokość, wysokość ) )`.
+
+Kolory motywu są zapisane jako `light-dark(…)`, a tego płótno nie rozumie. Przykład w starterze przepuszcza każdą zmienną przez `color` pomocniczego elementu i czyta wynik jako `rgb(…)`.
+
+## `Svg2D`: SVG z widokiem 2D
+
+`<svg>` na całą powierzchnię rodzica. Działa w ożywianym komponencie; na serwerze rysuje puste pudełko, bo przekształcenie zależy od rozmiaru, który zna dopiero przeglądarka.
+
+```tsx
+import { Svg2D } from "@h/svg-2d";
+
+<Svg2D view={view} attach={( svg ) => { const p = new Pointer2D( svg, view, off ); return () => p.dispose(); }}>
+	<circle r={1} />
+</Svg2D>
+```
+
+| Pole | Co znaczy |
+| --- | --- |
+| `view` | widok: `transform( szerokość, wysokość )` i `listen( słuchacz )`; wystarczy `View2D` |
+| `children` | rysunek w układzie rysunku (y w górę), w `<g transform="matrix(…)">` |
+| `overlay` | warstwa nad rysunkiem w pikselach ekranu: funkcja `( matrix, szerokość, wysokość )` |
+| `attach` | podłączenie do gotowego `<svg>`, np. `Pointer2D`; zwraca sprzątanie |
+| `title`, `class` | opis dla czytników ekranu, klasy |
+
+Po każdej zmianie widoku element rysuje rysunek od nowa. Napis w rysunku jest odbity, bo oś y idzie w górę; wyprostuje go `transform="scale(1 -1)"` w miejscu napisu. Napis, który ma stać prosto niezależnie od obrotu, rysuj w `overlay`.
 
 ## `Canvas3D`: płótno 3D
 
